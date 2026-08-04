@@ -317,6 +317,50 @@ const resources = {
           },
         ],
       },
+      marketing: {
+        brandSubtitle: "Community swapping, clearly designed",
+        heroTitle: "A smarter local marketplace for swapping, buying, and selling.",
+        primaryCta: "Explore listings",
+        trustPills: ["Trade", "Sell", "Buy", "Chat", "Match", "Repeat"],
+        stats: [
+          { value: "24h", label: "Fresh activity from local listings" },
+          { value: "4x", label: "Sharper browsing and clearer actions" },
+          { value: "AR/EN", label: "Fully localized for both audiences" },
+        ],
+        floating: {
+          top: "Motion-led first impression",
+          bottom: "Direct path to the app",
+        },
+        showcase: {
+          eyebrow: "SawaSwap live flow",
+          title: "Community exchange dashboard",
+        },
+        metrics: {
+          polish: "visual polish",
+          speed: "to understand the offer",
+        },
+        sections: {
+          interface: {
+            badge: "Interface system",
+            title: "Modern motion without losing clarity.",
+            text: "The homepage uses stronger hierarchy, layered animation, and cleaner product framing while keeping the marketplace easy to understand.",
+            cardText: "Every section is styled to feel premium, fast, and focused on the exchange flow.",
+          },
+          install: {
+            badge: "App install",
+            title: "Keep the final call to action as polished as the first screen.",
+            text: "The store download area now follows the same visual system so the move from browsing to installing feels consistent.",
+          },
+        },
+        footer: {
+          eyebrow: "Built for trust, speed, and real exchange",
+          title: "A marketplace website that feels like a real product brand.",
+          text: "Browse listings, move into the app, and keep the experience polished from first scroll to final download.",
+          body: "SawaSwap combines community exchange with a sharper identity, stronger motion, and a cleaner path into the mobile app.",
+          explore: "Explore",
+          contact: "Contact",
+        },
+      },
       footer: {
         text: "Good for you. Good for the community.",
       },
@@ -992,6 +1036,50 @@ const resources = {
           },
         ],
       },
+      marketing: {
+        brandSubtitle: "تبادل مجتمعي بتصميم واضح",
+        heroTitle: "سوق محلي أذكى للمبادلة والبيع والشراء.",
+        primaryCta: "استكشف العناصر",
+        trustPills: ["مبادلة", "بيع", "شراء", "محادثة", "مطابقة", "تكرار"],
+        stats: [
+          { value: "24h", label: "نشاط جديد من عناصر المجتمع" },
+          { value: "4x", label: "تصفح أوضح وخطوات أسرع" },
+          { value: "AR/EN", label: "مترجم بالكامل لكلا الجمهورين" },
+        ],
+        floating: {
+          top: "انطباع أول يعتمد على الحركة",
+          bottom: "مسار مباشر إلى التطبيق",
+        },
+        showcase: {
+          eyebrow: "تدفق SawaSwap المباشر",
+          title: "لوحة تبادل المجتمع",
+        },
+        metrics: {
+          polish: "جودة بصرية",
+          speed: "لفهم العرض",
+        },
+        sections: {
+          interface: {
+            badge: "نظام الواجهة",
+            title: "حركة عصرية من دون فقدان الوضوح.",
+            text: "تستخدم الصفحة الرئيسية تسلسلاً بصرياً أقوى وحركة متعددة الطبقات وعرضاً أوضح للمنتج مع الحفاظ على سهولة فهم السوق.",
+            cardText: "تم تصميم كل قسم ليبدو أكثر احترافية وسرعة وتركيزاً على مسار التبادل.",
+          },
+          install: {
+            badge: "تثبيت التطبيق",
+            title: "اجعل الدعوة الأخيرة بنفس جودة الشاشة الأولى.",
+            text: "منطقة تحميل المتاجر تتبع الآن نفس النظام البصري حتى يبقى الانتقال من التصفح إلى التثبيت متناسقاً.",
+          },
+        },
+        footer: {
+          eyebrow: "مصمم للثقة والسرعة والتبادل الحقيقي",
+          title: "موقع سوق يبدو كعلامة منتج حقيقية.",
+          text: "تصفح العناصر وانتقل إلى التطبيق مع الحفاظ على تجربة مصقولة من أول تمرير حتى آخر تحميل.",
+          body: "يجمع SawaSwap بين التبادل المجتمعي وهوية أقوى وحركة أفضل ومسار أوضح نحو تطبيق الجوال.",
+          explore: "استكشف",
+          contact: "تواصل",
+        },
+      },
       footer: {
         text: "جيد لك. جيد للمجتمع.",
       },
@@ -1358,8 +1446,8 @@ const resources = {
 
 i18n.use(initReactI18next).init({
   resources,
-  lng: "en",
-  fallbackLng: "en",
+  lng: "ar",
+  fallbackLng: "ar",
   interpolation: {
     escapeValue: false,
   },

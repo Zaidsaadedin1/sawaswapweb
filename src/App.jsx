@@ -1,5 +1,8 @@
+import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
+import { createTheme, MantineProvider } from "@mantine/core";
+import { useLocalStorage } from "@mantine/hooks";
 import { useTranslation } from "react-i18next";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -19,37 +22,88 @@ import Items from "./pages/Items";
 import ItemDownload from "./pages/ItemDownload";
 import InstallApp from "./pages/InstallApp";
 
+const theme = createTheme({
+  primaryColor: "green",
+  defaultRadius: "xl",
+  fontFamily:
+    '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  headings: {
+    fontFamily:
+      '"Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif',
+    fontWeight: "700",
+  },
+  colors: {
+    green: [
+      "#ebfff2",
+      "#d0fce0",
+      "#a0f5bf",
+      "#6bed9d",
+      "#3ce37f",
+      "#1fd86c",
+      "#10c763",
+      "#06a24f",
+      "#028040",
+      "#006633",
+    ],
+  },
+  shadows: {
+    md: "0 18px 45px rgba(4, 16, 34, 0.12)",
+    xl: "0 36px 90px rgba(4, 16, 34, 0.18)",
+  },
+});
+
 export default function App() {
   const { i18n } = useTranslation();
   const location = useLocation();
+  const [colorScheme, setColorScheme] = useLocalStorage({
+    key: "sawaswap-color-scheme",
+    defaultValue: "dark",
+  });
+
   const isArabic = i18n.language === "ar";
   const isAdminRoute = location.pathname.startsWith("/admin");
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = colorScheme;
+  }, [colorScheme]);
+
   return (
-    <div dir={isArabic ? "rtl" : "ltr"} className={isAdminRoute ? "app adminApp" : "app"}>
-      {!isAdminRoute ? <Navbar /> : null}
+    <MantineProvider theme={theme} forceColorScheme={colorScheme}>
+      <div
+        dir={isArabic ? "rtl" : "ltr"}
+        className={isAdminRoute ? "app adminApp" : "app"}
+      >
+        {!isAdminRoute ? (
+          <Navbar
+            colorScheme={colorScheme}
+            onToggleColorScheme={() =>
+              setColorScheme((current) => (current === "dark" ? "light" : "dark"))
+            }
+          />
+        ) : null}
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/install" element={<InstallApp />} />
-        <Route path="/items" element={<Items />} />
-        <Route path="/items/:itemId" element={<ItemDownload />} />
-        <Route path="/how-it-works" element={<HowItWorks />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/support" element={<Support />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/delete-account" element={<DeleteAccount />} />
-        <Route path="/auth/verified" element={<Verified />} />
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route element={<AdminRoute />}>
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        </Route>
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/install" element={<InstallApp />} />
+          <Route path="/items" element={<Items />} />
+          <Route path="/items/:itemId" element={<ItemDownload />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/support" element={<Support />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/delete-account" element={<DeleteAccount />} />
+          <Route path="/auth/verified" element={<Verified />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route element={<AdminRoute />}>
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
 
-      {!isAdminRoute ? <Footer /> : null}
-      <Analytics />
-    </div>
+        {!isAdminRoute ? <Footer /> : null}
+        <Analytics />
+      </div>
+    </MantineProvider>
   );
 }
