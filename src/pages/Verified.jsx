@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
+    ArrowLeft,
     ArrowRight,
     CheckCircle2,
     CircleAlert,
@@ -26,7 +27,8 @@ function getAuthPageState() {
 }
 
 export default function Verified() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const directionalArrow = i18n.language === "ar" ? <ArrowLeft size={18} /> : <ArrowRight size={18} />;
     const [{ mode, accessToken, isConfigured }] = useState(getAuthPageState);
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -134,7 +136,7 @@ export default function Verified() {
                                 <div className="verifiedActions">
                                     <Link to="/" className="primaryBtn">
                                         {t("passwordReset.home")}
-                                        <ArrowRight size={18} />
+                                        {directionalArrow}
                                     </Link>
 
                                     <Link to="/support" className="secondaryBtn">
@@ -231,7 +233,7 @@ export default function Verified() {
                     <div className="verifiedActions">
                         <Link to="/" className="primaryBtn">
                             {t("verified.home")}
-                            <ArrowRight size={18} />
+                            {directionalArrow}
                         </Link>
 
                         <Link to="/support" className="secondaryBtn">

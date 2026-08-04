@@ -1,4 +1,4 @@
-const TIMESTAMP_FIELD = { type: "datetime-local" };
+const TIMESTAMP_FIELD = { type: "datetime-local", hideInCreate: true, hideInEdit: true };
 const UUID_FIELD = { type: "text" };
 const ITEM_REVIEW_REASON_CODES = [
   "missing_details",
@@ -129,21 +129,22 @@ export const adminResources = [
       accepts_cash_difference: { type: "boolean" },
       estimated_value: { type: "number", step: "0.01" },
       currency: { type: "text" },
-      views_count: { type: "number" },
-      offers_count: { type: "number" },
+      views_count: { type: "number", hideInCreate: true, hideInEdit: true },
+      offers_count: { type: "number", hideInCreate: true, hideInEdit: true },
       filter_id: { type: "text" },
       offer_type: {
         type: "select",
         options: ["trade", "sell", "buy", "free"],
         required: true,
       },
-      admin_moderation_notes: { type: "textarea" },
-      admin_moderated_at: { type: "datetime-local", readOnly: true },
-      admin_moderated_by: { type: "text", readOnly: true },
+      admin_moderation_notes: { type: "textarea", hideInCreate: true },
+      admin_moderated_at: { type: "datetime-local", readOnly: true, hideInCreate: true, hideInEdit: true },
+      admin_moderated_by: { type: "text", readOnly: true, hideInCreate: true, hideInEdit: true },
       moderation_status: {
         type: "select",
         options: ["accepted", "rejected"],
         required: true,
+        hideInCreate: true,
         getInitialValue: (record) => {
           if (record?.accepted === true) {
             return "accepted";
@@ -188,6 +189,9 @@ export const adminResources = [
     primaryKey: "id",
     defaultSort: { column: "updated_at", ascending: false },
     fields: baseFields({
+      owner_profile_preview: { type: "linked-preview", readOnly: true, hideInForm: true, virtual: true },
+      interested_profile_preview: { type: "linked-preview", readOnly: true, hideInForm: true, virtual: true },
+      matched_item_preview: { type: "linked-preview", readOnly: true, hideInForm: true, virtual: true },
       id: { ...UUID_FIELD, readOnly: true },
       item_id: { type: "text", required: true },
       owner_id: { type: "text", required: true },
@@ -240,8 +244,8 @@ export const adminResources = [
       avatar_url: { type: "text" },
       phone: { type: "text" },
       city: { type: "text" },
-      rating: { type: "number", step: "0.1" },
-      total_trades: { type: "number" },
+      rating: { type: "number", step: "0.1", hideInCreate: true, hideInEdit: true },
+      total_trades: { type: "number", hideInCreate: true, hideInEdit: true },
       is_verified: { type: "boolean" },
       is_admin: { type: "boolean" },
       moderation_status: {
@@ -328,8 +332,8 @@ export const adminResources = [
         options: ["pending", "accepted", "rejected", "cancelled", "completed"],
         required: true,
       },
-      accepted_at: { type: "datetime-local" },
-      completed_at: { type: "datetime-local" },
+      accepted_at: { type: "datetime-local", hideInCreate: true },
+      completed_at: { type: "datetime-local", hideInCreate: true },
     }),
   },
   {

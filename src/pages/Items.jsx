@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { ArrowRight, BadgeDollarSign, PackageCheck, Repeat, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeDollarSign, PackageCheck, Repeat, Sparkles } from "lucide-react";
 import { fetchPublicItems, formatItemPrice, getDisplayOfferType } from "../lib/publicItems";
 
 function ItemVisual({ item, alt }) {
@@ -49,7 +49,8 @@ function LoadingItemsGrid({ label }) {
 }
 
 export default function Items() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const inlineArrow = i18n.language === "ar" ? <ArrowLeft size={16} /> : <ArrowRight size={16} />;
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -141,7 +142,7 @@ export default function Items() {
                       </strong>
                       <span>
                         {t("itemsPage.viewItem")}
-                        <ArrowRight size={16} />
+                        {inlineArrow}
                       </span>
                     </div>
                   </div>

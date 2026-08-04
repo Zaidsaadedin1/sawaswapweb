@@ -24,7 +24,7 @@ import InstallApp from "./pages/InstallApp";
 
 const theme = createTheme({
   primaryColor: "green",
-  defaultRadius: "xl",
+  defaultRadius: 0,
   fontFamily:
     '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   headings: {

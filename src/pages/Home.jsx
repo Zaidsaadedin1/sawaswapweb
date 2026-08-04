@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Avatar,
   Badge,
@@ -18,8 +18,11 @@ import {
   Title,
 } from "@mantine/core";
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowRightLeft,
+  Bot,
+  Check,
   Download,
   HeartHandshake,
   MessageCircle,
@@ -33,10 +36,16 @@ import {
 import { ANDROID_APP_URL, IOS_APP_URL } from "../lib/appStores";
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const directionalArrow = i18n.language === "ar" ? <ArrowLeft size={17} /> : <ArrowRight size={17} />;
+  const inlineArrow = i18n.language === "ar" ? <ArrowLeft size={16} /> : <ArrowRight size={16} />;
   const [slide, setSlide] = useState(0);
+  const [swipeIndex, setSwipeIndex] = useState(0);
+  const [aiStepIndex, setAiStepIndex] = useState(0);
   const statItems = t("marketing.stats", { returnObjects: true });
   const trustPills = t("marketing.trustPills", { returnObjects: true });
+  const swipeCards = t("marketing.appPreview.swipeCards", { returnObjects: true });
+  const aiSteps = t("marketing.appPreview.aiSteps", { returnObjects: true });
 
   const slides = [
     {
@@ -75,6 +84,21 @@ export default function Home() {
 
     return () => window.clearInterval(intervalId);
   }, [slides.length]);
+
+  useEffect(() => {
+    const swipeTimer = window.setInterval(() => {
+      setSwipeIndex((current) => (current + 1) % swipeCards.length);
+    }, 2600);
+
+    const aiTimer = window.setInterval(() => {
+      setAiStepIndex((current) => (current + 1) % aiSteps.length);
+    }, 1800);
+
+    return () => {
+      window.clearInterval(swipeTimer);
+      window.clearInterval(aiTimer);
+    };
+  }, [aiSteps.length, swipeCards.length]);
 
   return (
     <main className="homePage">
@@ -118,7 +142,7 @@ export default function Home() {
                       size="xl"
                       radius="xl"
                       className="primaryCta"
-                      rightSection={<ArrowRight size={17} />}
+                      rightSection={directionalArrow}
                     >
                       {t("marketing.primaryCta")}
                     </Button>
@@ -191,43 +215,125 @@ export default function Home() {
                     </Avatar.Group>
                   </Group>
 
-                  <AnimatePresence mode="wait">
+                  <div className="appPreviewGrid">
                     <motion.div
-                      key={slide}
-                      className="showcaseStage"
-                      initial={{ opacity: 0, y: 26, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -18, scale: 0.98 }}
-                      transition={{ duration: 0.35 }}
+                      className="previewPhone swipePhone"
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.45 }}
                     >
-                      <ThemeIcon
-                        size={64}
-                        radius={24}
-                        variant="light"
-                        color={slides[slide].accent}
-                        className="showcaseIcon"
-                      >
-                        {(() => {
-                          const Icon = slides[slide].icon;
-                          return <Icon size={32} />;
-                        })()}
-                      </ThemeIcon>
+                      <Group justify="space-between" className="previewPhoneTop">
+                        <div>
+                          <Text className="previewLabel">
+                            {t("marketing.appPreview.swipeBadge")}
+                          </Text>
+                          <Title order={4}>{t("marketing.appPreview.swipeTitle")}</Title>
+                        </div>
+                        <ThemeIcon size={42} radius={16} variant="light" color="green">
+                          <ArrowRightLeft size={22} />
+                        </ThemeIcon>
+                      </Group>
 
-                      <Title order={3}>{slides[slide].title}</Title>
-                      <Text>{slides[slide].text}</Text>
+                      <div className="swipeStack">
+                        {swipeCards.map((card, index) => {
+                          const relativeIndex =
+                            (index - swipeIndex + swipeCards.length) % swipeCards.length;
+                          const isActive = relativeIndex === 0;
 
-                      <SimpleGrid cols={2} spacing="sm" className="miniMetrics">
-                        <Paper radius="xl" className="miniMetric">
-                          <Text className="miniMetricValue">98%</Text>
-                          <Text className="miniMetricLabel">{t("marketing.metrics.polish")}</Text>
-                        </Paper>
-                        <Paper radius="xl" className="miniMetric">
-                          <Text className="miniMetricValue">3s</Text>
-                          <Text className="miniMetricLabel">{t("marketing.metrics.speed")}</Text>
-                        </Paper>
-                      </SimpleGrid>
+                          return (
+                            <motion.div
+                              key={card.title}
+                              className={`swipeCard${isActive ? " active" : ""}`}
+                              animate={{
+                                scale: isActive ? 1 : relativeIndex === 1 ? 0.94 : 0.88,
+                                y: isActive ? 0 : relativeIndex === 1 ? 18 : 30,
+                                x: isActive ? 0 : relativeIndex === 1 ? 10 : 0,
+                                rotate: isActive ? 0 : relativeIndex === 1 ? -4 : 4,
+                                opacity: relativeIndex > 2 ? 0 : isActive ? 1 : 0.72,
+                              }}
+                              transition={{ duration: 0.45, ease: "easeOut" }}
+                            >
+                              <div className="swipeCardMedia" />
+                              <div className="swipeCardBody">
+                                <Group justify="space-between" align="flex-start">
+                                  <div>
+                                    <Text className="swipeCardTitle">{card.title}</Text>
+                                    <Text className="swipeCardMeta">{card.meta}</Text>
+                                  </div>
+                                  <Badge radius="xl" className="swipeDecision">
+                                    {isActive ? card.decision : card.secondaryDecision}
+                                  </Badge>
+                                </Group>
+                                <Text className="swipeCardText">{card.text}</Text>
+                              </div>
+                            </motion.div>
+                          );
+                        })}
+                      </div>
                     </motion.div>
-                  </AnimatePresence>
+
+                    <motion.div
+                      className="previewPhone aiPhone"
+                      initial={{ opacity: 0, x: -24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.45, delay: 0.06 }}
+                    >
+                      <Group justify="space-between" className="previewPhoneTop">
+                        <div>
+                          <Text className="previewLabel">
+                            {t("marketing.appPreview.aiBadge")}
+                          </Text>
+                          <Title order={4}>{t("marketing.appPreview.aiTitle")}</Title>
+                        </div>
+                        <ThemeIcon size={42} radius={16} variant="light" color="green">
+                          <Bot size={22} />
+                        </ThemeIcon>
+                      </Group>
+
+                      <Paper className="aiPromptBubble" radius="xl">
+                        <Text>{t("marketing.appPreview.aiPrompt")}</Text>
+                      </Paper>
+
+                      <Stack gap="sm" className="aiFields">
+                        {aiSteps.map((step, index) => {
+                          const isFilled = index <= aiStepIndex;
+
+                          return (
+                            <motion.div
+                              key={step.label}
+                              className={`aiField${isFilled ? " filled" : ""}`}
+                              animate={{ opacity: isFilled ? 1 : 0.55, y: isFilled ? 0 : 6 }}
+                              transition={{ duration: 0.28 }}
+                            >
+                              <div>
+                                <Text className="aiFieldLabel">{step.label}</Text>
+                                <Text className="aiFieldValue">{isFilled ? step.value : "..."}</Text>
+                              </div>
+                              <ThemeIcon
+                                size={30}
+                                radius="xl"
+                                variant={isFilled ? "filled" : "light"}
+                                color="green"
+                              >
+                                <Check size={16} />
+                              </ThemeIcon>
+                            </motion.div>
+                          );
+                        })}
+                      </Stack>
+                    </motion.div>
+                  </div>
+
+                  <SimpleGrid cols={2} spacing="sm" className="miniMetrics">
+                    <Paper radius="xl" className="miniMetric">
+                      <Text className="miniMetricValue">98%</Text>
+                      <Text className="miniMetricLabel">{t("marketing.metrics.polish")}</Text>
+                    </Paper>
+                    <Paper radius="xl" className="miniMetric">
+                      <Text className="miniMetricValue">3s</Text>
+                      <Text className="miniMetricLabel">{t("marketing.metrics.speed")}</Text>
+                    </Paper>
+                  </SimpleGrid>
 
                   <Group gap="xs" className="showcaseDots">
                     {slides.map((item, index) => (
@@ -330,7 +436,7 @@ export default function Home() {
                     <Text>{t("itemDownload.androidText")}</Text>
                     <Group gap="xs" className="downloadLink">
                       <span>{t("itemDownload.downloadNow")}</span>
-                      <ArrowRight size={16} />
+                      {inlineArrow}
                     </Group>
                   </Card>
                 </motion.div>
@@ -349,7 +455,7 @@ export default function Home() {
                     <Text>{t("itemDownload.iosText")}</Text>
                     <Group gap="xs" className="downloadLink">
                       <span>{t("itemDownload.downloadNow")}</span>
-                      <ArrowRight size={16} />
+                      {inlineArrow}
                     </Group>
                   </Card>
                 </motion.div>

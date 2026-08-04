@@ -56,7 +56,8 @@ export default function Navbar({ colorScheme, onToggleColorScheme }) {
   const { t, i18n } = useTranslation();
   const [opened, setOpened] = useState(false);
   const [messageIndex, setMessageIndex] = useState(0);
-  const orderedNavItems = i18n.language === "ar" ? [...navItems].reverse() : navItems;
+  const isArabic = i18n.language === "ar";
+  const orderedNavItems = isArabic ? [...navItems].reverse() : navItems;
 
   const topBarMessages = [
     t("topBar.messages.one"),
@@ -101,6 +102,7 @@ export default function Navbar({ colorScheme, onToggleColorScheme }) {
         size="md"
         className="primaryCta"
         leftSection={<Download size={16} />}
+        visibleFrom="md"
       >
         {t("itemDownload.downloadNow")}
       </Button>
@@ -109,6 +111,7 @@ export default function Navbar({ colorScheme, onToggleColorScheme }) {
         onClick={() => setOpened((current) => !current)}
         hiddenFrom="md"
         aria-label={opened ? t("topBar.closeMenu") : t("topBar.openMenu")}
+        className="navBurger"
       />
     </Group>
   );
@@ -198,12 +201,13 @@ export default function Navbar({ colorScheme, onToggleColorScheme }) {
         opened={opened}
         onClose={() => setOpened(false)}
         position={i18n.language === "ar" ? "right" : "left"}
-        title="SawaSwap"
+        dir={isArabic ? "rtl" : "ltr"}
+        title={<img src={logo} alt="SawaSwap" className="drawerLogo" />}
         padding="lg"
-        size="88%"
+        size={{ base: "88%", sm: 420 }}
         classNames={{ content: "mobileDrawer" }}
       >
-        <Stack gap="sm">
+        <Stack gap="sm" className="mobileDrawerStack">
           {orderedNavItems.map((item) => (
             <Button
               key={item.key}
@@ -211,7 +215,7 @@ export default function Navbar({ colorScheme, onToggleColorScheme }) {
               to={item.to}
               justify="space-between"
               variant="subtle"
-              color="gray"
+              color="green"
               radius="xl"
               className="mobileNavLink"
               onClick={() => setOpened(false)}
@@ -225,8 +229,9 @@ export default function Navbar({ colorScheme, onToggleColorScheme }) {
             href={IOS_APP_URL}
             radius="xl"
             size="lg"
-            className="primaryCta"
-            leftSection={<Download size={16} />}
+            className="primaryCta mobileDrawerCta"
+            leftSection={isArabic ? undefined : <Download size={16} />}
+            rightSection={isArabic ? <Download size={16} /> : undefined}
           >
             {t("itemDownload.downloadNow")}
           </Button>

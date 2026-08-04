@@ -40,6 +40,12 @@
   box-sizing: border-box;
 }
 
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -91,8 +97,6 @@ textarea {
 }
 
 .siteHeader {
-  position: sticky;
-  top: 0;
   z-index: 50;
   padding: 14px 14px 0;
 }
@@ -124,6 +128,14 @@ textarea {
 .ribbonActions {
   display: flex;
   align-items: center;
+}
+
+.ribbonSocials {
+  justify-self: start;
+}
+
+.ribbonActions {
+  justify-self: end;
 }
 
 .ribbonIcon,
@@ -203,6 +215,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 14px;
+  justify-self: start;
 }
 
 .brandLogo {
@@ -275,6 +288,13 @@ textarea {
   justify-self: end;
 }
 
+.navBurger {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface-strong) 92%, transparent);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
 .primaryCta,
 .secondaryCta,
 .primaryBtn,
@@ -314,6 +334,107 @@ textarea {
 
 .mobileDrawer {
   border-left: 1px solid var(--line);
+  background:
+    radial-gradient(circle at top, rgba(17, 201, 107, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 248, 255, 0.98) 100%);
+}
+
+.mobileDrawer .mantine-Drawer-header {
+  background: transparent;
+  color: var(--text);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mobileDrawer .mantine-Drawer-title {
+  color: var(--text);
+}
+
+.mobileDrawer .mantine-Drawer-close {
+  color: var(--text);
+}
+
+.mobileDrawer .mantine-Drawer-body {
+  padding-top: 16px;
+}
+
+.drawerLogo {
+  display: block;
+  width: auto;
+  height: 28px;
+  object-fit: contain;
+}
+
+.mobileNavLink {
+  width: 100%;
+  min-height: 52px;
+  justify-content: space-between;
+  padding-inline: 18px;
+  background: rgba(13, 43, 92, 0.04);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mobileNavLink .mantine-Button-inner {
+  width: 100%;
+}
+
+.mobileNavLink .mantine-Button-label {
+  width: 100%;
+  text-align: start;
+}
+
+.mobileDrawerCta .mantine-Button-inner {
+  width: 100%;
+  justify-content: center;
+}
+
+.mobileDrawerCta .mantine-Button-label {
+  text-align: center;
+}
+
+.mobileNavLink.active,
+.mobileNavLink:hover {
+  background: rgba(17, 201, 107, 0.14);
+  color: var(--text);
+}
+
+.mobileDrawerCta {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.mobileDrawerStack {
+  direction: inherit;
+}
+
+:root[data-theme="dark"] .mobileDrawer {
+  background:
+    radial-gradient(circle at top, rgba(17, 201, 107, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(9, 24, 50, 0.98) 0%, rgba(7, 20, 42, 0.98) 100%);
+}
+
+:root[data-theme="dark"] .mobileDrawer .mantine-Drawer-header {
+  color: #f4f7fb;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .mobileDrawer .mantine-Drawer-title,
+:root[data-theme="dark"] .mobileDrawer .mantine-Drawer-close {
+  color: #f4f7fb;
+}
+
+:root[data-theme="dark"] .mobileNavLink {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #f4f7fb;
+}
+
+:root[data-theme="dark"] .mobileNavLink.active,
+:root[data-theme="dark"] .mobileNavLink:hover {
+  color: #ffffff;
 }
 
 .homePage {
@@ -521,6 +642,139 @@ textarea {
   letter-spacing: 0.08em;
 }
 
+.appPreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.previewPhone {
+  border-radius: 28px;
+  padding: 18px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-soft);
+}
+
+.previewPhoneTop {
+  margin-bottom: 16px;
+}
+
+.previewPhoneTop h4 {
+  margin: 6px 0 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+}
+
+.previewLabel {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.swipeStack {
+  position: relative;
+  min-height: 290px;
+}
+
+.swipeCard {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 30px rgba(4, 16, 34, 0.08);
+}
+
+.swipeCardMedia {
+  height: 132px;
+  background:
+    linear-gradient(135deg, rgba(17, 201, 107, 0.2), rgba(13, 43, 92, 0.16)),
+    radial-gradient(circle at top right, rgba(17, 201, 107, 0.38), transparent 35%);
+}
+
+.swipeCardBody {
+  padding: 16px;
+}
+
+.swipeCardTitle {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.swipeCardMeta,
+.swipeCardText {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.swipeCardMeta {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.swipeCardText {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.swipeDecision {
+  background: rgba(17, 201, 107, 0.12);
+  color: var(--teal-strong);
+}
+
+.aiPromptBubble {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: rgba(17, 201, 107, 0.08);
+  border: 1px solid rgba(17, 201, 107, 0.16);
+}
+
+.aiPromptBubble p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.aiFields {
+  min-height: 266px;
+}
+
+.aiField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid var(--line);
+}
+
+.aiField.filled {
+  box-shadow: 0 12px 24px rgba(17, 201, 107, 0.1);
+}
+
+.aiFieldLabel {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aiFieldValue {
+  margin-top: 5px;
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 .showcaseStage {
   min-height: 405px;
   display: flex;
@@ -565,6 +819,17 @@ textarea {
 
 :root[data-theme="dark"] .miniMetric {
   background: rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme="dark"] .previewPhone,
+:root[data-theme="dark"] .aiField,
+:root[data-theme="dark"] .swipeCard {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme="dark"] .aiPromptBubble {
+  background: rgba(17, 201, 107, 0.08);
+  border-color: rgba(17, 201, 107, 0.14);
 }
 
 .miniMetricValue {
@@ -1438,6 +1703,40 @@ textarea {
   text-align: right;
 }
 
+[dir="rtl"] .brandLink {
+  justify-self: end;
+}
+
+[dir="rtl"] .navDesktopActions {
+  justify-self: start;
+}
+
+[dir="rtl"] .ribbonSocials {
+  justify-self: end;
+}
+
+[dir="rtl"] .ribbonActions {
+  justify-self: start;
+}
+
+[dir="rtl"] .mobileDrawer {
+  border-left: 0;
+  border-right: 1px solid var(--line);
+}
+
+[dir="rtl"] .mobileNavLink {
+  text-align: right;
+}
+
+[dir="rtl"] .mobileNavLink .mantine-Button-inner,
+[dir="rtl"] .mobileDrawerCta .mantine-Button-inner {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .mobileNavLink .mantine-Button-label {
+  text-align: right;
+}
+
 
 @keyframes floatOrb {
   0%,
@@ -1480,6 +1779,7 @@ textarea {
   .navPanelInner {
     grid-template-columns: auto auto;
     justify-content: space-between;
+    gap: 16px;
   }
 
   .footerCallout,
@@ -1497,14 +1797,36 @@ textarea {
 
 @media (max-width: 900px) {
   .siteRibbonInner {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto auto;
     padding-top: 12px;
     padding-bottom: 12px;
-    justify-items: center;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ribbonTicker {
+    grid-column: 1 / -1;
+    min-height: 36px;
+    margin-top: 2px;
+    padding-top: 2px;
   }
 
   .ribbonMessage {
     text-align: center;
+    justify-content: center;
+    white-space: normal;
+    line-height: 1.4;
+    font-size: 12px;
+  }
+
+  .navPanelInner {
+    min-height: 74px;
+  }
+
+  .brandLogo {
+    height: 44px;
+    max-width: min(62vw, 240px);
   }
 
   .heroShell {
@@ -1540,16 +1862,56 @@ textarea {
   }
 
   .navPanelInner {
-    min-height: 74px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 70px;
   }
 
-  .brandMark {
-    width: 46px;
-    height: 46px;
+  .siteRibbonInner {
+    gap: 10px;
   }
 
-  .brandTitle {
-    font-size: 20px;
+  .siteRibbon {
+    border-radius: 22px 22px 16px 16px;
+  }
+
+  .ribbonIcon,
+  .glassAction {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .glassToggle {
+    min-height: 32px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+
+  .ribbonSocials,
+  .ribbonActions {
+    gap: 8px;
+  }
+
+  .ribbonTicker {
+    min-height: 40px;
+  }
+
+  .ribbonMessage {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .brandLink {
+    min-width: 0;
+  }
+
+  .brandLogo {
+    height: 38px;
+    max-width: min(58vw, 210px);
+  }
+
+  .navDesktopActions {
+    gap: 8px;
   }
 
   .heroTitle,

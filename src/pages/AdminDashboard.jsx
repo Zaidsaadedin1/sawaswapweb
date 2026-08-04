@@ -14,6 +14,7 @@ import {
   List,
   ListItemButton,
   ListItemText,
+  LinearProgress,
   MenuItem,
   Paper,
   Stack,
@@ -55,13 +56,13 @@ import {
   SlidersHorizontal,
   Tag,
   Trash2,
+  X,
   User,
   UserRound,
   Users,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { adminResources } from "../admin/resources";
-import TopBar from "../components/TopBar";
+import { adminResourceMap, adminResources } from "../admin/resources";
 import { useAdminAuth } from "../context/useAdminAuth";
 
 const OVERVIEW_VIEW = "__overview__";
@@ -79,36 +80,62 @@ const theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#0f766e",
-      dark: "#115e59",
-      light: "#5eead4",
+      main: "#0d2b5c",
+      dark: "#091d3f",
+      light: "#325b9a",
     },
     secondary: {
-      main: "#f97316",
+      main: "#11c96b",
     },
     background: {
-      default: "#f3efe7",
-      paper: "#fffdfa",
+      default: "#eef4fb",
+      paper: "#ffffff",
     },
     success: {
-      main: "#15803d",
+      main: "#0ea85a",
     },
     warning: {
       main: "#d97706",
     },
     error: {
-      main: "#b91c1c",
+      main: "#c62828",
     },
   },
   shape: {
-    borderRadius: 18,
+    borderRadius: 0,
   },
   typography: {
-    fontFamily: '"Space Grotesk", "Segoe UI", sans-serif',
+    fontFamily: '"Plus Jakarta Sans", "Space Grotesk", "Segoe UI", sans-serif',
     h1: { fontWeight: 700 },
     h2: { fontWeight: 700 },
     h3: { fontWeight: 700 },
     button: { textTransform: "none", fontWeight: 700 },
+  },
+  components: {
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          borderRadius: 0,
+          boxShadow: "0 18px 45px rgba(13, 43, 92, 0.08)",
+        },
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: 0,
+          paddingInline: 16,
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          borderRadius: 0,
+          fontWeight: 700,
+        },
+      },
+    },
   },
 });
 
@@ -164,6 +191,41 @@ function isProbablyImageUrl(value) {
 
   const trimmedValue = value.trim().toLowerCase();
   return /^https?:\/\//.test(trimmedValue) && /\.(avif|gif|jpe?g|png|svg|webp)(\?|#|$)/.test(trimmedValue);
+}
+
+function extractMessageImages(message) {
+  if (!message || typeof message !== "object") {
+    return [];
+  }
+
+  const imageCandidates = [];
+
+  Object.entries(message).forEach(([key, value]) => {
+    if (key === "sender_avatar_url") {
+      return;
+    }
+
+    if (typeof value === "string" && isProbablyImageUrl(value)) {
+      imageCandidates.push(value);
+      return;
+    }
+
+    if (Array.isArray(value)) {
+      value.forEach((entry) => {
+        if (typeof entry === "string" && isProbablyImageUrl(entry)) {
+          imageCandidates.push(entry);
+        } else if (entry && typeof entry === "object") {
+          Object.values(entry).forEach((nestedValue) => {
+            if (typeof nestedValue === "string" && isProbablyImageUrl(nestedValue)) {
+              imageCandidates.push(nestedValue);
+            }
+          });
+        }
+      });
+    }
+  });
+
+  return uniqueValues(imageCandidates);
 }
 
 function getModerationDisplayValue(resource, column, row) {
@@ -283,6 +345,10 @@ async function loadProfilesMap(supabase, userIds) {
   return Object.fromEntries((data || []).map((profile) => [profile.id, profile]));
 }
 
+function getUniqueConversationIds(rows, key) {
+  return uniqueValues((rows || []).map((row) => row?.[key]));
+}
+
 function groupRowsBy(rows, key) {
   return rows.reduce((accumulator, row) => {
     const groupKey = row[key];
@@ -308,28 +374,69 @@ function buildConversationThread(messages, profilesById) {
 
 async function enrichMatchRows(rows, supabase) {
   const matchIds = uniqueValues(rows.map((row) => row.id));
+  const itemIds = uniqueValues(rows.map((row) => row.item_id));
   const userIds = uniqueValues(rows.flatMap((row) => [row.owner_id, row.interested_user_id]));
-  const [profilesById, matchMessagesResult] = await Promise.all([
+  const [profilesById, itemsResult, itemImagesResult, matchMessagesResult] = await Promise.all([
     loadProfilesMap(supabase, userIds),
+    itemIds.length ? supabase.from("items").select("id, title, status").in("id", itemIds) : Promise.resolve({ data: [], error: null }),
+    itemIds.length
+      ? supabase.from("item_images").select("item_id, image_url, sort_order, is_main").in("item_id", itemIds).order("is_main", { ascending: false }).order("sort_order", { ascending: true })
+      : Promise.resolve({ data: [], error: null }),
     matchIds.length
       ? supabase.from("match_messages").select("id, match_id, sender_id, message, created_at").in("match_id", matchIds).order("created_at", { ascending: true })
       : Promise.resolve({ data: [], error: null }),
   ]);
 
+  if (itemsResult.error) {
+    throw itemsResult.error;
+  }
+
+  if (itemImagesResult.error) {
+    throw itemImagesResult.error;
+  }
+
   if (matchMessagesResult.error) {
     throw matchMessagesResult.error;
   }
 
+  const itemsById = Object.fromEntries((itemsResult.data || []).map((item) => [item.id, item]));
+  const imagesByItemId = groupRowsBy(itemImagesResult.data || [], "item_id");
   const messagesByMatchId = groupRowsBy(matchMessagesResult.data || [], "match_id");
 
   return rows.map((row) => {
     const ownerProfile = profilesById[row.owner_id];
     const interestedProfile = profilesById[row.interested_user_id];
+    const item = itemsById[row.item_id];
+    const itemImage = imagesByItemId[row.item_id]?.[0]?.image_url || "";
 
     return {
       ...row,
       owner_name: getProfileName(ownerProfile, row.owner_id),
+      owner_avatar_url: ownerProfile?.avatar_url || "",
       interested_user_name: getProfileName(interestedProfile, row.interested_user_id),
+      interested_user_avatar_url: interestedProfile?.avatar_url || "",
+      item_title: item?.title || row.item_id,
+      item_status: item?.status || "",
+      item_image_url: itemImage,
+      owner_profile_preview: {
+        id: row.owner_id,
+        label: getProfileName(ownerProfile, row.owner_id),
+        imageUrl: ownerProfile?.avatar_url || "",
+        table: "profiles",
+      },
+      interested_profile_preview: {
+        id: row.interested_user_id,
+        label: getProfileName(interestedProfile, row.interested_user_id),
+        imageUrl: interestedProfile?.avatar_url || "",
+        table: "profiles",
+      },
+      matched_item_preview: {
+        id: row.item_id,
+        label: item?.title || row.item_id,
+        imageUrl: itemImage,
+        secondary: item?.status || "",
+        table: "items",
+      },
       conversation_participants: `${getProfileName(ownerProfile, row.owner_id)} <-> ${getProfileName(interestedProfile, row.interested_user_id)}`,
       conversation_thread: buildConversationThread(messagesByMatchId[row.id], profilesById),
     };
@@ -535,6 +642,32 @@ function isFieldRequired(fieldConfig, formState) {
   }
 
   return Boolean(fieldConfig.required);
+}
+
+function isFieldVisibleInMode(resource, fieldName, fieldConfig, formState, mode) {
+  if (!isFieldVisible(fieldConfig, formState)) {
+    return false;
+  }
+
+  if (mode === "view") {
+    return true;
+  }
+
+  if (mode === "create" && fieldConfig.hideInCreate) {
+    return false;
+  }
+
+  if (mode === "edit" && fieldConfig.hideInEdit) {
+    return false;
+  }
+
+  const allowedFields = resource.formFields?.[mode];
+
+  if (Array.isArray(allowedFields) && !allowedFields.includes(fieldName)) {
+    return false;
+  }
+
+  return !fieldConfig.readOnly;
 }
 
 function getResourceLabel(t, resource) {
@@ -780,6 +913,41 @@ function CellPreview({ resource, column, row }) {
   );
 }
 
+function LinkedRecordCell({ value, onOpen }) {
+  if (!value || typeof value !== "object") {
+    return <Typography variant="body2">—</Typography>;
+  }
+
+  const imageAlt = value.label || value.id || "preview";
+
+  return (
+    <Stack direction="row" spacing={1.25} alignItems="center" sx={{ minWidth: 0, width: "100%" }}>
+      {value.imageUrl ? (
+        <Box component="img" src={value.imageUrl} alt={imageAlt} sx={{ width: 42, height: 42, objectFit: "cover", border: "1px solid", borderColor: "divider", flexShrink: 0 }} />
+      ) : (
+        <Avatar src="" alt={imageAlt} sx={{ width: 42, height: 42, flexShrink: 0 }}>
+          {String(value.label || value.id || "?").charAt(0)}
+        </Avatar>
+      )}
+      <Box sx={{ minWidth: 0, flex: 1 }}>
+        <Typography variant="body2" sx={{ fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          {value.label || value.id}
+        </Typography>
+        {value.secondary ? (
+          <Typography variant="caption" color="text.secondary" sx={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            {value.secondary}
+          </Typography>
+        ) : null}
+      </Box>
+      <Tooltip title="Open record">
+        <IconButton size="small" onClick={onOpen}>
+          <Eye size={16} />
+        </IconButton>
+      </Tooltip>
+    </Stack>
+  );
+}
+
 function FormField({ resource, fieldName, fieldConfig, value, onChange, readOnly, required }) {
   const { t } = useTranslation();
   const label = getFieldLabel(t, resource, fieldName);
@@ -882,7 +1050,7 @@ function ResourceFormDrawer({ open, resource, mode, record, onClose, onSubmit, b
       const payload = {};
 
       Object.entries(resource.fields).forEach(([fieldName, fieldConfig]) => {
-        if (fieldConfig.readOnly || isViewMode || !isFieldVisible(fieldConfig, formState) || fieldConfig.virtual) {
+        if (isViewMode || !isFieldVisibleInMode(resource, fieldName, fieldConfig, formState, mode) || fieldConfig.virtual) {
           return;
         }
 
@@ -917,7 +1085,7 @@ function ResourceFormDrawer({ open, resource, mode, record, onClose, onSubmit, b
 
         <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
           {Object.entries(resource.fields).map(([fieldName, fieldConfig]) => {
-            if (!isFieldVisible(fieldConfig, formState)) {
+            if (!isFieldVisibleInMode(resource, fieldName, fieldConfig, formState, mode)) {
               return null;
             }
 
@@ -1014,12 +1182,88 @@ async function loadConversation(resource, row, supabase) {
   const isMatchConversation = ["matches", "match_messages"].includes(resource.table);
   const messageTable = isMatchConversation ? "match_messages" : "offer_messages";
   const foreignKey = isMatchConversation ? "match_id" : "offer_id";
-  const conversationId = resource.table === "matches" || resource.table === "trade_offers" ? row.id : row[foreignKey];
+  const threadTable = isMatchConversation ? "matches" : "trade_offers";
+  const primaryId = resource.table === "matches" || resource.table === "trade_offers" ? row.id : row[foreignKey];
+  const firstUserKey = isMatchConversation ? "owner_id" : "requester_id";
+  const secondUserKey = isMatchConversation ? "interested_user_id" : "owner_id";
+  const titleFallback = row.conversation_participants || `${resource.label} ${primaryId}`;
+
+  let participantThread = row;
+
+  if (resource.table === "match_messages" || resource.table === "offer_messages") {
+    const { data: threadRow, error: threadError } = await supabase
+      .from(threadTable)
+      .select(`id, ${firstUserKey}, ${secondUserKey}`)
+      .eq("id", primaryId)
+      .maybeSingle();
+
+    if (threadError) {
+      throw threadError;
+    }
+
+    participantThread = { ...row, ...threadRow };
+  }
+
+  const firstUserId = participantThread?.[firstUserKey];
+  const secondUserId = participantThread?.[secondUserKey];
+
+  if (!firstUserId || !secondUserId) {
+    const { data, error } = await supabase
+      .from(messageTable)
+      .select("*")
+      .eq(foreignKey, primaryId)
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      throw error;
+    }
+
+    const profilesById = await loadProfilesMap(
+      supabase,
+      uniqueValues((data || []).map((entry) => entry.sender_id))
+    );
+
+    return {
+      title: titleFallback,
+      subtitle: `${messageTable} / ${primaryId}`,
+      messages: (data || []).map((entry) => ({
+        ...entry,
+        sender_name: getProfileName(profilesById[entry.sender_id], entry.sender_id),
+        sender_avatar_url: profilesById[entry.sender_id]?.avatar_url || "",
+        thread_label: `${messageTable} / ${entry[foreignKey]}`,
+        image_urls: extractMessageImages(entry),
+      })),
+    };
+  }
+
+  const { data: relatedThreads, error: relatedThreadsError } = await supabase
+    .from(threadTable)
+    .select(`id, ${firstUserKey}, ${secondUserKey}`)
+    .in(firstUserKey, [firstUserId, secondUserId])
+    .in(secondUserKey, [firstUserId, secondUserId]);
+
+  if (relatedThreadsError) {
+    throw relatedThreadsError;
+  }
+
+  const relevantThreadIds = getUniqueConversationIds(
+    (relatedThreads || []).filter((entry) => {
+      const left = participantThread?.[firstUserKey] ?? firstUserId;
+      const right = participantThread?.[secondUserKey] ?? secondUserId;
+      return (
+        (entry[firstUserKey] === left && entry[secondUserKey] === right) ||
+        (entry[firstUserKey] === right && entry[secondUserKey] === left)
+      );
+    }),
+    "id"
+  );
+
+  const threadIds = relevantThreadIds.length > 0 ? relevantThreadIds : [primaryId];
 
   const { data, error } = await supabase
     .from(messageTable)
-    .select("id, sender_id, message, created_at, is_read")
-    .eq(foreignKey, conversationId)
+    .select("*")
+    .in(foreignKey, threadIds)
     .order("created_at", { ascending: true });
 
   if (error) {
@@ -1028,22 +1272,32 @@ async function loadConversation(resource, row, supabase) {
 
   const profilesById = await loadProfilesMap(
     supabase,
-    uniqueValues((data || []).map((entry) => entry.sender_id))
+    uniqueValues([firstUserId, secondUserId, ...(data || []).map((entry) => entry.sender_id)])
   );
 
+  const title = `${getProfileName(profilesById[firstUserId], firstUserId)} <-> ${getProfileName(profilesById[secondUserId], secondUserId)}`;
+  const subtitle =
+    threadIds.length > 1
+      ? `${messageTable} / ${threadIds.length} threads`
+      : `${messageTable} / ${primaryId}`;
+
   return {
-    title: row.conversation_participants || `${resource.label} ${conversationId}`,
-    subtitle: `${messageTable} / ${conversationId}`,
+    title,
+    subtitle,
+    participant_ids: [firstUserId, secondUserId],
     messages: (data || []).map((entry) => ({
       ...entry,
       sender_name: getProfileName(profilesById[entry.sender_id], entry.sender_id),
       sender_avatar_url: profilesById[entry.sender_id]?.avatar_url || "",
+      thread_label: `${messageTable} / ${entry[foreignKey]}`,
+      image_urls: extractMessageImages(entry),
     })),
   };
 }
 
 function ConversationDrawer({ open, title, subtitle, messages, loading, error, onClose }) {
   const { t } = useTranslation();
+  const participantIds = uniqueValues(messages.map((message) => message.sender_id));
 
   return (
     <PanelDrawer open={open} title={title || t("admin.actions.messages")} subtitle={subtitle || t("admin.conversation.subtitleFallback")} onClose={onClose}>
@@ -1054,36 +1308,75 @@ function ConversationDrawer({ open, title, subtitle, messages, loading, error, o
         {!loading &&
           !error &&
           messages.map((message) => (
+            (() => {
+              const senderIndex = participantIds.indexOf(message.sender_id);
+              const isLeftSide = senderIndex <= 0;
+
+              return (
             <Stack
               key={message.id}
               direction="row"
               spacing={1.5}
               alignItems="flex-start"
-              sx={{ justifyContent: "flex-start" }}
+              sx={{ justifyContent: isLeftSide ? "flex-start" : "flex-end" }}
             >
-              <Avatar src={message.sender_avatar_url} alt={message.sender_name}>
-                {message.sender_name?.[0] || t("admin.conversation.unknownInitial")}
-              </Avatar>
+              {isLeftSide ? (
+                <Avatar src={message.sender_avatar_url} alt={message.sender_name}>
+                  {message.sender_name?.[0] || t("admin.conversation.unknownInitial")}
+                </Avatar>
+              ) : null}
               <Box
                 sx={{
                   maxWidth: "85%",
                   px: 2,
                   py: 1.5,
-                  borderRadius: 3,
-                  bgcolor: alpha(theme.palette.primary.main, 0.08),
+                  bgcolor: isLeftSide ? alpha(theme.palette.primary.main, 0.08) : alpha(theme.palette.secondary.main, 0.12),
                   border: "1px solid",
-                  borderColor: alpha(theme.palette.primary.main, 0.16),
+                  borderColor: isLeftSide ? alpha(theme.palette.primary.main, 0.16) : alpha(theme.palette.secondary.main, 0.18),
+                  textAlign: isLeftSide ? "left" : "right",
                 }}
               >
                 <Typography variant="subtitle2">{message.sender_name}</Typography>
                 <Typography variant="body2" sx={{ whiteSpace: "pre-wrap", mt: 0.5 }}>
                   {message.message}
                 </Typography>
+                {Array.isArray(message.image_urls) && message.image_urls.length > 0 ? (
+                  <Stack direction="row" spacing={1} sx={{ mt: 1.25, justifyContent: isLeftSide ? "flex-start" : "flex-end", flexWrap: "wrap" }}>
+                    {message.image_urls.map((imageUrl, index) => (
+                      <Box
+                        key={`${message.id}-image-${index}`}
+                        component="img"
+                        src={imageUrl}
+                        alt={t("admin.messages.imagePreviewAlt", { index: index + 1 })}
+                        sx={{
+                          width: 148,
+                          maxWidth: "100%",
+                          height: 148,
+                          objectFit: "cover",
+                          border: "1px solid",
+                          borderColor: "divider",
+                        }}
+                      />
+                    ))}
+                  </Stack>
+                ) : null}
+                {message.thread_label ? (
+                  <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
+                    {message.thread_label}
+                  </Typography>
+                ) : null}
                 <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
                   {formatDateTimeValue(message.created_at)}
                 </Typography>
               </Box>
+              {!isLeftSide ? (
+                <Avatar src={message.sender_avatar_url} alt={message.sender_name}>
+                  {message.sender_name?.[0] || t("admin.conversation.unknownInitial")}
+                </Avatar>
+              ) : null}
             </Stack>
+              );
+            })()
           ))}
       </Stack>
     </PanelDrawer>
@@ -1136,6 +1429,46 @@ function SummaryCard({ title, value, hint, icon: Icon, tone = "primary" }) {
         </Stack>
       </CardContent>
     </Card>
+  );
+}
+
+function OverviewMetricRow({ label, value, helper, progress, tone = "primary" }) {
+  const toneMap = {
+    primary: theme.palette.primary.main,
+    secondary: theme.palette.secondary.main,
+    success: theme.palette.success.main,
+    warning: theme.palette.warning.main,
+    error: theme.palette.error.main,
+  };
+
+  return (
+    <Paper variant="outlined" sx={{ p: 2, borderColor: alpha(toneMap[tone], 0.16) }}>
+      <Stack spacing={1.25}>
+        <Stack direction="row" justifyContent="space-between" spacing={2} alignItems="baseline">
+          <Typography variant="subtitle2" color="text.secondary">
+            {label}
+          </Typography>
+          <Typography variant="h5" sx={{ color: toneMap[tone] }}>
+            {value}
+          </Typography>
+        </Stack>
+        {typeof progress === "number" ? (
+          <LinearProgress
+            variant="determinate"
+            value={Math.max(0, Math.min(progress, 100))}
+            sx={{
+              height: 8,
+              borderRadius: 999,
+              bgcolor: alpha(toneMap[tone], 0.08),
+              "& .MuiLinearProgress-bar": { borderRadius: 999, bgcolor: toneMap[tone] },
+            }}
+          />
+        ) : null}
+        <Typography variant="body2" color="text.secondary">
+          {helper}
+        </Typography>
+      </Stack>
+    </Paper>
   );
 }
 
@@ -1203,12 +1536,27 @@ function OverviewPanel({ supabase, onOpenResource }) {
   const pendingOffers = snapshot.offers.filter((offer) => offer.status === "pending").length;
   const newUsers = snapshot.profiles.filter((profile) => new Date(profile.created_at).getTime() >= weekAgo).length;
   const activeMatches = snapshot.matches.filter((match) => match.status === "active").length;
+  const moderatedItems = snapshot.items.filter((item) => item.accepted != null).length;
+  const acceptedItems = snapshot.items.filter((item) => item.accepted === true).length;
+  const acceptanceRate = moderatedItems ? Math.round((acceptedItems / moderatedItems) * 100) : 0;
+  const resolvedReports = snapshot.reports.filter((report) => ["resolved", "dismissed", "closed"].includes(report.status)).length;
+  const reportResolutionRate = snapshot.reports.length ? Math.round((resolvedReports / snapshot.reports.length) * 100) : 0;
+  const flaggedProfiles = snapshot.profiles.filter((profile) =>
+    ["warned", "suspended", "banned", "reviewing"].includes(String(profile.moderation_status || "").toLowerCase())
+  ).length;
+  const stalePendingItems = snapshot.items.filter(
+    (item) => item.accepted == null && item.status !== "deleted" && new Date(item.created_at).getTime() < dayAgo
+  ).length;
 
   const recentReports = [...snapshot.reports]
     .sort((a, b) => compareValues(b.created_at, a.created_at))
     .slice(0, 5);
 
   const recentItems = [...snapshot.items]
+    .sort((a, b) => compareValues(b.created_at, a.created_at))
+    .slice(0, 5);
+
+  const recentUsers = [...snapshot.profiles]
     .sort((a, b) => compareValues(b.created_at, a.created_at))
     .slice(0, 5);
 
@@ -1246,7 +1594,75 @@ function OverviewPanel({ supabase, onOpenResource }) {
         />
       </Box>
 
-      <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", xl: "1.2fr 1fr" } }}>
+      <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", xl: "1.15fr 0.85fr" } }}>
+        <Paper sx={{ p: 2.5 }}>
+          <Stack direction={{ xs: "column", md: "row" }} justifyContent="space-between" spacing={2} sx={{ mb: 2 }}>
+            <Box>
+              <Typography variant="h6">{t("admin.overview.priority.title")}</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {t("admin.overview.priority.text")}
+              </Typography>
+            </Box>
+          </Stack>
+          <Box sx={{ display: "grid", gap: 1.5, gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" } }}>
+            <OverviewMetricRow
+              label={t("admin.overview.priority.pendingReview")}
+              value={pendingItems}
+              helper={t("admin.overview.priority.pendingReviewHint", { count: stalePendingItems })}
+              progress={snapshot.items.length ? (pendingItems / snapshot.items.length) * 100 : 0}
+              tone="warning"
+            />
+            <OverviewMetricRow
+              label={t("admin.overview.priority.openReports")}
+              value={openReports}
+              helper={t("admin.overview.priority.openReportsHint", { count: overdueReports })}
+              progress={snapshot.reports.length ? (openReports / snapshot.reports.length) * 100 : 0}
+              tone="error"
+            />
+            <OverviewMetricRow
+              label={t("admin.overview.priority.pendingOffers")}
+              value={pendingOffers}
+              helper={t("admin.overview.priority.pendingOffersHint")}
+              progress={snapshot.offers.length ? (pendingOffers / snapshot.offers.length) * 100 : 0}
+              tone="secondary"
+            />
+            <OverviewMetricRow
+              label={t("admin.overview.priority.flaggedProfiles")}
+              value={flaggedProfiles}
+              helper={t("admin.overview.priority.flaggedProfilesHint")}
+              progress={snapshot.profiles.length ? (flaggedProfiles / snapshot.profiles.length) * 100 : 0}
+              tone="primary"
+            />
+          </Box>
+        </Paper>
+
+        <Paper sx={{ p: 2.5 }}>
+          <Stack spacing={1.5}>
+            <Box>
+              <Typography variant="h6">{t("admin.overview.health.title")}</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {t("admin.overview.health.text")}
+              </Typography>
+            </Box>
+            <OverviewMetricRow
+              label={t("admin.overview.health.acceptanceRate")}
+              value={`${acceptanceRate}%`}
+              helper={t("admin.overview.health.acceptanceRateHint", { count: moderatedItems })}
+              progress={acceptanceRate}
+              tone="success"
+            />
+            <OverviewMetricRow
+              label={t("admin.overview.health.reportResolution")}
+              value={`${reportResolutionRate}%`}
+              helper={t("admin.overview.health.reportResolutionHint", { count: resolvedReports })}
+              progress={reportResolutionRate}
+              tone="primary"
+            />
+          </Stack>
+        </Paper>
+      </Box>
+
+      <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", xl: "1fr 1fr 1fr" } }}>
         <Paper sx={{ p: 2.5 }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
             <Box>
@@ -1316,6 +1732,46 @@ function OverviewPanel({ supabase, onOpenResource }) {
               ))}
           </Stack>
         </Paper>
+
+        <Paper sx={{ p: 2.5 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Box>
+              <Typography variant="h6">{t("admin.overview.recentUsers.title")}</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {t("admin.overview.recentUsers.text")}
+              </Typography>
+            </Box>
+            <Button size="small" onClick={() => onOpenResource("profiles")}>
+              {t("admin.overview.recentUsers.cta")}
+            </Button>
+          </Stack>
+          <Stack spacing={1.5}>
+            {loading ? <Typography color="text.secondary">{t("admin.messages.loading")}</Typography> : null}
+            {!loading &&
+              recentUsers.map((profile) => (
+                <Paper key={profile.id} variant="outlined" sx={{ p: 1.5 }}>
+                  <Stack direction="row" justifyContent="space-between" spacing={2}>
+                    <Box>
+                      <Typography variant="subtitle2">
+                        {profile.full_name || profile.username || profile.id}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {formatDateTimeValue(profile.created_at)}
+                      </Typography>
+                    </Box>
+                    <Stack alignItems="flex-end" spacing={1}>
+                      <Chip
+                        size="small"
+                        variant="outlined"
+                        label={profile.is_admin ? t("admin.overview.recentUsers.adminRole") : t("admin.overview.recentUsers.userRole")}
+                      />
+                      {profile.moderation_status ? <StatusChip value={profile.moderation_status} /> : null}
+                    </Stack>
+                  </Stack>
+                </Paper>
+              ))}
+          </Stack>
+        </Paper>
       </Box>
     </Stack>
   );
@@ -1327,9 +1783,11 @@ function AdminResourcePanel({ resource, supabase, moderatorId }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [viewRecord, setViewRecord] = useState(null);
+  const [linkedViewState, setLinkedViewState] = useState(null);
   const [editingRecord, setEditingRecord] = useState(null);
   const [passwordResetRecord, setPasswordResetRecord] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
+  const [broadcastOpen, setBroadcastOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [conversationOpen, setConversationOpen] = useState(false);
   const [conversationLoading, setConversationLoading] = useState(false);
@@ -1394,6 +1852,62 @@ function AdminResourcePanel({ resource, supabase, moderatorId }) {
       void loadRows();
     });
   }, [loadRows]);
+
+  const handleOpenLinkedRecord = useCallback(async (table, recordId) => {
+    const linkedResource = adminResourceMap[table];
+
+    if (!linkedResource || !recordId) {
+      return;
+    }
+
+    setError("");
+
+    try {
+      let query = supabase.from(linkedResource.table).select("*").eq(linkedResource.primaryKey, recordId);
+
+      if (linkedResource.table === "items") {
+        query = query.neq("status", "deleted");
+      }
+
+      const { data, error: linkedError } = await query.maybeSingle();
+
+      if (linkedError) {
+        throw linkedError;
+      }
+
+      if (!data) {
+        return;
+      }
+
+      let nextRow = data;
+
+      if (linkedResource.table === "items") {
+        const { data: imageRows, error: imageError } = await supabase
+          .from("item_images")
+          .select("item_id, image_url, sort_order, is_main")
+          .eq("item_id", data.id)
+          .order("is_main", { ascending: false })
+          .order("sort_order", { ascending: true });
+
+        if (imageError) {
+          throw imageError;
+        }
+
+        nextRow = {
+          ...nextRow,
+          item_images_preview: imageRows || [],
+        };
+      }
+
+      const [enrichedRow] = await enrichAdminRows(linkedResource, [nextRow], supabase);
+      setLinkedViewState({
+        resource: linkedResource,
+        record: enrichedRow || nextRow,
+      });
+    } catch (linkedViewError) {
+      setError(linkedViewError.message || t("admin.messages.loadError", { resource: getResourceLabel(t, linkedResource) }));
+    }
+  }, [supabase, t]);
 
   async function handleCreate(payload, formState) {
     setBusy(true);
@@ -1540,6 +2054,40 @@ function AdminResourcePanel({ resource, supabase, moderatorId }) {
     }
   }
 
+  async function handleBroadcastNotification(payload) {
+    setBusy(true);
+    setError("");
+
+    try {
+      const { data, error: invokeError } = await supabase.functions.invoke("admin-broadcast-notification", {
+        body: payload,
+      });
+
+      if (invokeError) {
+        throw invokeError;
+      }
+
+      if (data?.error) {
+        throw new Error(data.error);
+      }
+
+      window.alert(
+        t("admin.messages.broadcastSuccess", {
+          users: data?.usersQueued ?? 0,
+          sent: data?.pushSent ?? 0,
+          tokens: data?.tokensTargeted ?? 0,
+        })
+      );
+      setBroadcastOpen(false);
+      await loadRows();
+    } catch (broadcastError) {
+      setError(broadcastError.message || t("admin.messages.broadcastError"));
+      throw broadcastError;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const handleOpenConversation = useCallback(async (row) => {
     setConversationOpen(true);
     setConversationLoading(true);
@@ -1562,15 +2110,35 @@ function AdminResourcePanel({ resource, supabase, moderatorId }) {
       headerName: getFieldLabel(t, resource, column),
       minWidth: ["message", "description", "conversation_thread", "resolution_notes", "admin_moderation_notes", "admin_review_notes", "details"].includes(column)
         ? 240
+        : ["owner_profile_preview", "interested_profile_preview", "matched_item_preview"].includes(column)
+          ? 280
         : 160,
       flex: ["message", "description", "conversation_thread", "resolution_notes", "admin_moderation_notes", "admin_review_notes", "details"].includes(column)
         ? 1.5
+        : ["owner_profile_preview", "interested_profile_preview", "matched_item_preview"].includes(column)
+          ? 1.35
         : 1,
       sortable: true,
       filterable: true,
       valueGetter: (_value, row) => formatValue(resource, column, row),
       sortComparator: (left, right) => compareValues(left, right),
-      renderCell: (params) => <CellPreview resource={resource} column={column} row={params.row} />,
+      renderCell: (params) => {
+        if (resource.table === "matches" && ["owner_profile_preview", "interested_profile_preview", "matched_item_preview"].includes(column)) {
+          const value = params.row[column];
+          return (
+            <LinkedRecordCell
+              value={value}
+              onOpen={() => {
+                if (value?.table && value?.id) {
+                  void handleOpenLinkedRecord(value.table, value.id);
+                }
+              }}
+            />
+          );
+        }
+
+        return <CellPreview resource={resource} column={column} row={params.row} />;
+      },
     }));
 
     baseColumns.push({
@@ -1625,7 +2193,7 @@ function AdminResourcePanel({ resource, supabase, moderatorId }) {
     });
 
     return baseColumns;
-  }, [busy, handleDelete, handleOpenConversation, resource, t, visibleColumns]);
+  }, [busy, handleDelete, handleOpenConversation, handleOpenLinkedRecord, resource, t, visibleColumns]);
 
   return (
     <Stack spacing={2.5}>
@@ -1647,6 +2215,11 @@ function AdminResourcePanel({ resource, supabase, moderatorId }) {
             <Button variant="outlined" startIcon={<RefreshCw size={16} />} onClick={() => void loadRows()}>
               {t("admin.actions.refresh")}
             </Button>
+            {resource.table === "notifications" ? (
+              <Button variant="outlined" color="success" startIcon={<Bell size={16} />} onClick={() => setBroadcastOpen(true)}>
+                {t("admin.actions.sendBroadcast")}
+              </Button>
+            ) : null}
             {!isAuditOnlyResource(resource) ? (
               <Button variant="contained" startIcon={<Plus size={16} />} onClick={() => setIsCreating(true)}>
                 {t("admin.actions.add")}
@@ -1740,6 +2313,29 @@ function AdminResourcePanel({ resource, supabase, moderatorId }) {
         />
       ) : null}
 
+      {linkedViewState ? (
+        <ResourceFormDrawer
+          key={`${linkedViewState.resource.table}-linked-view-${getRowId(linkedViewState.resource, linkedViewState.record)}`}
+          open={Boolean(linkedViewState)}
+          resource={linkedViewState.resource}
+          mode="view"
+          record={linkedViewState.record}
+          onClose={() => setLinkedViewState(null)}
+          onSubmit={async () => {}}
+          busy={false}
+          supabase={supabase}
+        />
+      ) : null}
+
+      {broadcastOpen ? (
+        <BroadcastNotificationDrawer
+          open={broadcastOpen}
+          onClose={() => setBroadcastOpen(false)}
+          onSubmit={handleBroadcastNotification}
+          busy={busy}
+        />
+      ) : null}
+
       {passwordResetRecord ? (
         <PasswordResetDrawer
           key={`password-reset-${passwordResetRecord.id}`}
@@ -1774,6 +2370,71 @@ function DownloadIcon() {
   return <Columns3 size={16} />;
 }
 
+function BroadcastNotificationDrawer({ open, onClose, onSubmit, busy }) {
+  const { t } = useTranslation();
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [type, setType] = useState("broadcast");
+  const [data, setData] = useState("{}");
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setError("");
+
+    if (!title.trim() || !body.trim()) {
+      setError(t("admin.messages.broadcastRequired"));
+      return;
+    }
+
+    try {
+      const parsedData = data.trim() ? JSON.parse(data) : {};
+      await onSubmit({
+        title: title.trim(),
+        body: body.trim(),
+        type: type.trim() || "broadcast",
+        data: parsedData && typeof parsedData === "object" ? parsedData : {},
+      });
+    } catch (submitError) {
+      setError(submitError.message || t("admin.messages.broadcastError"));
+    }
+  }
+
+  return (
+    <PanelDrawer
+      open={open}
+      title={t("admin.drawer.broadcastTitle")}
+      subtitle={t("admin.drawer.broadcastSubtitle")}
+      onClose={onClose}
+    >
+      <Stack spacing={3} component="form" onSubmit={handleSubmit}>
+        {error ? <Chip color="error" label={error} sx={{ justifyContent: "flex-start", height: "auto", "& .MuiChip-label": { py: 1 } }} /> : null}
+        <TextField fullWidth size="small" label={t("admin.fields.title")} value={title} onChange={(event) => setTitle(event.target.value)} />
+        <TextField fullWidth size="small" label={t("admin.fields.body")} multiline minRows={4} value={body} onChange={(event) => setBody(event.target.value)} />
+        <TextField fullWidth size="small" label={t("admin.fields.type")} value={type} onChange={(event) => setType(event.target.value)} />
+        <TextField
+          fullWidth
+          size="small"
+          label={t("admin.fields.data")}
+          multiline
+          minRows={5}
+          value={data}
+          onChange={(event) => setData(event.target.value)}
+          helperText={t("admin.messages.broadcastDataHelp")}
+        />
+        <Stack direction="row" spacing={1.5} justifyContent="flex-end">
+          <Button variant="outlined" onClick={onClose}>
+            {t("admin.actions.cancel")}
+          </Button>
+          <Button variant="contained" type="submit" disabled={busy}>
+            {busy ? t("admin.actions.sending") : t("admin.actions.sendBroadcast")}
+          </Button>
+        </Stack>
+      </Stack>
+    </PanelDrawer>
+  );
+}
+
 export default function AdminDashboard() {
   const { t, i18n } = useTranslation();
   const { profile, signOut, supabase } = useAdminAuth();
@@ -1795,74 +2456,135 @@ export default function AdminDashboard() {
         width: { xs: 320, lg: 300 },
         minHeight: { xs: "100%", lg: "calc(100vh - 32px)" },
         height: "100%",
-        p: 0,
-        gap: 0,
+        p: { xs: 1.25, lg: 1.5 },
+        gap: 1.25,
         bgcolor: "background.paper",
-        borderRadius: 0,
+        borderRadius: { xs: 0, lg: 5 },
         borderRight: isRtl ? "none" : `1px solid ${alpha(theme.palette.primary.main, 0.08)}`,
         borderLeft: isRtl ? `1px solid ${alpha(theme.palette.primary.main, 0.08)}` : "none",
+        direction: isRtl ? "rtl" : "ltr",
       }}
     >
       <Paper
         sx={{
           p: 2,
-          borderRadius: 0,
+          borderRadius: 4,
           boxShadow: "none",
-          background: `linear-gradient(160deg, ${alpha(theme.palette.primary.main, 0.16)}, ${alpha(theme.palette.secondary.main, 0.12)})`,
+          background: `linear-gradient(165deg, ${alpha(theme.palette.primary.main, 0.08)}, ${alpha(theme.palette.secondary.main, 0.1)})`,
+          border: `1px solid ${alpha(theme.palette.primary.main, 0.08)}`,
         }}
       >
-        <Stack direction="row" spacing={1.5} alignItems="center">
-          <Box
-            sx={{
-              width: 44,
-              height: 44,
-              borderRadius: 3,
-              display: "grid",
-              placeItems: "center",
-              bgcolor: alpha(theme.palette.primary.main, 0.14),
-              color: "primary.main",
-            }}
-          >
-            <ShieldCheck size={20} />
-          </Box>
+        <Stack spacing={1.5}>
+          <Stack direction="row" spacing={1.25} alignItems="center" justifyContent="space-between">
+            <Box
+              sx={{
+                width: 42,
+                height: 42,
+                display: "grid",
+                placeItems: "center",
+                borderRadius: 3,
+                bgcolor: alpha(theme.palette.primary.main, 0.1),
+                color: "primary.main",
+              }}
+            >
+              <ShieldCheck size={20} />
+            </Box>
+            <Box sx={{ flex: 1, textAlign: isRtl ? "right" : "left" }}>
+              <Typography variant="subtitle1" fontWeight={700} lineHeight={1.2}>
+                {t("admin.dashboard.brand")}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {profile?.full_name || profile?.username || profile?.id || t("admin.messages.unknownUser")}
+              </Typography>
+            </Box>
+          </Stack>
           <Box>
-            <Typography variant="subtitle1" fontWeight={700}>
-              {t("admin.dashboard.brand")}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {profile?.full_name || profile?.username || profile?.id || t("admin.messages.unknownUser")}
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap justifyContent={isRtl ? "flex-end" : "flex-start"}>
+              <Chip
+                size="small"
+                icon={<ShieldCheck size={14} />}
+                label={t("admin.dashboard.badge")}
+                sx={{ bgcolor: alpha(theme.palette.secondary.main, 0.16), color: "primary.main" }}
+              />
+            </Stack>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.25, textAlign: isRtl ? "right" : "left" }}>
+              {t("admin.dashboard.text")}
             </Typography>
           </Box>
         </Stack>
       </Paper>
 
-      <Paper sx={{ flex: 1, minHeight: 0, overflow: "auto", borderRadius: 0, boxShadow: "none" }}>
+      <Paper sx={{ flex: 1, minHeight: 0, overflow: "auto", borderRadius: 4, boxShadow: "none", p: 1 }}>
         {isMobile ? (
           <Stack
             direction="row"
             justifyContent="space-between"
             alignItems="center"
-            sx={{ px: 2, py: 1.5, borderBottom: `1px solid ${alpha(theme.palette.primary.main, 0.08)}` }}
+            sx={{ px: 1.5, py: 1.5, borderBottom: `1px solid ${alpha(theme.palette.primary.main, 0.08)}` }}
           >
             <Typography variant="subtitle2" color="text.secondary">
               {t("admin.nav.title")}
             </Typography>
             <IconButton onClick={() => setNavOpen(false)} aria-label={t("admin.nav.closeMenu")}>
-              <Menu size={18} />
+              <X size={18} />
             </IconButton>
           </Stack>
         ) : null}
-        <List sx={{ p: 1 }}>
+        <List sx={{ p: 0.5 }}>
+          <Typography
+            variant="overline"
+            color="text.secondary"
+            sx={{ px: 1.5, pb: 1, display: "block", textAlign: isRtl ? "right" : "left" }}
+          >
+            {t("admin.nav.title")}
+          </Typography>
           <ListItemButton
             selected={activeView === OVERVIEW_VIEW}
             onClick={() => {
               setActiveView(OVERVIEW_VIEW);
               setNavOpen(false);
             }}
-            sx={{ borderRadius: 0, mb: 0.5 }}
+            sx={{
+              borderRadius: 3,
+              mb: 0.75,
+              px: 1.5,
+              py: 1.2,
+              alignItems: "center",
+              gap: 1.25,
+              flexDirection: isRtl ? "row-reverse" : "row",
+              "&.Mui-selected": {
+                bgcolor: alpha(theme.palette.primary.main, 0.12),
+                border: `1px solid ${alpha(theme.palette.primary.main, 0.14)}`,
+              },
+              "&.Mui-selected:hover": {
+                bgcolor: alpha(theme.palette.primary.main, 0.16),
+              },
+            }}
           >
-            <BarChart3 size={16} />
-            <ListItemText primary={t("admin.nav.dashboard")} secondary={t("admin.nav.dashboardMeta")} sx={{ ml: 1.5 }} />
+            <Box
+              sx={{
+                width: 34,
+                height: 34,
+                borderRadius: 2.5,
+                display: "grid",
+                placeItems: "center",
+                bgcolor: alpha(theme.palette.primary.main, 0.08),
+                color: "primary.main",
+                flexShrink: 0,
+              }}
+            >
+              <BarChart3 size={16} />
+            </Box>
+            <ListItemText
+              primary={t("admin.nav.dashboard")}
+              secondary={t("admin.nav.dashboardMeta")}
+              sx={{
+                my: 0,
+                textAlign: isRtl ? "right" : "left",
+                "& .MuiListItemText-primary": { fontWeight: 700 },
+                "& .MuiListItemText-secondary": { mt: 0.35, lineHeight: 1.45 },
+              }}
+            />
           </ListItemButton>
 
           {adminResources.map((resource) => {
@@ -1875,23 +2597,60 @@ export default function AdminDashboard() {
                   setActiveView(resource.table);
                   setNavOpen(false);
                 }}
-                sx={{ borderRadius: 0, mb: 0.5 }}
+                sx={{
+                  borderRadius: 3,
+                  mb: 0.75,
+                  px: 1.5,
+                  py: 1.05,
+                  alignItems: "center",
+                  gap: 1.25,
+                  flexDirection: isRtl ? "row-reverse" : "row",
+                  "&.Mui-selected": {
+                    bgcolor: alpha(theme.palette.secondary.main, 0.12),
+                    border: `1px solid ${alpha(theme.palette.secondary.main, 0.16)}`,
+                  },
+                  "&.Mui-selected:hover": {
+                    bgcolor: alpha(theme.palette.secondary.main, 0.16),
+                  },
+                }}
               >
-                <Icon size={16} />
-                <ListItemText primary={getResourceLabel(t, resource)} secondary={resource.table} sx={{ ml: 1.5 }} />
+                <Box
+                  sx={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: 2.5,
+                    display: "grid",
+                    placeItems: "center",
+                    bgcolor: alpha(theme.palette.secondary.main, 0.1),
+                    color: "secondary.main",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Icon size={16} />
+                </Box>
+                <ListItemText
+                  primary={getResourceLabel(t, resource)}
+                  sx={{
+                    my: 0,
+                    textAlign: isRtl ? "right" : "left",
+                    "& .MuiListItemText-primary": { fontWeight: resource.table === activeView ? 700 : 600 },
+                  }}
+                />
               </ListItemButton>
             );
           })}
         </List>
       </Paper>
 
-      {signOutError ? <Chip color="error" label={signOutError} sx={{ justifyContent: "flex-start", height: "auto", "& .MuiChip-label": { py: 1 } }} /> : null}
+      {signOutError ? (
+        <Chip color="error" label={signOutError} sx={{ justifyContent: "flex-start", height: "auto", "& .MuiChip-label": { py: 1 } }} />
+      ) : null}
 
       <Button
         variant="outlined"
         color="inherit"
         startIcon={<LogOut size={16} />}
-        sx={{ m: 2, borderRadius: 0 }}
+        sx={{ borderRadius: 999, mt: "auto", py: 1.1 }}
         onClick={async () => {
           setSignOutError("");
           try {
@@ -1910,8 +2669,6 @@ export default function AdminDashboard() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
-        <TopBar />
-
         <Box sx={{ p: { xs: 1.5, md: 2.5 } }}>
           <Box
             sx={{
@@ -1924,10 +2681,7 @@ export default function AdminDashboard() {
             {!isMobile ? (
               <Box
                 sx={{
-                  position: "sticky",
-                  top: 0,
-                  alignSelf: "stretch",
-                  minHeight: "100vh",
+                  alignSelf: "start",
                 }}
               >
                 {navContent}
@@ -1980,7 +2734,12 @@ export default function AdminDashboard() {
               {activeView === OVERVIEW_VIEW ? (
                 <OverviewPanel supabase={supabase} onOpenResource={setActiveView} />
               ) : (
-                <AdminResourcePanel key={activeResource.table} resource={activeResource} supabase={supabase} moderatorId={profile?.id} />
+                <AdminResourcePanel
+                  key={activeResource.table}
+                  resource={activeResource}
+                  supabase={supabase}
+                  moderatorId={profile?.id}
+                />
               )}
             </Stack>
           </Box>

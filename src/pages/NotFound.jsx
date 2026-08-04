@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowRightLeft, Compass, LifeBuoy, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowRightLeft, Compass, LifeBuoy, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 export default function NotFound() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const directionalArrow = i18n.language === "ar" ? <ArrowLeft size={18} /> : <ArrowRight size={18} />;
 
   useEffect(() => {
     document.title = `${t("notFound.pageTitle")} | SawaSwap`;
@@ -48,7 +49,7 @@ export default function NotFound() {
           <div className="notFoundActions">
             <Link to="/" className="primaryBtn">
               {t("notFound.cta")}
-              <ArrowRight size={18} />
+              {directionalArrow}
             </Link>
           </div>
 
