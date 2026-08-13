@@ -1,48 +1,22 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AnimatePresence, motion } from "framer-motion";
+import { useDisclosure } from "@mantine/hooks";
 import {
   ActionIcon,
-  Anchor,
+  Box,
   Burger,
   Button,
   Container,
+  Divider,
   Drawer,
   Group,
+  Paper,
   Stack,
+  Text,
 } from "@mantine/core";
-import {
-  Download,
-  Globe2,
-  MoonStar,
-  Sparkles,
-  SunMedium,
-} from "lucide-react";
-import { IOS_APP_URL } from "../lib/appStores";
+import { Globe2, MoonStar, SunMedium } from "lucide-react";
 import logo from "../assets/logo-transparent.png";
-
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16">
-      <path
-        fill="currentColor"
-        d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2m0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2M12 6.85A5.15 5.15 0 1 1 6.85 12 5.16 5.16 0 0 1 12 6.85m0 1.8A3.35 3.35 0 1 0 15.35 12 3.35 3.35 0 0 0 12 8.65"
-      />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16">
-      <path
-        fill="currentColor"
-        d="M13.64 22v-8.2h2.75l.41-3.2h-3.16V8.56c0-.93.26-1.56 1.59-1.56H16.6V4.13a18.2 18.2 0 0 0-2-.1c-2 0-3.36 1.2-3.36 3.43v3.14H9v3.2h2.24V22z"
-      />
-    </svg>
-  );
-}
+import { isArabicLanguage } from "../lib/isArabicLanguage";
 
 const navItems = [
   { key: "home", to: "/" },
@@ -52,189 +26,185 @@ const navItems = [
   { key: "support", to: "/support" },
 ];
 
+function NavButton({ active, children, className, colorScheme = "light", drawer = false, style, ...props }) {
+  const isDark = colorScheme === "dark";
+  const drawerStyle =
+    drawer && !active
+      ? {
+        "--button-bg": isDark ? "rgba(255, 255, 255, 0.05)" : "rgba(255, 255, 255, 0.72)",
+        "--button-hover": isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(20, 33, 22, 0.06)",
+        "--button-color": isDark ? "#effbef" : "var(--careem-ink)",
+        "--button-bd": `calc(0.0625rem * var(--mantine-scale)) solid ${isDark ? "rgba(255, 255, 255, 0.08)" : "var(--careem-border)"
+          }`,
+      }
+      : undefined;
+
+  return (
+    <Button
+      variant={active ? "filled" : "subtle"}
+      color={active ? "green" : "dark"}
+      radius="xl"
+      className={["careemNavButton", className].filter(Boolean).join(" ")}
+      data-active={active}
+      style={{ ...drawerStyle, ...style }}
+      {...props}
+    >
+      {children}
+    </Button>
+  );
+}
+
 export default function Navbar({ colorScheme, onToggleColorScheme }) {
   const { t, i18n } = useTranslation();
-  const [opened, setOpened] = useState(false);
-  const [messageIndex, setMessageIndex] = useState(0);
-  const isArabic = i18n.language === "ar";
-  const orderedNavItems = isArabic ? [...navItems].reverse() : navItems;
-
-  const topBarMessages = [
-    t("topBar.messages.one"),
-    t("topBar.messages.two"),
-    t("topBar.messages.three"),
-  ];
-
-  useEffect(() => {
-    const intervalId = window.setInterval(() => {
-      setMessageIndex((current) => (current + 1) % topBarMessages.length);
-    }, 2400);
-
-    return () => window.clearInterval(intervalId);
-  }, [topBarMessages.length]);
+  const location = useLocation();
+  const [opened, { open, close }] = useDisclosure(false);
+  const isArabic = isArabicLanguage(i18n.resolvedLanguage || i18n.language);
+  const orderedNavItems = navItems;
 
   function toggleLanguage() {
-    i18n.changeLanguage(i18n.language === "en" ? "ar" : "en");
+    i18n.changeLanguage(isArabic ? "en" : "ar");
   }
-
-  const brandNode = (
-    <Link to="/" className="brandLink" onClick={() => setOpened(false)}>
-      <img src={logo} alt="SawaSwap" className="brandLogo" />
-    </Link>
-  );
-
-  const navNode = (
-    <nav className="navDesktop">
-      {orderedNavItems.map((item) => (
-        <NavLink key={item.key} to={item.to} className="navDesktopLink">
-          {t(`nav.${item.key}`)}
-        </NavLink>
-      ))}
-    </nav>
-  );
-
-  const actionsNode = (
-    <Group gap="sm" className="navDesktopActions">
-      <Button
-        component={Link}
-        to="/install"
-        radius="xl"
-        size="md"
-        className="primaryCta"
-        leftSection={<Download size={16} />}
-        visibleFrom="md"
-      >
-        {t("itemDownload.downloadNow")}
-      </Button>
-      <Burger
-        opened={opened}
-        onClick={() => setOpened((current) => !current)}
-        hiddenFrom="md"
-        aria-label={opened ? t("topBar.closeMenu") : t("topBar.openMenu")}
-        className="navBurger"
-      />
-    </Group>
-  );
 
   return (
     <>
-      <header className="siteHeader">
-        <div className="siteRibbon">
-          <Container size="xl" className="siteRibbonInner">
-            <Group gap="sm" className="ribbonSocials">
-              <Anchor
-                href="https://www.instagram.com/sawaswap/"
-                target="_blank"
-                rel="noreferrer"
-                className="ribbonIcon"
-                aria-label="Instagram"
-              >
-                <InstagramIcon />
-              </Anchor>
-              <Anchor
-                href="https://www.facebook.com/profile.php?id=61589612847799"
-                target="_blank"
-                rel="noreferrer"
-                className="ribbonIcon"
-                aria-label="Facebook"
-              >
-                <FacebookIcon />
-              </Anchor>
-            </Group>
+      <Box component="header" className="careemHeader">
+        <Container size="xl">
+          <Paper radius="999px" px="lg" className="careemHeaderShell">
+            <div className="careemHeaderInner">
+              <Link to="/" className="careemBrand">
+                <img src={logo} alt="SawaSwap" className="careemBrandLogo" />
+              </Link>
 
-            <div className="ribbonTicker" aria-live="polite">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={`${i18n.language}-${messageIndex}`}
-                  className="ribbonMessage"
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -18 }}
-                  transition={{ duration: 0.28 }}
-                >
-                  <Sparkles size={14} />
-                  <span>{topBarMessages[messageIndex]}</span>
-                </motion.p>
-              </AnimatePresence>
+              <Group gap="xs" visibleFrom="md" className="careemNavGroup">
+                {orderedNavItems.map((item) => (
+                  <NavButton
+                    key={item.key}
+                    component={Link}
+                    to={item.to}
+                    active={location.pathname === item.to}
+                    colorScheme={colorScheme}
+                  >
+                    {t(`nav.${item.key}`)}
+                  </NavButton>
+                ))}
+              </Group>
+
+              <div className="careemHeaderActions">
+                <Group gap="xs" visibleFrom="md">
+                  <ActionIcon
+                    variant="default"
+                    radius="xl"
+                    size="lg"
+                    onClick={onToggleColorScheme}
+                    aria-label={t("topBar.themeLabel")}
+                    className="careemActionIcon"
+                  >
+                    {colorScheme === "dark" ? <SunMedium size={16} /> : <MoonStar size={16} />}
+                  </ActionIcon>
+                  <ActionIcon
+                    variant="default"
+                    radius="xl"
+                    size="lg"
+                    onClick={toggleLanguage}
+                    aria-label={t("topBar.languageLabel")}
+                    className="careemActionIcon"
+                  >
+                    <Globe2 size={16} />
+                  </ActionIcon>
+                  <Button
+                    component={Link}
+                    to="/install"
+                    radius="xl"
+                    className="careemHeaderCta"
+                  >
+                    {t("marketing.secondaryCta")}
+                  </Button>
+                </Group>
+
+                <Burger
+                  opened={opened}
+                  onClick={opened ? close : open}
+                  hiddenFrom="md"
+                  aria-label={t("topBar.openMenu")}
+                  className="careemBurger"
+                />
+              </div>
             </div>
-
-            <Group gap="xs" className="ribbonActions">
-              <ActionIcon
-                variant="subtle"
-                radius="xl"
-                size="lg"
-                color="gray"
-                onClick={onToggleColorScheme}
-                aria-label={t("topBar.themeLabel")}
-                className="glassAction"
-              >
-                {colorScheme === "dark" ? <SunMedium size={16} /> : <MoonStar size={16} />}
-              </ActionIcon>
-              <Button
-                variant="subtle"
-                radius="xl"
-                leftSection={<Globe2 size={14} />}
-                onClick={toggleLanguage}
-                className="glassToggle"
-              >
-                {i18n.language === "en" ? "AR" : "EN"}
-              </Button>
-            </Group>
-          </Container>
-        </div>
-
-        <motion.div
-          className="navPanel"
-          initial={{ opacity: 0, y: -22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-        >
-          <Container size="xl" className="navPanelInner">
-            {brandNode}
-            {navNode}
-            {actionsNode}
-          </Container>
-        </motion.div>
-      </header>
+          </Paper>
+        </Container>
+      </Box>
 
       <Drawer
         opened={opened}
-        onClose={() => setOpened(false)}
-        position={i18n.language === "ar" ? "right" : "left"}
-        dir={isArabic ? "rtl" : "ltr"}
-        title={<img src={logo} alt="SawaSwap" className="drawerLogo" />}
+        onClose={close}
+        title={(
+          <Link to="/" className="careemBrand careemDrawerBrand" onClick={close}>
+            <img src={logo} alt="SawaSwap" className="careemBrandLogo careemDrawerBrandLogo" />
+          </Link>
+        )}
         padding="lg"
-        size={{ base: "88%", sm: 420 }}
-        classNames={{ content: "mobileDrawer" }}
+        size="100%"
+        classNames={{
+          content: "careemDrawer",
+          body: "careemDrawerBody",
+          header: "careemDrawerHeader",
+          title: "careemDrawerTitle",
+          close: "careemDrawerClose",
+          overlay: "careemDrawerOverlay",
+        }}
       >
-        <Stack gap="sm" className="mobileDrawerStack">
+        <Stack gap="sm" className="careemDrawerStack">
           {orderedNavItems.map((item) => (
-            <Button
+            <NavButton
               key={item.key}
-              component={NavLink}
+              component={Link}
               to={item.to}
-              justify="space-between"
-              variant="subtle"
-              color="green"
-              radius="xl"
-              className="mobileNavLink"
-              onClick={() => setOpened(false)}
+              active={location.pathname === item.to}
+              colorScheme={colorScheme}
+              drawer
+              onClick={close}
+              fullWidth
+              className="careemDrawerLink"
             >
               {t(`nav.${item.key}`)}
-            </Button>
+            </NavButton>
           ))}
 
+          <Divider my="sm" className="careemDrawerDivider" />
+
           <Button
-            component="a"
-            href={IOS_APP_URL}
+            component={Link}
+            to="/install"
             radius="xl"
-            size="lg"
-            className="primaryCta mobileDrawerCta"
-            leftSection={isArabic ? undefined : <Download size={16} />}
-            rightSection={isArabic ? <Download size={16} /> : undefined}
+            className="careemHeaderCta careemDrawerCta"
+            onClick={close}
+            fullWidth
           >
-            {t("itemDownload.downloadNow")}
+            {t("marketing.secondaryCta")}
           </Button>
+
+          <Group grow className="careemDrawerActions">
+            <ActionIcon
+              variant="default"
+              radius="xl"
+              size="xl"
+              onClick={onToggleColorScheme}
+              aria-label={t("topBar.themeLabel")}
+              className="careemActionIcon"
+            >
+              {colorScheme === "dark" ? <SunMedium size={16} /> : <MoonStar size={16} />}
+            </ActionIcon>
+            <ActionIcon
+              variant="default"
+              radius="xl"
+              size="xl"
+              onClick={toggleLanguage}
+              aria-label={t("topBar.languageLabel")}
+              className="careemActionIcon"
+            >
+              <Globe2 size={16} />
+            </ActionIcon>
+          </Group>
         </Stack>
       </Drawer>
     </>

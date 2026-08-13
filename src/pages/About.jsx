@@ -1,84 +1,112 @@
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
-import {
-    ArrowRightLeft,
-    HeartHandshake,
-    MessageCircle,
-    ShieldCheck,
-    Sparkles,
-} from "lucide-react";
+import { Container, Group, List, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { ArrowRightLeft, HeartHandshake, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { HeroBlock, SectionHeader, StoreButtons, SurfaceCard } from "../components/site/PublicPrimitives";
+
+const supportIcons = [ArrowRightLeft, MessageCircle, HeartHandshake, ShieldCheck];
 
 export default function About() {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
+  const items = t("about.whatItems", { returnObjects: true });
 
-    const items = t("about.whatItems", { returnObjects: true });
+  return (
+    <main className="careemPageWrap">
+      <Container size="xl">
+        <Stack gap="xl" className="careemPageStack">
+          <HeroBlock
+            eyebrow={t("about.badge")}
+            title={t("about.title")}
+            description={t("about.intro")}
+            actions={<StoreButtons />}
+            sideContent={
+              <SurfaceCard>
+                <Stack gap="md">
+                  <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                    <ShieldCheck size={24} />
+                  </ThemeIcon>
+                  <Title order={3} className="careemMiniTitle">
+                    {t("about.safetyTitle")}
+                  </Title>
+                  <Text className="careemSectionText">{t("about.safety")}</Text>
+                </Stack>
+              </SurfaceCard>
+            }
+          />
 
-    return (
-        <main className="page aboutPage">
-            <motion.section
-                className="pageCard wideCard"
-                initial={{ opacity: 0, y: 35 }}
-                animate={{ opacity: 1, y: 0 }}
-            >
-                <span className="badge">{t("about.badge")}</span>
+          <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
+            <SurfaceCard>
+              <Stack gap="md">
+                <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                  <Sparkles size={24} />
+                </ThemeIcon>
+                <Title order={2} className="careemSectionTitle">
+                  {t("about.missionTitle")}
+                </Title>
+                <Text className="careemSectionText">{t("about.mission")}</Text>
+              </Stack>
+            </SurfaceCard>
 
-                <h1>{t("about.title")}</h1>
+            <SurfaceCard tone="dark">
+              <Stack gap="md">
+                <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                  <HeartHandshake size={24} />
+                </ThemeIcon>
+                <Title order={2} className="careemSectionTitle">
+                  {t("about.communityTitle")}
+                </Title>
+                <Text className="careemSectionText">{t("about.community")}</Text>
+              </Stack>
+            </SurfaceCard>
+          </SimpleGrid>
 
-                <p>{t("about.intro")}</p>
+          <SurfaceCard>
+            <SectionHeader
+              eyebrow={t("about.badge")}
+              title={t("about.whatTitle")}
+              text={t("support.text")}
+            />
+            <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg" mt="xl">
+              {items.map((item, index) => {
+                const Icon = supportIcons[index % supportIcons.length];
 
-                <div className="aboutGrid">
-                    <div className="aboutBlock greenBlock">
-                        <Sparkles />
-                        <h2>{t("about.missionTitle")}</h2>
-                        <p>{t("about.mission")}</p>
-                    </div>
+                return (
+                  <SurfaceCard key={item}>
+                    <Group align="flex-start" wrap="nowrap">
+                      <ThemeIcon size={44} radius="xl" color="green" variant="light">
+                        <Icon size={18} />
+                      </ThemeIcon>
+                      <Text className="careemSectionText">{item}</Text>
+                    </Group>
+                  </SurfaceCard>
+                );
+              })}
+            </SimpleGrid>
+          </SurfaceCard>
 
-                    <div className="aboutBlock navyBlock">
-                        <HeartHandshake />
-                        <h2>{t("about.communityTitle")}</h2>
-                        <p>{t("about.community")}</p>
-                    </div>
-                </div>
-
-                <section className="contentSection">
-                    <h2>{t("about.whatTitle")}</h2>
-
-                    <div className="aboutList">
-                        {items.map((item, index) => (
-                            <motion.div
-                                key={item}
-                                className="aboutListItem"
-                                initial={{ opacity: 0, y: 18 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.04 }}
-                            >
-                                <div className="checkIcon">
-                                    {index % 4 === 0 ? (
-                                        <ArrowRightLeft />
-                                    ) : index % 4 === 1 ? (
-                                        <MessageCircle />
-                                    ) : index % 4 === 2 ? (
-                                        <HeartHandshake />
-                                    ) : (
-                                        <ShieldCheck />
-                                    )}
-                                </div>
-
-                                <p>{item}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </section>
-
-                <section className="contentSection safetyBox">
-                    <ShieldCheck />
-                    <div>
-                        <h2>{t("about.safetyTitle")}</h2>
-                        <p>{t("about.safety")}</p>
-                    </div>
-                </section>
-            </motion.section>
-        </main>
-    );
+          <SurfaceCard className="careemDownloadBand">
+            <Stack gap="lg">
+              <SectionHeader
+                eyebrow={t("marketing.downloadBand.badge")}
+                title={t("marketing.downloadBand.title")}
+                text={t("marketing.downloadBand.text")}
+              />
+              <List
+                spacing="sm"
+                icon={
+                  <ThemeIcon size={24} radius="xl" color="green" variant="white">
+                    <ShieldCheck size={14} />
+                  </ThemeIcon>
+                }
+                className="careemDetailList"
+              >
+                <List.Item>{t("marketing.companyChecks.one")}</List.Item>
+                <List.Item>{t("marketing.companyChecks.two")}</List.Item>
+              </List>
+              <StoreButtons />
+            </Stack>
+          </SurfaceCard>
+        </Stack>
+      </Container>
+    </main>
+  );
 }

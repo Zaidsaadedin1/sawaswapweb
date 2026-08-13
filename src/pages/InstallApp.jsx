@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { Button, Group, Stack } from "@mantine/core";
 import { Download, ExternalLink, Smartphone } from "lucide-react";
 import {
   ANDROID_APP_URL,
@@ -7,94 +8,65 @@ import {
   detectDevicePlatform,
   getStoreUrlForPlatform,
 } from "../lib/appStores";
+import { StoreCards } from "../components/site/PublicPrimitives";
+import StatusPage from "../components/site/StatusPage";
 
 function getRedirectState(platform) {
-  if (platform === "ios") {
-    return "ios";
-  }
-
-  if (platform === "android") {
-    return "android";
-  }
-
+  if (platform === "ios") return "ios";
+  if (platform === "android") return "android";
   return "unknown";
 }
 
 export default function InstallApp() {
   const { t } = useTranslation();
   const platform = useMemo(() => {
-    if (typeof window === "undefined") {
-      return "unknown";
-    }
-
+    if (typeof window === "undefined") return "unknown";
     return detectDevicePlatform(window.navigator.userAgent);
   }, []);
   const redirectUrl = useMemo(() => getStoreUrlForPlatform(platform), [platform]);
   const redirectState = getRedirectState(platform);
 
   useEffect(() => {
-    if (!redirectUrl) {
-      return;
-    }
-
+    if (!redirectUrl) return;
     window.location.replace(redirectUrl);
   }, [redirectUrl]);
 
   return (
-    <main className="installPage">
-      <section className="installHero">
-        <div className="installCard">
-          <div className="installIcon">
-            <Smartphone size={34} />
-          </div>
+    <StatusPage
+      icon={<Smartphone size={30} />}
+      eyebrow={t("installApp.badge")}
+      title={t("installApp.title")}
+      text={t(`installApp.states.${redirectState}`)}
+    >
+      {redirectUrl ? <div className="careemPillNote">{t("installApp.redirecting")}</div> : null}
 
-          <div className="badge">{t("installApp.badge")}</div>
-          <h1>{t("installApp.title")}</h1>
-          <p>{t(`installApp.states.${redirectState}`)}</p>
+      <Group justify="center" gap="sm" wrap="wrap" className="careemResponsiveActions">
+        <Button
+          component="a"
+          href={redirectUrl || IOS_APP_URL}
+          target="_self"
+          radius="xl"
+          className="careemPrimaryButton"
+          leftSection={<ExternalLink size={16} />}
+        >
+          {redirectUrl ? t("installApp.openDetectedStore") : t("installApp.openAppStore")}
+        </Button>
+        <Button
+          component="a"
+          href={ANDROID_APP_URL}
+          target="_self"
+          radius="xl"
+          variant="light"
+          color="green"
+          leftSection={<Download size={16} />}
+        >
+          {t("installApp.openPlayStore")}
+        </Button>
+      </Group>
 
-          {redirectUrl ? (
-            <div className="installStatusPill">
-              <Download size={18} />
-              <span>{t("installApp.redirecting")}</span>
-            </div>
-          ) : null}
-
-          <div className="installActions">
-            <a
-              href={redirectUrl || IOS_APP_URL}
-              className="primaryBtn"
-              target="_self"
-              rel="noreferrer"
-            >
-              <ExternalLink size={18} />
-              {redirectUrl ? t("installApp.openDetectedStore") : t("installApp.openAppStore")}
-            </a>
-
-            <a href={ANDROID_APP_URL} className="secondaryBtn" target="_self" rel="noreferrer">
-              <Download size={18} />
-              {t("installApp.openPlayStore")}
-            </a>
-          </div>
-
-          <div className="installStoreGrid">
-            <a href={IOS_APP_URL} className="downloadStoreCard">
-              <div className="downloadStoreIcon">
-                <Download size={22} />
-              </div>
-              <h2>{t("itemDownload.iosTitle")}</h2>
-              <p>{t("itemDownload.iosText")}</p>
-            </a>
-
-            <a href={ANDROID_APP_URL} className="downloadStoreCard">
-              <div className="downloadStoreIcon">
-                <Download size={22} />
-              </div>
-              <h2>{t("itemDownload.androidTitle")}</h2>
-              <p>{t("itemDownload.androidText")}</p>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
+      <Stack w="100%">
+        <StoreCards />
+      </Stack>
+    </StatusPage>
   );
 }

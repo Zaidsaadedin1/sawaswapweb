@@ -64,6 +64,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { adminResourceMap, adminResources } from "../admin/resources";
 import { useAdminAuth } from "../context/useAdminAuth";
+import { isArabicLanguage } from "../lib/isArabicLanguage";
 
 const OVERVIEW_VIEW = "__overview__";
 const AUDIT_ONLY_TABLES = new Set(["blocked_users", "terms_acceptance"]);
@@ -1013,9 +1014,10 @@ function FormField({ resource, fieldName, fieldConfig, value, onChange, readOnly
 
 function PanelDrawer({ open, title, subtitle, onClose, children }) {
   const { i18n, t } = useTranslation();
+  const isArabic = isArabicLanguage(i18n.resolvedLanguage || i18n.language);
 
   return (
-    <Drawer anchor={i18n.language === "ar" ? "left" : "right"} open={open} onClose={onClose}>
+    <Drawer anchor={isArabic ? "left" : "right"} open={open} onClose={onClose}>
       <Box sx={{ width: { xs: "100vw", sm: 620 }, maxWidth: "100vw", height: "100%", bgcolor: "background.paper" }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ p: 3, pb: 2 }}>
           <Box>
@@ -2442,7 +2444,7 @@ export default function AdminDashboard() {
   const [signOutError, setSignOutError] = useState("");
   const [navOpen, setNavOpen] = useState(false);
   const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
-  const isRtl = i18n.language === "ar";
+  const isRtl = isArabicLanguage(i18n.resolvedLanguage || i18n.language);
 
   useEffect(() => {
     document.title = `${t("admin.dashboard.pageTitle", { defaultValue: "Admin Dashboard" })} | SawaSwap`;

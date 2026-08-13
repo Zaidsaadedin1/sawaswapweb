@@ -37,12 +37,21 @@ const resources = {
         badge: "Fresh listings",
         title: "Browse listed items from the community.",
         text: "Explore active public listings with clear photos, price, status, and offer type before downloading the app.",
+        stackBadge: "Swipe-style view",
+        stackTitle: "Browse listings like a card stack.",
+        stackText:
+          "The public listings page now surfaces items one card at a time with layered previews behind it, closer to the app flow.",
+        swipeSkip: "Skip",
+        swipeOffer: "Make offer",
+        swipeHint: "{{count}} listings ready to swipe",
         loading: "Loading items...",
         notConfigured: "Items are unavailable until Supabase is configured.",
         error: "We couldn't load items right now.",
         empty: "No active items are available right now.",
         noDescription: "No description added yet.",
         viewItem: "Open item",
+        previous: "Previous item",
+        next: "Next item",
         freePrice: "Free",
         offerTypes: {
           trade: "Trade",
@@ -56,12 +65,14 @@ const resources = {
         title: "Download SawaSwap to continue with this item.",
         text: "Use the mobile app to browse more details, connect, and continue the exchange flow.",
         loading: "Loading item...",
-        notConfigured: "This item screen is unavailable until Supabase is configured.",
+        notConfigured:
+          "This item screen is unavailable until Supabase is configured.",
         error: "We couldn't load this item right now.",
         notFound: "This item is no longer available.",
         backToItems: "Back to items",
         androidTitle: "Android app",
-        androidText: "Open Google Play when your Android download URL is ready.",
+        androidText:
+          "Open Google Play when your Android download URL is ready.",
         iosTitle: "iPhone app",
         iosText: "Open the App Store to download SawaSwap for iPhone.",
         downloadNow: "Download now",
@@ -77,7 +88,8 @@ const resources = {
         states: {
           ios: "We detected an iPhone or iPad and are opening the App Store.",
           android: "We detected an Android phone and are opening Google Play.",
-          unknown: "We couldn't confirm your phone type, so you can choose your store below.",
+          unknown:
+            "We couldn't confirm your phone type, so you can choose your store below.",
         },
       },
       slider: {
@@ -153,12 +165,17 @@ const resources = {
           "Create profile -> post item -> browse items -> make or review offers -> continue conversation.",
       },
       support: {
+        badge: "Support",
         title: "Support",
         text: "Need help, want to report a listing or user, or need safety support? Contact us.",
         email: "support@sawaswap.com",
         noreply: "no-reply@sawaswap.com",
         location: "Jordan",
         deleteAccountLink: "Account and data deletion",
+        ctaTitle: "Need help with listings, reports, or account issues?",
+        ctaText:
+          "Reach the team directly or open the account deletion route if you need help with data removal.",
+        ctaButton: "Contact support",
       },
       deleteAccount: {
         badge: "Account Deletion",
@@ -319,84 +336,302 @@ const resources = {
       },
       marketing: {
         brandSubtitle: "Community swapping, clearly designed",
-        heroTitle: "A smarter local marketplace for swapping, buying, and selling.",
+        heroBadge: "Free forever",
+        heroTitle:
+          "A simple way to swap, sell, or buy things locally without paying to use the app.",
+        heroText:
+          "SawaSwap is free to use for everyone. You can post items, browse what people nearby are offering, match, and chat without subscriptions or locked features.",
+        heroAlt: "SawaSwap app previews",
+        heroTrusted: "Built for everyday local exchange",
         primaryCta: "Explore listings",
-        trustPills: ["Trade", "Sell", "Buy", "Chat", "Match", "Repeat"],
+        secondaryCta: "Get the app",
         stats: [
-          { value: "24h", label: "Fresh activity from local listings" },
-          { value: "4x", label: "Sharper browsing and clearer actions" },
-          { value: "AR/EN", label: "Fully localized for both audiences" },
+          { value: "Free", label: "No paid plan required" },
+          { value: "AR/EN", label: "English and Arabic support" },
+          {
+            value: "Local",
+            label: "Made for nearby buying, selling, and swapping",
+          },
         ],
-        floating: {
-          top: "Motion-led first impression",
-          bottom: "Direct path to the app",
+        whyLove: {
+          title: "Why you'll love it",
+          text: "It keeps things straightforward: clear listings, real photos, simple chat, and no paywall getting in the way.",
         },
-        showcase: {
-          eyebrow: "SawaSwap live flow",
-          title: "See the app before you open it",
+        featureCards: [
+          {
+            title: "Easy to post",
+            text: "Add your item, a few photos, and the details people actually need to see.",
+          },
+          {
+            title: "Easy to browse",
+            text: "Scroll through local items, filter what matters, and quickly spot a good match.",
+          },
+          {
+            title: "Easy to finish",
+            text: "Once you're interested, just chat inside the app and work out the details directly.",
+          },
+        ],
+        companyBadge: "How it helps",
+        companyTitle: "SawaSwap keeps the process simple from the first step.",
+        companyText:
+          "You can sign in quickly, add an item without filling every detail by hand, and move through offers in a way that feels natural.",
+        companyChecks: {
+          one: "AI can help fill product details in one step",
+          two: "Swipe left to skip and right to make an offer",
         },
-        appPreview: {
-          swipeBadge: "Swipe preview",
-          swipeTitle: "Browse cards like the app feed",
-          aiBadge: "AI listing helper",
-          aiTitle: "Let AI fill the item details with you",
-          aiPrompt:
-            "I want to list a used iPhone 13 in Amman for sale, with good battery health and minor scratches.",
-          swipeCards: [
+        inside: {
+          badge: "Why it feels easy",
+          title:
+            "The app removes the small steps that usually slow people down.",
+          text: "Instead of making people type everything manually, SawaSwap helps them sign in faster, list items faster, and react to offers faster.",
+          cards: {
+            one: {
+              title: "AI fills the item details for you",
+              text: "When you want to add a product, the app can help fill the important details in one quick step instead of making you write everything from scratch.",
+            },
+            two: {
+              title: "Login is simple",
+              text: "People can get started faster with familiar sign-in options like Google and iCloud instead of going through a long setup flow.",
+            },
+            three: {
+              title: "Matching is clear",
+              text: "Swipe left to skip an item, and swipe right when you want to make an offer. It keeps browsing quick and easy to understand.",
+            },
+          },
+        },
+        professional: {
+          cards: {
+            one: {
+              title: "Swipe left to skip and right to make an offer",
+              text: "Clear offers, direct conversations, and a simple flow that keeps browsing easy to follow.",
+            },
+            two: {
+              title: "AI helps fill product details faster",
+              text: "Useful defaults and AI-assisted details reduce the time it takes to publish an item properly.",
+            },
+            three: {
+              title: "Built for real local exchange",
+              text: "The product is designed around nearby listings, direct offers, and practical conversations between real users.",
+            },
+          },
+        },
+        socialProof: {
+          badge: "Community voice",
+          title: "What people say",
+          text: "People use SawaSwap to move things faster, find local buyers, and make cleaner offers without extra steps.",
+          items: [
             {
-              title: "iPhone 13",
-              meta: "Amman • Sell",
-              text: "128GB, good battery, clean screen, light edge scratches.",
-              decision: "Swipe right",
-              secondaryDecision: "Saved",
+              name: "Lina A.",
+              role: "Amman",
+              text: "I listed a few things I did not need anymore and got real offers fast. It feels simple, not crowded.",
             },
             {
-              title: "PlayStation 5",
-              meta: "Zarqa • Trade",
-              text: "Two controllers, extra game, looking for a phone or cash difference.",
-              decision: "Offer sent",
-              secondaryDecision: "Review",
+              name: "Omar K.",
+              role: "Zarqa",
+              text: "The swipe flow makes sense. I can skip quickly, and when I am interested I just make the offer and move on.",
             },
             {
-              title: "Office Chair",
-              meta: "Irbid • Buy",
-              text: "Ergonomic chair needed for a study desk setup this week.",
-              decision: "Skip",
-              secondaryDecision: "Later",
+              name: "Rana M.",
+              role: "Irbid",
+              text: "I liked that I could add an item quickly and start getting attention without paying for anything extra.",
+            },
+            {
+              name: "Yousef H.",
+              role: "Amman",
+              text: "The nearby listings are what made the app useful for me. It feels local, not random.",
+            },
+            {
+              name: "Maya S.",
+              role: "Aqaba",
+              text: "Chat is direct and clear. I did not have to jump between apps to finish the conversation.",
+            },
+            {
+              name: "Khaled T.",
+              role: "Salt",
+              text: "I used it to move electronics I was no longer using. The process was much easier than I expected.",
+            },
+            {
+              name: "Sara N.",
+              role: "Madaba",
+              text: "The design is simple enough that I understood it immediately. Nothing felt hidden.",
+            },
+            {
+              name: "Ahmad R.",
+              role: "Jerash",
+              text: "I like being able to skip quickly and only stop when something is actually relevant.",
+            },
+            {
+              name: "Dana F.",
+              role: "Karak",
+              text: "Posting an item did not take long. The details I needed were clear and practical.",
+            },
+            {
+              name: "Ziad P.",
+              role: "Amman",
+              text: "It feels lighter than marketplace apps that bury everything behind too many menus.",
+            },
+            {
+              name: "Heba J.",
+              role: "Irbid",
+              text: "I found local buyers faster here because the listings felt more focused and easier to browse.",
+            },
+            {
+              name: "Tariq B.",
+              role: "Zarqa",
+              text: "The offer flow is straightforward. I did not have to guess what happens next.",
+            },
+            {
+              name: "Nour E.",
+              role: "Ajloun",
+              text: "I used it to list furniture and got serious interest without wasting time on unclear messages.",
+            },
+            {
+              name: "Bashar D.",
+              role: "Mafraq",
+              text: "The app feels made for real exchanges, not just endless scrolling.",
+            },
+            {
+              name: "Hadeel Q.",
+              role: "Amman",
+              text: "I appreciated that the core experience was free and still complete enough to be useful.",
+            },
+            {
+              name: "Laith G.",
+              role: "Salt",
+              text: "The swipe behavior keeps the experience moving. It helps you focus on what matters.",
+            },
+            {
+              name: "Reem C.",
+              role: "Madaba",
+              text: "Photos and item details are shown clearly, so I waste less time opening irrelevant listings.",
+            },
+            {
+              name: "Waseem L.",
+              role: "Irbid",
+              text: "It felt easier to trust nearby listings because everything was presented in a cleaner way.",
+            },
+            {
+              name: "Farah O.",
+              role: "Aqaba",
+              text: "I posted a few household items and got responses much faster than I expected.",
+            },
+            {
+              name: "Anas V.",
+              role: "Karak",
+              text: "The app keeps the basics simple: browse, offer, chat, done.",
+            },
+            {
+              name: "Mariam Z.",
+              role: "Amman",
+              text: "I did not feel overwhelmed using it. The flow is much calmer than crowded classified apps.",
+            },
+            {
+              name: "Samer I.",
+              role: "Jerash",
+              text: "It is practical. I can open it, check what is nearby, and act quickly.",
+            },
+            {
+              name: "Noor W.",
+              role: "Zarqa",
+              text: "The listing flow is smooth and the app feels focused on real users, not noise.",
+            },
+            {
+              name: "Fadi X.",
+              role: "Irbid",
+              text: "I like that I can browse, make an offer, and keep talking in one place.",
+            },
+            {
+              name: "Raghad Y.",
+              role: "Amman",
+              text: "It feels polished enough to trust but still simple enough to use every day.",
+            },
+            {
+              name: "Hashem U.",
+              role: "Salt",
+              text: "I used it for swapping small items locally and the process was very clear.",
+            },
+            {
+              name: "Jana T.",
+              role: "Aqaba",
+              text: "The app helps you move from interest to conversation quickly without friction.",
+            },
+            {
+              name: "Moath N.",
+              role: "Mafraq",
+              text: "I liked that everything important was visible without opening five different screens.",
+            },
+            {
+              name: "Aseel K.",
+              role: "Madaba",
+              text: "It feels much more personal than larger marketplaces because the focus stays local.",
+            },
+            {
+              name: "Qais S.",
+              role: "Amman",
+              text: "For buying, selling, and swapping nearby, it does exactly what I need without extra clutter.",
             },
           ],
-          aiSteps: [
-            { label: "Title", value: "iPhone 13 128GB" },
-            { label: "Category", value: "Phones" },
-            { label: "Condition", value: "Used • Good" },
-            { label: "Location", value: "Amman" },
-            { label: "Price", value: "320 JOD" },
+        },
+        storyLinks: {
+          badge: "Explore",
+          title:
+            "Built like a modern marketplace, not a crowded classifieds wall.",
+          text: "Every page is structured around clean actions, big content blocks, and a mobile-first layout that stays close to the product.",
+        },
+        pricing: {
+          badge: "Always free",
+          title: "Use SawaSwap without paying to unlock the core experience.",
+          text: "The app is free forever to use. Download it, create an account, and start posting or browsing right away.",
+          price: "0",
+          period: "forever",
+          items: [
+            "Create an account and use the app without a subscription",
+            "Post items for sale, swap, or direct purchase",
+            "Browse local listings and talk to other users",
+            "Download on iPhone or Android whenever you're ready",
           ],
         },
-        metrics: {
-          polish: "visual polish",
-          speed: "to understand the offer",
+        faq: {
+          badge: "Frequently asked questions",
+          title: "The questions people usually ask first.",
+          text: "Short, direct answers for what most people want to know before downloading.",
+          items: [
+            {
+              question: "What can I do with SawaSwap?",
+              answer:
+                "You can post items, browse local listings, send offers, and chat with other users inside the app.",
+            },
+            {
+              question: "Is it really free to use?",
+              answer:
+                "Yes. SawaSwap is free to use, and the main experience is not locked behind a paid plan.",
+            },
+            {
+              question: "Is the app available on both platforms?",
+              answer:
+                "Yes. You can download it from the App Store and Google Play.",
+            },
+            {
+              question: "Are these real app screens?",
+              answer:
+                "Yes. The homepage uses real screenshots from the app, not placeholder mockups.",
+            },
+          ],
         },
-        sections: {
-          interface: {
-            badge: "Interface system",
-            title: "Modern motion without losing clarity.",
-            text: "The homepage uses stronger hierarchy, layered animation, and cleaner product framing while keeping the marketplace easy to understand.",
-            cardText: "Every section is styled to feel premium, fast, and focused on the exchange flow.",
-          },
-          install: {
-            badge: "App install",
-            title: "Keep the final call to action as polished as the first screen.",
-            text: "The store download area now follows the same visual system so the move from browsing to installing feels consistent.",
-          },
+        downloadBand: {
+          badge: "Download when you're ready",
+          title: "Get SawaSwap on iPhone or Android.",
+          text: "If the app looks right for you, open the store you use and start with the free version.",
         },
         footer: {
-          eyebrow: "Built for trust, speed, and real exchange",
-          title: "A marketplace website that feels like a real product brand.",
-          text: "Browse listings, move into the app, and keep the experience polished from first scroll to final download.",
-          body: "SawaSwap combines community exchange with a sharper identity, stronger motion, and a cleaner path into the mobile app.",
-          explore: "Explore",
-          contact: "Contact",
+          body: "SawaSwap helps people buy, sell, and swap locally through a free app that keeps the process simple.",
+          product: "Product",
+          company: "Company",
+          newsletter: "Newsletter",
+          newsletterText:
+            "Get updates, release notes, and product news in your inbox.",
+          newsletterPlaceholder: "Enter your email",
+          subscribe: "Subscribe",
         },
       },
       footer: {
@@ -419,15 +654,20 @@ const resources = {
         confirmPlaceholder: "Re-enter your new password",
         submit: "Update password",
         submitting: "Updating password...",
-        success: "Your password has been updated successfully. You can now return to the app and sign in with the new password.",
+        success:
+          "Your password has been updated successfully. You can now return to the app and sign in with the new password.",
         home: "Back to home",
         support: "Need help?",
         errors: {
-          invalidLink: "This reset link is missing the recovery token. Please request a new password reset email.",
-          missingConfig: "This page is not connected to Supabase yet. Add the public Supabase URL and anon key to the website environment variables.",
-          shortPassword: "Your new password must be at least 6 characters long.",
+          invalidLink:
+            "This reset link is missing the recovery token. Please request a new password reset email.",
+          missingConfig:
+            "This page is not connected to Supabase yet. Add the public Supabase URL and anon key to the website environment variables.",
+          shortPassword:
+            "Your new password must be at least 6 characters long.",
           mismatch: "The password confirmation does not match.",
-          generic: "We could not update your password. Please request a new reset link and try again.",
+          generic:
+            "We could not update your password. Please request a new reset link and try again.",
         },
       },
       notFound: {
@@ -455,8 +695,10 @@ const resources = {
           signingIn: "Signing in...",
           submit: "Login to dashboard",
           signInError: "Unable to sign in.",
-          notAdminError: "This account signed in successfully, but it does not have admin access.",
-          accessCheckError: "Login completed, but the admin session could not be confirmed.",
+          notAdminError:
+            "This account signed in successfully, but it does not have admin access.",
+          accessCheckError:
+            "Login completed, but the admin session could not be confirmed.",
           browserTimeoutError:
             "Browser could not complete the Supabase login request. Check ad blockers, VPN, firewall, or browser privacy/network settings.",
         },
@@ -464,7 +706,8 @@ const resources = {
           loadingTitle: "Checking admin access",
           loadingText: "Loading your session and permissions.",
           deniedTitle: "Admin access required",
-          deniedText: "This account is signed in, but it is not marked as an admin profile.",
+          deniedText:
+            "This account is signed in, but it is not marked as an admin profile.",
         },
         dashboard: {
           pageTitle: "Admin Dashboard",
@@ -473,7 +716,8 @@ const resources = {
           title: "Dashboard control panel",
           text: "Manage marketplace tables, moderate records, and review trade offers before they are made public.",
           heroEyebrow: "Admin workspace",
-          heroTitle: "Responsive control room for listings, reports, users, and live conversations.",
+          heroTitle:
+            "Responsive control room for listings, reports, users, and live conversations.",
           heroText:
             "Tables are sortable and filterable by column. Add, edit, and view actions open in drawers, and message threads open as chat instead of raw rows.",
           liveBadge: "live",
@@ -496,13 +740,34 @@ const resources = {
           },
           cards: {
             newItems: { title: "New items", hint: "Listed in the last 7 days" },
-            pendingItems: { title: "Pending item review", hint: "Live queue needing acceptance" },
-            openReports: { title: "Open reports", hint: "{{count}} older than 24h" },
-            pendingOffers: { title: "Pending offers", hint: "Trade offers waiting for admin review" },
-            rejectedItems: { title: "Rejected items", hint: "Listings already declined" },
-            newUsers: { title: "New users", hint: "Profiles created this week" },
-            activeMatches: { title: "Active matches", hint: "Conversations still in progress" },
-            adminAccounts: { title: "Admin accounts", hint: "{{count}} profiles total" },
+            pendingItems: {
+              title: "Pending item review",
+              hint: "Live queue needing acceptance",
+            },
+            openReports: {
+              title: "Open reports",
+              hint: "{{count}} older than 24h",
+            },
+            pendingOffers: {
+              title: "Pending offers",
+              hint: "Trade offers waiting for admin review",
+            },
+            rejectedItems: {
+              title: "Rejected items",
+              hint: "Listings already declined",
+            },
+            newUsers: {
+              title: "New users",
+              hint: "Profiles created this week",
+            },
+            activeMatches: {
+              title: "Active matches",
+              hint: "Conversations still in progress",
+            },
+            adminAccounts: {
+              title: "Admin accounts",
+              hint: "{{count}} profiles total",
+            },
           },
           recentReports: {
             title: "Recent reports",
@@ -531,7 +796,8 @@ const resources = {
             pendingOffers: "Pending offers",
             pendingOffersHint: "Trade offers waiting for manual review",
             flaggedProfiles: "Flagged profiles",
-            flaggedProfilesHint: "Profiles currently warned, suspended, banned, or under review",
+            flaggedProfilesHint:
+              "Profiles currently warned, suspended, banned, or under review",
           },
           health: {
             title: "Marketplace health",
@@ -539,7 +805,8 @@ const resources = {
             acceptanceRate: "Acceptance rate",
             acceptanceRateHint: "{{count}} moderated items in this sample",
             reportResolution: "Report resolution",
-            reportResolutionHint: "{{count}} reports already resolved or closed",
+            reportResolutionHint:
+              "{{count}} reports already resolved or closed",
           },
         },
         panel: {
@@ -556,7 +823,8 @@ const resources = {
           viewTitle: "View {{resource}}",
           resetPasswordTitle: "Reset user password",
           broadcastTitle: "Send push notification",
-          broadcastSubtitle: "Send a notification to every user device with a saved push token.",
+          broadcastSubtitle:
+            "Send a notification to every user device with a saved push token.",
         },
         actions: {
           refresh: "Refresh",
@@ -594,16 +862,19 @@ const resources = {
           passwordResetSuccess: "Password was reset successfully.",
           passwordResetError: "Failed to reset the password.",
           reviewReasonRequired: "Review reason is required.",
-          reviewReasonNotFound: "Review reason code \"{{code}}\" was not found in item_review_reasons.",
+          reviewReasonNotFound:
+            'Review reason code "{{code}}" was not found in item_review_reasons.',
           signOutError: "Failed to sign out.",
           unknownUser: "Unknown user",
           unknownReason: "Unknown reason",
           noDetails: "No details",
           imagePreviewAlt: "Preview {{index}}",
           broadcastRequired: "Title and body are required.",
-          broadcastDataHelp: "Optional JSON object sent with the notification payload.",
+          broadcastDataHelp:
+            "Optional JSON object sent with the notification payload.",
           broadcastError: "Failed to send the broadcast notification.",
-          broadcastSuccess: "Broadcast queued for {{users}} users, sent to {{sent}} devices across {{tokens}} tokens.",
+          broadcastSuccess:
+            "Broadcast queued for {{users}} users, sent to {{sent}} devices across {{tokens}} tokens.",
         },
         conversation: {
           loading: "Loading messages...",
@@ -825,7 +1096,7 @@ const resources = {
       },
       hero: {
         badge: "بدّل • اشتري • بيع معاً",
-        title: "بدّل أغراضك مع مجتمعك.",
+        title: "بدّل اللي ما بتحتاجه بشي بتحبه.",
         text: "SawaSwap هو تطبيق بسيط لتبادل الأغراض، يتيح للمستخدمين نشر العناصر، تصفح العروض بالسحب، المطابقة مع الآخرين، والمحادثة لإتمام التبادل.",
         cta: "اعرف المزيد",
         support: "تواصل مع الدعم",
@@ -834,12 +1105,21 @@ const resources = {
         badge: "عناصر جديدة",
         title: "تصفح العناصر المنشورة من المجتمع.",
         text: "استكشف العناصر العامة النشطة مع الصور والسعر والحالة ونوع العرض قبل تنزيل التطبيق.",
+        stackBadge: "عرض بأسلوب السحب",
+        stackTitle: "تصفح العناصر كأنها بطاقات متراكبة.",
+        stackText:
+          "تعرض صفحة العناصر الآن كل عنصر كبطاقة رئيسية مع بطاقات تالية خلفها لتقترب أكثر من تدفق التطبيق.",
+        swipeSkip: "تخطي",
+        swipeOffer: "قدّم عرض",
+        swipeHint: "{{count}} عناصر جاهزة للسحب",
         loading: "جاري تحميل العناصر...",
         notConfigured: "العناصر غير متاحة حتى يتم إعداد Supabase.",
         error: "تعذر تحميل العناصر حالياً.",
         empty: "لا توجد عناصر نشطة متاحة الآن.",
         noDescription: "لا يوجد وصف مضاف بعد.",
         viewItem: "فتح العنصر",
+        previous: "العنصر السابق",
+        next: "العنصر التالي",
         freePrice: "مجاني",
         offerTypes: {
           trade: "مبادلة",
@@ -874,7 +1154,8 @@ const resources = {
         states: {
           ios: "اكتشفنا جهاز iPhone أو iPad وسنفتح App Store.",
           android: "اكتشفنا هاتف Android وسنفتح Google Play.",
-          unknown: "تعذر تحديد نوع هاتفك، لذلك يمكنك اختيار المتجر المناسب من الخيارات التالية.",
+          unknown:
+            "تعذر تحديد نوع هاتفك، لذلك يمكنك اختيار المتجر المناسب من الخيارات التالية.",
         },
       },
       slider: {
@@ -948,12 +1229,17 @@ const resources = {
           "أنشئ ملفاً شخصياً -> انشر غرضاً -> تصفح الأغراض -> قدّم أو راجع العروض -> أكمل المحادثة.",
       },
       support: {
+        badge: "الدعم",
         title: "الدعم",
         text: "تحتاج مساعدة، أو تريد الإبلاغ عن منشور أو مستخدم، أو لديك مسألة تتعلق بالسلامة؟ تواصل معنا.",
         email: "support@sawaswap.com",
         noreply: "no-reply@sawaswap.com",
         location: "الأردن",
         deleteAccountLink: "حذف الحساب والبيانات",
+        ctaTitle: "تحتاج مساعدة بخصوص العناصر أو البلاغات أو مشاكل الحساب؟",
+        ctaText:
+          "تواصل مع الفريق مباشرة أو افتح صفحة حذف الحساب إذا كنت تحتاج مساعدة في إزالة بياناتك.",
+        ctaButton: "التواصل مع الدعم",
       },
       deleteAccount: {
         badge: "حذف الحساب",
@@ -967,7 +1253,8 @@ const resources = {
         subjectLabel: "عنوان الرسالة",
         subjectValue: "Delete my SawaSwap account",
         includeLabel: "يرجى تضمين",
-        includeValue: "البريد الإلكتروني المرتبط بحسابك في SawaSwap داخل الرسالة.",
+        includeValue:
+          "البريد الإلكتروني المرتبط بحسابك في SawaSwap داخل الرسالة.",
         deletedTitle: "عند حذف الحساب، نقوم بحذف:",
         items: [
           "معلومات الملف الشخصي",
@@ -1114,84 +1401,296 @@ const resources = {
       },
       marketing: {
         brandSubtitle: "تبادل مجتمعي بتصميم واضح",
-        heroTitle: "سوق محلي أذكى للمبادلة والبيع والشراء.",
+        heroBadge: "مجاني دائماً",
+        heroTitle:
+          "طريقة بسيطة للبيع والشراء والمبادلة محلياً بدون أي رسوم لاستخدام التطبيق.",
+        heroText:
+          "SawaSwap مجاني للجميع. يمكنك إضافة العناصر وتصفح ما يعرضه الناس من حولك والمطابقة والمحادثة بدون اشتراك أو ميزات مدفوعة مخفية.",
+        heroAlt: "معاينات تطبيق SawaSwap",
+        heroTrusted: "مصمم للاستخدام المحلي اليومي",
         primaryCta: "استكشف العناصر",
-        trustPills: ["مبادلة", "بيع", "شراء", "محادثة", "مطابقة", "تكرار"],
+        secondaryCta: "حمّل التطبيق",
         stats: [
-          { value: "24h", label: "نشاط جديد من عناصر المجتمع" },
-          { value: "4x", label: "تصفح أوضح وخطوات أسرع" },
-          { value: "AR/EN", label: "مترجم بالكامل لكلا الجمهورين" },
+          { value: "مجاني", label: "بدون خطة مدفوعة" },
+          { value: "AR/EN", label: "يدعم العربية والإنجليزية" },
+          { value: "محلي", label: "للبيع والشراء والمبادلة بالقرب منك" },
         ],
-        floating: {
-          top: "انطباع أول يعتمد على الحركة",
-          bottom: "مسار مباشر إلى التطبيق",
+        whyLove: {
+          title: "ليش رح تحبه",
+          text: "لأنه يبقي الأمور واضحة: عناصر حقيقية، صور واضحة، محادثة مباشرة، وبدون حواجز أو اشتراكات.",
         },
-        showcase: {
-          eyebrow: "تدفق SawaSwap المباشر",
-          title: "شاهد التطبيق قبل أن تفتحه",
+        featureCards: [
+          {
+            title: "إضافة سهلة",
+            text: "أضف غرضك وصوره والتفاصيل المهمة بدون تعقيد.",
+          },
+          {
+            title: "تصفح أسهل",
+            text: "تصفح العناصر القريبة واستخدم الفلاتر بسرعة لتصل لما يهمك فعلاً.",
+          },
+          {
+            title: "إتمام أبسط",
+            text: "إذا أعجبك غرض، أرسل عرضك وتابع التفاصيل مباشرة داخل التطبيق.",
+          },
+        ],
+        companyBadge: "كيف يساعدك",
+        companyTitle: "SawaSwap يجعل الخطوات الأساسية أبسط من البداية.",
+        companyText:
+          "يمكنك تسجيل الدخول بسرعة، وإضافة المنتج بدون كتابة كل شيء يدوياً، والتنقل بين العروض بطريقة واضحة وطبيعية.",
+        companyChecks: {
+          one: "الذكاء الاصطناعي يساعد في تعبئة تفاصيل المنتج بسرعة",
+          two: "اسحب لليسار للتخطي ولليمين لتقديم عرض",
         },
-        appPreview: {
-          swipeBadge: "معاينة السحب",
-          swipeTitle: "تصفح البطاقات مثل واجهة التطبيق",
-          aiBadge: "مساعد إدراج بالذكاء الاصطناعي",
-          aiTitle: "دع الذكاء الاصطناعي يملأ تفاصيل العنصر معك",
-          aiPrompt:
-            "أريد إدراج iPhone 13 مستعمل في عمّان للبيع، بطارية جيدة مع خدوش بسيطة.",
-          swipeCards: [
+        inside: {
+          badge: "ليش التطبيق سهل",
+          title: "التطبيق يختصر الخطوات الصغيرة التي عادةً تضيّع وقت المستخدم.",
+          text: "بدل ما يكتب المستخدم كل شيء بنفسه أو يمر بخطوات طويلة، يساعده SawaSwap على تسجيل الدخول أسرع، وإضافة العناصر أسرع، والتفاعل مع العروض بشكل أوضح.",
+          cards: {
+            one: {
+              title: "الذكاء الاصطناعي يملأ تفاصيل المنتج",
+              text: "عند إضافة منتج، يساعد التطبيق في تعبئة التفاصيل المهمة بسرعة وبدون أن يضطر المستخدم لكتابة كل شيء من البداية.",
+            },
+            two: {
+              title: "تسجيل الدخول سهل",
+              text: "يمكن للمستخدم البدء بسرعة عبر خيارات معروفة مثل Google وiCloud بدون مسار تسجيل طويل ومعقد.",
+            },
+            three: {
+              title: "آلية المطابقة واضحة",
+              text: "اسحب لليسار لتخطي العنصر، واسحب لليمين إذا أردت تقديم عرض. هكذا يصبح التصفح أسرع وأسهل للفهم.",
+            },
+          },
+        },
+        professional: {
+          cards: {
+            one: {
+              title: "اسحب لليسار للتخطي ولليمين لتقديم عرض",
+              text: "عروض واضحة، محادثات مباشرة، وتجربة بسيطة تجعل التصفح أسهل في كل خطوة.",
+            },
+            two: {
+              title: "الذكاء الاصطناعي يساعد في تعبئة تفاصيل المنتج بسرعة",
+              text: "خيارات ذكية ومساعدة من الذكاء الاصطناعي تقلل الوقت الذي يحتاجه المستخدم لإضافة المنتج بشكل صحيح.",
+            },
+            three: {
+              title: "مصمم لتبادل محلي حقيقي",
+              text: "التطبيق مبني حول العناصر القريبة، والعروض المباشرة، والمحادثات العملية بين مستخدمين حقيقيين.",
+            },
+          },
+        },
+        socialProof: {
+          badge: "أصوات المجتمع",
+          title: "آراء المستخدمين",
+          text: "يستخدم الناس SawaSwap لتحريك أغراضهم بسرعة أكبر، والوصول إلى مشترين قريبين، وتقديم عروض أوضح بدون خطوات إضافية.",
+          items: [
             {
-              title: "iPhone 13",
-              meta: "عمّان • بيع",
-              text: "128 جيجابايت، بطارية جيدة، شاشة نظيفة، خدوش خفيفة على الأطراف.",
-              decision: "اسحب لليمين",
-              secondaryDecision: "تم الحفظ",
+              name: "Lina A.",
+              role: "عمّان",
+              text: "أضفت بعض الأشياء التي لم أعد أحتاجها ووصلتني عروض حقيقية بسرعة. التجربة بسيطة وليست مزدحمة.",
             },
             {
-              title: "بلايستيشن 5",
-              meta: "الزرقاء • مبادلة",
-              text: "مع ذراعين ولعبة إضافية، أبحث عن هاتف أو فرق نقدي.",
-              decision: "تم إرسال العرض",
-              secondaryDecision: "مراجعة",
+              name: "Omar K.",
+              role: "الزرقاء",
+              text: "طريقة السحب واضحة جداً. أستطيع التخطي بسرعة، وإذا أعجبني شيء أقدّم عرضي مباشرة وأكمل بسهولة.",
             },
             {
-              title: "كرسي مكتب",
-              meta: "إربد • شراء",
-              text: "أحتاج كرسي مريح لمكتب الدراسة خلال هذا الأسبوع.",
-              decision: "تخطي",
-              secondaryDecision: "لاحقاً",
+              name: "Rana M.",
+              role: "إربد",
+              text: "أعجبني أنني استطعت إضافة الغرض بسرعة والبدء بالحصول على اهتمام بدون أي رسوم إضافية.",
+            },
+            {
+              name: "Yousef H.",
+              role: "عمّان",
+              text: "العناصر القريبة هي أكثر شيء جعل التطبيق مفيداً لي. فعلاً تشعر أنه محلي.",
+            },
+            {
+              name: "Maya S.",
+              role: "العقبة",
+              text: "المحادثة واضحة ومباشرة. لم أحتج للتنقل بين تطبيقات أخرى حتى أكمل الاتفاق.",
+            },
+            {
+              name: "Khaled T.",
+              role: "السلط",
+              text: "استخدمته لعرض أجهزة إلكترونية لم أعد أستخدمها وكانت العملية أسهل مما توقعت.",
+            },
+            {
+              name: "Sara N.",
+              role: "مادبا",
+              text: "التصميم بسيط لدرجة أنني فهمته فوراً. لا يوجد شيء مخفي أو مربك.",
+            },
+            {
+              name: "Ahmad R.",
+              role: "جرش",
+              text: "أحب أنني أستطيع التخطي بسرعة وأتوقف فقط عند الأشياء التي تناسبني فعلاً.",
+            },
+            {
+              name: "Dana F.",
+              role: "الكرك",
+              text: "إضافة الغرض لم تأخذ وقتاً، والتفاصيل المطلوبة واضحة وعملية.",
+            },
+            {
+              name: "Ziad P.",
+              role: "عمّان",
+              text: "التطبيق أخف من تطبيقات الأسواق التي تدفن كل شيء تحت قوائم كثيرة.",
+            },
+            {
+              name: "Heba J.",
+              role: "إربد",
+              text: "وجدت مشترين قريبين بشكل أسرع هنا لأن التصفح أوضح وأكثر تركيزاً.",
+            },
+            {
+              name: "Tariq B.",
+              role: "الزرقاء",
+              text: "طريقة تقديم العرض واضحة جداً. لا تحتاج أن تتوقع ماذا سيحدث بعد ذلك.",
+            },
+            {
+              name: "Nour E.",
+              role: "عجلون",
+              text: "استخدمته لعرض بعض الأثاث ووصلني اهتمام جدي بدون تضييع وقت في رسائل غير واضحة.",
+            },
+            {
+              name: "Bashar D.",
+              role: "المفرق",
+              text: "التطبيق فعلاً مناسب للتبادل الحقيقي وليس فقط للتصفح الطويل بدون فائدة.",
+            },
+            {
+              name: "Hadeel Q.",
+              role: "عمّان",
+              text: "أعجبني أن التجربة الأساسية مجانية ومع ذلك كاملة بما يكفي لتكون مفيدة فعلاً.",
+            },
+            {
+              name: "Laith G.",
+              role: "السلط",
+              text: "أسلوب السحب يجعل التجربة أسرع ويساعدك تركز على ما يهمك.",
+            },
+            {
+              name: "Reem C.",
+              role: "مادبا",
+              text: "الصور والتفاصيل تظهر بشكل واضح، لذلك لا أضيع وقتي في فتح عناصر غير مناسبة.",
+            },
+            {
+              name: "Waseem L.",
+              role: "إربد",
+              text: "كان أسهل أن أثق بالعناصر القريبة لأن كل شيء معروض بطريقة أنظف وأوضح.",
+            },
+            {
+              name: "Farah O.",
+              role: "العقبة",
+              text: "نشرت بعض أغراض البيت ووصلتني ردود أسرع بكثير مما توقعت.",
+            },
+            {
+              name: "Anas V.",
+              role: "الكرك",
+              text: "التطبيق يحافظ على الأساسيات بسيطة: تصفح، قدم عرض، تحدث، وانتهى.",
+            },
+            {
+              name: "Mariam Z.",
+              role: "عمّان",
+              text: "لم أشعر بالإرباك أثناء الاستخدام. التجربة أهدأ من تطبيقات الإعلانات المزدحمة.",
+            },
+            {
+              name: "Samer I.",
+              role: "جرش",
+              text: "التطبيق عملي. أفتحه، أرى ما هو قريب مني، وأتخذ خطوة بسرعة.",
+            },
+            {
+              name: "Noor W.",
+              role: "الزرقاء",
+              text: "إضافة العنصر سلسة والتطبيق يشعرني أنه موجه لمستخدمين حقيقيين وليس للفوضى.",
+            },
+            {
+              name: "Fadi X.",
+              role: "إربد",
+              text: "أحب أنني أستطيع التصفح وتقديم العرض ومتابعة الحديث في مكان واحد.",
+            },
+            {
+              name: "Raghad Y.",
+              role: "عمّان",
+              text: "التطبيق مرتب بشكل يجعلك تثق به، وبنفس الوقت بسيط للاستخدام اليومي.",
+            },
+            {
+              name: "Hashem U.",
+              role: "السلط",
+              text: "استخدمته لمبادلة أشياء صغيرة محلياً وكانت الخطوات واضحة جداً.",
+            },
+            {
+              name: "Jana T.",
+              role: "العقبة",
+              text: "التطبيق يساعدك تنتقل من الاهتمام إلى المحادثة بسرعة وبدون تعقيد.",
+            },
+            {
+              name: "Moath N.",
+              role: "المفرق",
+              text: "أعجبني أن كل شيء مهم ظاهر أمامي بدون الحاجة لفتح خمس شاشات مختلفة.",
+            },
+            {
+              name: "Aseel K.",
+              role: "مادبا",
+              text: "التجربة هنا أكثر شخصية من الأسواق الكبيرة لأن التركيز يبقى على القريب منك.",
+            },
+            {
+              name: "Qais S.",
+              role: "عمّان",
+              text: "للبيع والشراء والمبادلة محلياً، التطبيق يقدم ما أحتاجه فعلاً بدون أي فوضى إضافية.",
             },
           ],
-          aiSteps: [
-            { label: "العنوان", value: "iPhone 13 سعة 128GB" },
-            { label: "الفئة", value: "هواتف" },
-            { label: "الحالة", value: "مستعمل • جيد" },
-            { label: "الموقع", value: "عمّان" },
-            { label: "السعر", value: "320 دينار" },
+        },
+        storyLinks: {
+          badge: "استكشف",
+          title: "مصمم كسوق حديث، وليس كجدار إعلانات مزدحم.",
+          text: "كل صفحة مبنية حول إجراءات واضحة، ومساحات محتوى كبيرة، وتخطيط متجاوب يظل قريباً من تجربة المنتج على الهاتف.",
+        },
+        pricing: {
+          badge: "مجاني دائماً",
+          title: "استخدم SawaSwap بدون أي رسوم لفتح التجربة الأساسية.",
+          text: "التطبيق مجاني للاستخدام دائماً. حمّله وأنشئ حسابك وابدأ التصفح أو الإضافة مباشرة.",
+          price: "0",
+          period: "دائماً",
+          items: [
+            "أنشئ حسابك بدون اشتراك مدفوع",
+            "أضف عناصر للبيع أو الشراء أو المبادلة",
+            "تصفح العناصر المحلية وتحدث مع المستخدمين",
+            "حمّل التطبيق على iPhone أو Android وقتما تريد",
           ],
         },
-        metrics: {
-          polish: "جودة بصرية",
-          speed: "لفهم العرض",
+        faq: {
+          badge: "الأسئلة الشائعة",
+          title: "الأسئلة التي يسألها الناس عادة أولاً.",
+          text: "إجابات قصيرة وواضحة على الأمور التي يحب الناس معرفتها قبل التحميل.",
+          items: [
+            {
+              question: "ماذا يمكنني أن أفعل في SawaSwap؟",
+              answer:
+                "يمكنك إضافة العناصر وتصفح القريب منك وإرسال العروض ومتابعة المحادثات داخل التطبيق.",
+            },
+            {
+              question: "هل هو مجاني فعلاً؟",
+              answer:
+                "نعم، SawaSwap مجاني للاستخدام، والتجربة الأساسية ليست خلف اشتراك مدفوع.",
+            },
+            {
+              question: "هل التطبيق متوفر على المنصتين؟",
+              answer: "نعم، يمكنك تحميله من App Store وGoogle Play.",
+            },
+            {
+              question: "هل هذه شاشات حقيقية من التطبيق؟",
+              answer:
+                "نعم، الصفحة الرئيسية تستخدم لقطات حقيقية من التطبيق وليست مجرد صور وهمية.",
+            },
+          ],
         },
-        sections: {
-          interface: {
-            badge: "نظام الواجهة",
-            title: "حركة عصرية من دون فقدان الوضوح.",
-            text: "تستخدم الصفحة الرئيسية تسلسلاً بصرياً أقوى وحركة متعددة الطبقات وعرضاً أوضح للمنتج مع الحفاظ على سهولة فهم السوق.",
-            cardText: "تم تصميم كل قسم ليبدو أكثر احترافية وسرعة وتركيزاً على مسار التبادل.",
-          },
-          install: {
-            badge: "تثبيت التطبيق",
-            title: "اجعل الدعوة الأخيرة بنفس جودة الشاشة الأولى.",
-            text: "منطقة تحميل المتاجر تتبع الآن نفس النظام البصري حتى يبقى الانتقال من التصفح إلى التثبيت متناسقاً.",
-          },
+        downloadBand: {
+          badge: "حمّله عندما يناسبك",
+          title: "احصل على SawaSwap على iPhone أو Android.",
+          text: "إذا كانت الفكرة مناسبة لك، افتح المتجر الذي تستخدمه وابدأ مباشرة بالنسخة المجانية.",
         },
         footer: {
-          eyebrow: "مصمم للثقة والسرعة والتبادل الحقيقي",
-          title: "واجهة حديثة تعكس تجربة التطبيق بشكل احترافي.",
-          text: "تصفح العناصر وانتقل إلى التطبيق مع الحفاظ على تجربة مصقولة من أول تمرير حتى آخر تحميل.",
-          body: "يجمع SawaSwap بين التبادل المجتمعي وهوية أقوى وحركة أفضل ومسار أوضح نحو تطبيق الجوال.",
-          explore: "استكشف",
-          contact: "تواصل",
+          body: "يساعد SawaSwap الناس على البيع والشراء والمبادلة محلياً عبر تطبيق مجاني يحافظ على بساطة التجربة.",
+          product: "المنتج",
+          company: "الشركة",
+          newsletter: "النشرة البريدية",
+          newsletterText:
+            "احصل على التحديثات وأخبار المنتج والإصدارات في بريدك.",
+          newsletterPlaceholder: "أدخل بريدك الإلكتروني",
+          subscribe: "اشترك",
         },
       },
       footer: {
@@ -1214,15 +1713,20 @@ const resources = {
         confirmPlaceholder: "أعد إدخال كلمة المرور الجديدة",
         submit: "تحديث كلمة المرور",
         submitting: "جارٍ تحديث كلمة المرور...",
-        success: "تم تحديث كلمة المرور بنجاح. يمكنك الآن الرجوع إلى التطبيق وتسجيل الدخول باستخدام كلمة المرور الجديدة.",
+        success:
+          "تم تحديث كلمة المرور بنجاح. يمكنك الآن الرجوع إلى التطبيق وتسجيل الدخول باستخدام كلمة المرور الجديدة.",
         home: "العودة للرئيسية",
         support: "تحتاج مساعدة؟",
         errors: {
-          invalidLink: "رابط إعادة التعيين لا يحتوي على رمز الاستعادة. يرجى طلب رسالة جديدة لإعادة تعيين كلمة المرور.",
-          missingConfig: "هذه الصفحة غير مرتبطة بـ Supabase بعد. أضف رابط Supabase العام ومفتاح anon العام إلى متغيرات البيئة الخاصة بالموقع.",
-          shortPassword: "يجب أن تتكون كلمة المرور الجديدة من 6 أحرف على الأقل.",
+          invalidLink:
+            "رابط إعادة التعيين لا يحتوي على رمز الاستعادة. يرجى طلب رسالة جديدة لإعادة تعيين كلمة المرور.",
+          missingConfig:
+            "هذه الصفحة غير مرتبطة بـ Supabase بعد. أضف رابط Supabase العام ومفتاح anon العام إلى متغيرات البيئة الخاصة بالموقع.",
+          shortPassword:
+            "يجب أن تتكون كلمة المرور الجديدة من 6 أحرف على الأقل.",
           mismatch: "تأكيد كلمة المرور غير مطابق.",
-          generic: "تعذر تحديث كلمة المرور. يرجى طلب رابط جديد لإعادة التعيين والمحاولة مرة أخرى.",
+          generic:
+            "تعذر تحديث كلمة المرور. يرجى طلب رابط جديد لإعادة التعيين والمحاولة مرة أخرى.",
         },
       },
       notFound: {
@@ -1250,7 +1754,8 @@ const resources = {
           signingIn: "جارٍ تسجيل الدخول...",
           submit: "الدخول إلى لوحة التحكم",
           signInError: "تعذر تسجيل الدخول.",
-          notAdminError: "تم تسجيل الدخول بهذا الحساب، لكنه لا يملك صلاحية الإدارة.",
+          notAdminError:
+            "تم تسجيل الدخول بهذا الحساب، لكنه لا يملك صلاحية الإدارة.",
           accessCheckError: "اكتمل تسجيل الدخول، لكن تعذر تأكيد جلسة الإدارة.",
           browserTimeoutError:
             "تعذر على المتصفح إكمال طلب تسجيل الدخول إلى Supabase. تحقق من مانع الإعلانات أو الـ VPN أو الجدار الناري أو إعدادات الخصوصية والشبكة في المتصفح.",
@@ -1268,7 +1773,8 @@ const resources = {
           title: "لوحة التحكم",
           text: "أدر جداول المنصة، راجع السجلات، ووافق على عروض المبادلة أو ألغها قبل نشرها للعامة.",
           heroEyebrow: "مساحة الإدارة",
-          heroTitle: "غرفة تحكم مرنة للإعلانات والبلاغات والمستخدمين والمحادثات المباشرة.",
+          heroTitle:
+            "غرفة تحكم مرنة للإعلانات والبلاغات والمستخدمين والمحادثات المباشرة.",
           heroText:
             "يمكن فرز الجداول وتصفيتها حسب الأعمدة. تفتح إجراءات الإضافة والتعديل والعرض داخل أدراج جانبية، وتظهر سلاسل الرسائل كمحادثات بدل الصفوف الخام.",
           liveBadge: "مباشر",
@@ -1291,13 +1797,34 @@ const resources = {
           },
           cards: {
             newItems: { title: "عناصر جديدة", hint: "أُدرجت خلال آخر 7 أيام" },
-            pendingItems: { title: "عناصر بانتظار المراجعة", hint: "قائمة حالية تحتاج قبولاً" },
-            openReports: { title: "بلاغات مفتوحة", hint: "{{count}} أقدم من 24 ساعة" },
-            pendingOffers: { title: "عروض معلقة", hint: "عروض المبادلة التي تنتظر مراجعة الإدارة" },
-            rejectedItems: { title: "عناصر مرفوضة", hint: "إعلانات تم رفضها مسبقاً" },
-            newUsers: { title: "مستخدمون جدد", hint: "ملفات شخصية أُنشئت هذا الأسبوع" },
-            activeMatches: { title: "مطابقات نشطة", hint: "محادثات لا تزال جارية" },
-            adminAccounts: { title: "حسابات الإدارة", hint: "إجمالي الملفات الشخصية {{count}}" },
+            pendingItems: {
+              title: "عناصر بانتظار المراجعة",
+              hint: "قائمة حالية تحتاج قبولاً",
+            },
+            openReports: {
+              title: "بلاغات مفتوحة",
+              hint: "{{count}} أقدم من 24 ساعة",
+            },
+            pendingOffers: {
+              title: "عروض معلقة",
+              hint: "عروض المبادلة التي تنتظر مراجعة الإدارة",
+            },
+            rejectedItems: {
+              title: "عناصر مرفوضة",
+              hint: "إعلانات تم رفضها مسبقاً",
+            },
+            newUsers: {
+              title: "مستخدمون جدد",
+              hint: "ملفات شخصية أُنشئت هذا الأسبوع",
+            },
+            activeMatches: {
+              title: "مطابقات نشطة",
+              hint: "محادثات لا تزال جارية",
+            },
+            adminAccounts: {
+              title: "حسابات الإدارة",
+              hint: "إجمالي الملفات الشخصية {{count}}",
+            },
           },
           recentReports: {
             title: "أحدث البلاغات",
@@ -1326,7 +1853,8 @@ const resources = {
             pendingOffers: "عروض معلقة",
             pendingOffersHint: "عروض مبادلة تنتظر مراجعة يدوية",
             flaggedProfiles: "ملفات شخصية مميزة للمراجعة",
-            flaggedProfilesHint: "ملفات شخصية محذرة أو موقوفة أو محظورة أو قيد المراجعة",
+            flaggedProfilesHint:
+              "ملفات شخصية محذرة أو موقوفة أو محظورة أو قيد المراجعة",
           },
           health: {
             title: "صحة السوق",
@@ -1351,7 +1879,8 @@ const resources = {
           viewTitle: "عرض {{resource}}",
           resetPasswordTitle: "إعادة تعيين كلمة مرور المستخدم",
           broadcastTitle: "إرسال إشعار فوري",
-          broadcastSubtitle: "أرسل إشعاراً إلى كل أجهزة المستخدمين التي لديها رمز إشعارات محفوظ.",
+          broadcastSubtitle:
+            "أرسل إشعاراً إلى كل أجهزة المستخدمين التي لديها رمز إشعارات محفوظ.",
         },
         actions: {
           refresh: "تحديث",
@@ -1389,7 +1918,8 @@ const resources = {
           passwordResetSuccess: "تمت إعادة تعيين كلمة المرور بنجاح.",
           passwordResetError: "تعذرت إعادة تعيين كلمة المرور.",
           reviewReasonRequired: "سبب المراجعة مطلوب.",
-          reviewReasonNotFound: "رمز سبب المراجعة \"{{code}}\" غير موجود في item_review_reasons.",
+          reviewReasonNotFound:
+            'رمز سبب المراجعة "{{code}}" غير موجود في item_review_reasons.',
           signOutError: "تعذر تسجيل الخروج.",
           unknownUser: "مستخدم غير معروف",
           unknownReason: "سبب غير معروف",
@@ -1398,7 +1928,8 @@ const resources = {
           broadcastRequired: "العنوان والمحتوى مطلوبان.",
           broadcastDataHelp: "كائن JSON اختياري يتم إرساله مع بيانات الإشعار.",
           broadcastError: "تعذر إرسال الإشعار الجماعي.",
-          broadcastSuccess: "تمت جدولة الإشعار لـ {{users}} مستخدمين وإرساله إلى {{sent}} أجهزة عبر {{tokens}} رموز.",
+          broadcastSuccess:
+            "تمت جدولة الإشعار لـ {{users}} مستخدمين وإرساله إلى {{sent}} أجهزة عبر {{tokens}} رموز.",
         },
         conversation: {
           loading: "جارٍ تحميل الرسائل...",

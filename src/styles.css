@@ -18,6 +18,1078 @@
   --shadow-soft: 0 18px 55px rgba(10, 23, 39, 0.08);
 }
 
+.habitusPage {
+  background:
+    radial-gradient(circle at top left, rgba(17, 201, 107, 0.08), transparent 24%),
+    linear-gradient(180deg, #fff8f6 0%, #ffffff 38%, #fffaf8 100%);
+}
+
+:root[data-theme="dark"] .habitusPage {
+  background:
+    radial-gradient(circle at top left, rgba(17, 201, 107, 0.12), transparent 22%),
+    linear-gradient(180deg, #07111d 0%, #08111b 45%, #0b1320 100%);
+}
+
+.habitusPage .heroShell {
+  width: 100%;
+  padding: 0 0 40px;
+}
+
+.habitusSectionStack {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+  gap: 72px;
+}
+
+.habitusSectionShell {
+  width: 100%;
+}
+
+.habitusLoveShell,
+.habitusBrandShell,
+.habitusSocialShell,
+.habitusPlansShell {
+  padding: 34px 32px;
+  border-radius: 36px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 251, 255, 0.8) 100%);
+  border: 1px solid rgba(13, 43, 92, 0.06);
+  box-shadow: 0 18px 48px rgba(9, 19, 31, 0.05);
+}
+
+.heroImageShell {
+  width: 100%;
+  padding-top: 0 !important;
+}
+
+.habitusHeroPrimary,
+.habitusPricingPrimary,
+.habitusCtaButton {
+  background: #ffffff;
+  color: #0d2b5c;
+  font-weight: 800;
+  border: 0;
+}
+
+.habitusHeroSecondary,
+.habitusPricingSecondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.heroImageWrap {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.heroMobileIntro {
+  display: none;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 20px;
+}
+
+.heroMobileCopy {
+  display: grid;
+  gap: 14px;
+  text-align: start;
+}
+
+[dir="rtl"] .heroMobileCopy {
+  text-align: right;
+}
+
+.heroMobileBadge {
+  width: fit-content;
+  padding-inline: 14px;
+  background: rgba(17, 201, 107, 0.12);
+  color: #0ea85a;
+}
+
+.heroMobileTitle {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.heroMobileText {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.heroMobileActions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.heroMobilePrimary {
+  background: #11c96b;
+  color: #ffffff;
+}
+
+.heroMobileSecondary {
+  background: rgba(13, 43, 92, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(13, 43, 92, 0.12);
+}
+
+.heroMobileCard {
+  overflow: hidden;
+  border-radius: 28px !important;
+  border: 1px solid rgba(13, 43, 92, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 255, 0.96) 100%);
+  box-shadow: 0 20px 50px rgba(9, 19, 31, 0.08);
+}
+
+.heroMobileShot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroImageAsset,
+.habitusBrandPhone img,
+.insideShot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.heroImageAsset {
+  min-height: clamp(240px, 42vw, 840px);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.habitusSectionHead.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.habitusSectionHead.split h2 {
+  font-size: clamp(2.2rem, 4.4vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.habitusSectionHead.split p {
+  max-width: 54ch;
+  font-size: 1.05rem;
+}
+
+.habitusLoveIntro {
+  position: relative;
+  padding: 0 0 18px;
+}
+
+.habitusLoveIntro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(180px, 28%);
+  height: 2px;
+  background: linear-gradient(90deg, #11c96b 0%, rgba(17, 201, 107, 0) 100%);
+}
+
+.habitusFeatureGrid {
+  margin-top: 24px;
+  padding-top: 10px;
+}
+
+.habitusFeatureCard {
+  position: relative;
+  min-height: 0;
+  padding: 18px 0 0;
+  border-radius: 0 !important;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(13, 43, 92, 0.1);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.habitusLoveSection,
+.habitusInsideSection,
+.habitusSocialSection,
+.habitusPlansSection {
+  position: relative;
+}
+
+.habitusLoveSection,
+.habitusBrandSectionFlow,
+.habitusInsideSection,
+.habitusSocialSection,
+.habitusPlansSection {
+  padding-top: 8px;
+}
+
+.habitusFeatureIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 14px !important;
+  background: rgba(17, 201, 107, 0.12);
+  color: #11c96b;
+}
+
+.habitusFeatureIcon.tone1 {
+  background: rgba(17, 201, 107, 0.12);
+}
+
+.habitusFeatureIcon.tone2 {
+  background: rgba(13, 43, 92, 0.08);
+  color: #0d2b5c;
+}
+
+.habitusFeatureIcon.tone3 {
+  background: rgba(120, 223, 255, 0.14);
+  color: #0b7399;
+}
+
+.habitusFeatureIndex {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  color: rgba(13, 43, 92, 0.22);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.habitusBrandSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.habitusBrandSectionFlow,
+.habitusInsideSection,
+.habitusSocialSection,
+.habitusPlansSection {
+  border-top: 1px solid rgba(13, 43, 92, 0.08);
+  padding-top: 56px;
+}
+
+.habitusBrandCopy {
+  max-width: 560px;
+  padding-top: 4px;
+}
+
+.habitusEyebrow {
+  color: #11c96b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.habitusBrandCopy h2 {
+  max-width: 11ch;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.02;
+}
+
+.habitusChecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.habitusChecks div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 999px !important;
+  background: rgba(17, 201, 107, 0.08);
+  border: 1px solid rgba(17, 201, 107, 0.12);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.habitusChecks svg {
+  color: #11c96b;
+  flex: 0 0 auto;
+}
+
+.habitusLogoRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+  color: #17253b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.habitusLogoRow span {
+  padding: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  border: 0;
+  opacity: 0.72;
+}
+
+.habitusProcessPanel {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.habitusProcessStep {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(13, 43, 92, 0.1);
+}
+
+.habitusProcessStep:first-child {
+  border-top: 0;
+}
+
+.habitusProcessNumber {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, rgba(17, 201, 107, 0.14), rgba(17, 201, 107, 0.04));
+  color: #11c96b;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.habitusProcessTitle {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.habitusProcessText {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.habitusInsideSection {
+  padding-inline: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.habitusInsideIntro {
+  max-width: 760px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.habitusInsideCard {
+  min-height: 0;
+  padding: 18px 0 0;
+  border-radius: 0 !important;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(13, 43, 92, 0.1);
+  box-shadow: none;
+}
+
+.habitusInsideIcon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, rgba(17, 201, 107, 0.12), rgba(17, 201, 107, 0.04));
+  color: #11c96b;
+}
+
+.habitusSocialSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+  padding-inline: 0;
+}
+
+.habitusMuted {
+  color: var(--muted);
+}
+
+.habitusTestimonialsMarquee {
+  position: relative;
+  overflow: hidden;
+  margin-top: 28px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  direction: ltr;
+}
+
+.habitusTestimonialsMover {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: testimonialsMarquee 55s linear infinite;
+  will-change: transform;
+}
+
+.habitusTestimonialsMover:hover {
+  animation-play-state: paused;
+}
+
+.habitusTestimonialsTrack {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  flex: 0 0 auto;
+  padding-inline-end: 18px;
+}
+
+.habitusTestimonialCard {
+  width: min(340px, calc(100vw - 64px));
+  min-height: 192px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 22px 20px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(13, 43, 92, 0.08);
+  border-radius: 28px !important;
+  box-shadow: 0 18px 40px rgba(9, 19, 31, 0.06);
+  flex: 0 0 auto;
+}
+
+[dir="rtl"] .habitusTestimonialCard {
+  direction: rtl;
+  text-align: right;
+}
+
+.habitusAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #11c96b 0%, #7be6b0 100%);
+}
+
+.habitusPerson {
+  font-weight: 800;
+}
+
+.habitusRole {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.habitusQuote {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.habitusCtaPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 0 0;
+  border-radius: 0 !important;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(13, 43, 92, 0.1);
+  align-items: flex-start;
+}
+
+.habitusCtaPanel .habitusCtaButton {
+  width: fit-content;
+  background: #11c96b;
+  color: #ffffff;
+}
+
+.habitusPlansSection {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: start;
+  max-width: none;
+  margin: 0;
+}
+
+.habitusPricingCard {
+  padding: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  color: var(--text);
+}
+
+.habitusPricingCard .sectionBadge {
+  background: rgba(17, 201, 107, 0.1);
+  color: #11c96b;
+}
+
+.habitusPricingCard .pricingLead,
+.habitusPricingCard .pricingItem,
+.habitusPricingCard .pricingAmount small {
+  color: var(--muted);
+}
+
+.habitusPricingCard .pricingAmount span {
+  color: var(--text);
+}
+
+.habitusPricingPrimary {
+  background: #11c96b;
+  color: #ffffff;
+}
+
+.habitusFaqCard {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.habitusFaqList {
+  margin-top: 24px;
+}
+
+.habitusFaqItem {
+  padding: 22px 0;
+  border: 0;
+  box-shadow: none;
+  border-top: 1px solid rgba(13, 43, 92, 0.1);
+  background: transparent;
+}
+
+.habitusFaqTone1 {
+  background: transparent;
+}
+
+.habitusFaqTone2 {
+  background: transparent;
+}
+
+.habitusFaqTone3 {
+  background: transparent;
+}
+
+.habitusFaqTone4 {
+  background: transparent;
+}
+
+.habitusDownloadBand {
+  overflow: visible;
+  border-radius: 0 !important;
+  padding: 40px 0 0;
+  border-top: 1px solid rgba(13, 43, 92, 0.1);
+  background: transparent;
+}
+
+.habitusDownloadInner {
+  padding: 0;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.habitusDownloadBand .downloadBandEyebrow {
+  color: #11c96b;
+}
+
+.habitusDownloadBand .habitusPricingSecondary {
+  background: rgba(13, 43, 92, 0.06);
+  color: #0d2b5c;
+  border: 1px solid rgba(13, 43, 92, 0.12);
+}
+
+.habitusFeatureCard h3,
+.habitusInsideCard h3,
+.habitusBrandCopy h2,
+.habitusTestimonials h2,
+.habitusPricingCard h2,
+.habitusFaqCard h2,
+.habitusDownloadInner h2 {
+  margin-top: 10px;
+}
+
+.habitusFeatureCard p,
+.habitusInsideCard p,
+.habitusBrandCopy p,
+.habitusPricingCard p,
+.habitusFaqCard p,
+.habitusTestimonials p,
+.habitusDownloadInner p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+:root[data-theme="dark"] .habitusFeatureCard,
+:root[data-theme="dark"] .habitusInsideCard,
+:root[data-theme="dark"] .habitusTestimonialCard {
+  background: rgba(14, 24, 37, 0.78);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .habitusLoveShell,
+:root[data-theme="dark"] .habitusBrandShell,
+:root[data-theme="dark"] .habitusSocialShell,
+:root[data-theme="dark"] .habitusPlansShell {
+  background: linear-gradient(180deg, rgba(11, 20, 31, 0.82) 0%, rgba(8, 17, 27, 0.76) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .habitusInsideSection {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .habitusLogoRow,
+:root[data-theme="dark"] .habitusChecks div,
+:root[data-theme="dark"] .habitusProcessTitle {
+  color: #f4f7fb;
+}
+
+:root[data-theme="dark"] .habitusChecks div {
+  background: rgba(17, 201, 107, 0.1);
+  border-color: rgba(17, 201, 107, 0.16);
+}
+
+:root[data-theme="dark"] .habitusLogoRow span {
+  background: transparent;
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .habitusProcessPanel {
+  background: transparent;
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .habitusFeatureIndex {
+  color: rgba(255, 255, 255, 0.18);
+}
+
+:root[data-theme="dark"] .habitusCtaPanel {
+  background: transparent;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .habitusDownloadBand .habitusPricingSecondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f7fb;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="dark"] .heroMobileCard {
+  background: linear-gradient(180deg, rgba(10, 19, 30, 0.98) 0%, rgba(7, 15, 24, 0.96) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .heroMobileSecondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f7fb;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+@keyframes testimonialsMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+:root[data-theme="dark"] .habitusProcessStep {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .habitusBrandSectionFlow,
+:root[data-theme="dark"] .habitusInsideSection,
+:root[data-theme="dark"] .habitusSocialSection,
+:root[data-theme="dark"] .habitusPlansSection,
+:root[data-theme="dark"] .habitusFeatureCard,
+:root[data-theme="dark"] .habitusInsideCard,
+:root[data-theme="dark"] .habitusFaqItem {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .habitusFaqTone1 {
+  background: transparent;
+}
+
+:root[data-theme="dark"] .habitusFaqTone2 {
+  background: rgba(149, 104, 255, 0.16);
+}
+
+:root[data-theme="dark"] .habitusFaqTone3 {
+  background: rgba(82, 141, 255, 0.16);
+}
+
+:root[data-theme="dark"] .habitusFaqTone4 {
+  background: transparent;
+}
+
+@media (max-width: 1100px) {
+  .habitusBrandSection,
+  .habitusSocialSection,
+  .habitusPlansSection,
+  .habitusSectionHead.split {
+    grid-template-columns: 1fr;
+  }
+
+  .habitusBrandCopy,
+  .habitusTestimonials,
+  .habitusPricingCard,
+  .habitusFaqCard {
+    max-width: none;
+  }
+
+  .habitusDownloadInner {
+    align-items: flex-start;
+  }
+
+  .heroImageWrap {
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .habitusPage .heroShell {
+    padding-bottom: 28px;
+  }
+
+  .heroMobileIntro {
+    display: grid;
+    padding-inline: 12px;
+  }
+
+  .heroDesktopMedia {
+    display: none;
+  }
+
+  .habitusSectionStack {
+    padding-inline: 12px;
+    gap: 44px;
+  }
+
+  .heroImageAsset {
+    min-height: clamp(180px, 52vw, 420px);
+    object-position: center top;
+  }
+
+  .habitusBrandSectionFlow,
+  .habitusInsideSection,
+  .habitusSocialSection,
+  .habitusPlansSection {
+    padding-top: 34px;
+  }
+
+  .habitusBrandSection {
+    gap: 34px;
+  }
+
+  .habitusDownloadInner {
+    padding: 0;
+  }
+
+  .habitusSectionHead.split h2,
+  .habitusBrandCopy h2 {
+    font-size: clamp(1.9rem, 10vw, 3rem);
+  }
+
+  .habitusFeatureCard,
+  .habitusInsideCard {
+    padding-top: 16px;
+  }
+
+  .habitusPlansSection {
+    gap: 34px;
+  }
+
+  .habitusDownloadInner {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .habitusSectionStack {
+    padding-inline: 14px;
+    gap: 24px;
+  }
+
+  .heroShell.heroImageShell {
+    padding-top: 16px;
+  }
+
+  .heroMobileIntro {
+    padding-inline: 14px;
+    gap: 16px;
+  }
+
+  .heroMobileTitle {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .heroMobileText {
+    font-size: 0.95rem;
+  }
+
+  .heroMobileActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .heroMobileActions .mantine-Button-root {
+    width: 100%;
+  }
+
+  .heroMobileActions .mantine-Button-inner {
+    justify-content: center;
+  }
+
+  .habitusLoveSection,
+  .habitusBrandSectionFlow,
+  .habitusInsideSection,
+  .habitusSocialSection,
+  .habitusPlansSection,
+  .habitusDownloadBand {
+    padding-top: 20px;
+  }
+
+  .habitusLoveIntro {
+    padding-bottom: 12px;
+  }
+
+  .habitusSectionHead.split {
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .habitusSectionHead.split h2,
+  .habitusBrandCopy h2,
+  .habitusInsideIntro h2,
+  .habitusTestimonials h2,
+  .habitusPricingCard h2,
+  .habitusFaqCard h2,
+  .habitusDownloadInner h2,
+  .habitusCtaPanel h2 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .habitusSectionHead.split p,
+  .habitusBrandCopy p,
+  .habitusInsideIntro p,
+  .habitusTestimonials p,
+  .habitusPricingCard p,
+  .habitusFaqCard p,
+  .habitusDownloadInner p,
+  .habitusCtaPanel p,
+  .habitusProcessText,
+  .habitusQuote {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .habitusFeatureGrid {
+    margin-top: 12px;
+    padding-top: 0;
+  }
+
+  .habitusFeatureCard,
+  .habitusInsideCard {
+    padding-top: 14px;
+  }
+
+  .habitusFeatureCard h3,
+  .habitusInsideCard h3 {
+    margin-top: 6px;
+    font-size: 1.1rem;
+    line-height: 1.28;
+  }
+
+  .habitusFeatureIndex {
+    display: none;
+  }
+
+  .habitusFeatureIcon,
+  .habitusInsideIcon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+  }
+
+  .habitusChecks {
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .habitusChecks div {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .habitusBrandSection {
+    gap: 24px;
+  }
+
+  .habitusLogoRow {
+    gap: 10px 14px;
+    margin-top: 18px;
+    font-size: 12px;
+  }
+
+  .habitusProcessPanel {
+    margin-top: 8px;
+  }
+
+  .habitusProcessStep {
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .habitusProcessNumber {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .habitusProcessTitle {
+    font-size: 1rem;
+  }
+
+  .habitusInsideIntro {
+    margin-bottom: 20px;
+  }
+
+  .habitusTestimonialsMarquee {
+    margin-top: 16px;
+    mask-image: none;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .habitusTestimonialsMarquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .habitusTestimonialsMover {
+    animation: none;
+    gap: 14px;
+  }
+
+  .habitusTestimonialsTrack {
+    gap: 14px;
+    padding-inline-end: 14px;
+  }
+
+  .habitusTestimonialCard {
+    width: min(280px, 82vw);
+    min-height: 0;
+    padding: 18px 16px;
+  }
+
+  .habitusCtaPanel {
+    padding-top: 18px;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .habitusPlansSection {
+    gap: 22px;
+  }
+
+  .pricingAmount {
+    margin-top: 18px;
+  }
+
+  .pricingAmount span {
+    font-size: 2.2rem;
+  }
+
+  .pricingActions {
+    margin-top: 16px;
+  }
+
+  .pricingItem {
+    align-items: flex-start;
+  }
+
+  .habitusFaqList {
+    margin-top: 14px;
+  }
+
+  .habitusFaqItem {
+    padding: 14px 0;
+  }
+
+  .faqQuestion {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .faqAnswer {
+    font-size: 0.92rem;
+  }
+
+  .habitusDownloadBand {
+    padding-top: 22px;
+  }
+
+  .habitusDownloadInner {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 14px;
+  }
+
+  .habitusDownloadInner > * {
+    width: 100%;
+  }
+
+  .habitusDownloadInner .mantine-Group-root,
+  .habitusDownloadInner [class*="mantine-Group-root"] {
+    width: 100%;
+  }
+
+  .habitusDownloadInner .mantine-Button-root,
+  .habitusCtaPanel .mantine-Button-root,
+  .pricingActions .mantine-Button-root {
+    width: 100%;
+  }
+
+  .habitusDownloadInner .mantine-Button-inner,
+  .habitusCtaPanel .mantine-Button-inner,
+  .pricingActions .mantine-Button-inner {
+    justify-content: center;
+  }
+}
+
 :root[data-theme="dark"] {
   --bg: #03070d;
   --bg-strong: #07111d;
@@ -62,11 +1134,19 @@ body {
     sans-serif;
   background: linear-gradient(180deg, var(--bg-strong) 0%, var(--bg) 100%);
   color: var(--text);
+  overflow-x: hidden;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
 }
 
 button,
@@ -153,7 +1233,9 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 180ms ease, background 180ms ease;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
 }
 
 .ribbonIcon:hover {
@@ -336,7 +1418,11 @@ textarea {
   border-left: 1px solid var(--line);
   background:
     radial-gradient(circle at top, rgba(17, 201, 107, 0.08), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 248, 255, 0.98) 100%);
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(243, 248, 255, 0.98) 100%
+    );
 }
 
 .mobileDrawer .mantine-Drawer-header {
@@ -413,7 +1499,11 @@ textarea {
 :root[data-theme="dark"] .mobileDrawer {
   background:
     radial-gradient(circle at top, rgba(17, 201, 107, 0.08), transparent 28%),
-    linear-gradient(180deg, rgba(9, 24, 50, 0.98) 0%, rgba(7, 20, 42, 0.98) 100%);
+    linear-gradient(
+      180deg,
+      rgba(9, 24, 50, 0.98) 0%,
+      rgba(7, 20, 42, 0.98) 100%
+    );
 }
 
 :root[data-theme="dark"] .mobileDrawer .mantine-Drawer-header {
@@ -588,29 +1678,30 @@ textarea {
   font-size: 14px;
 }
 
-.showcaseColumn {
+.heroShowcaseWrap {
   position: relative;
 }
 
-.floatingBadge {
+.showcaseFloat {
   position: absolute;
   z-index: 4;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   padding: 12px 16px;
   border-radius: 999px;
   background: rgba(9, 19, 31, 0.9);
   color: #f4fbff;
   box-shadow: var(--shadow-soft);
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.floatingBadge.top {
+.badgeTop {
   top: -18px;
   right: 10px;
 }
 
-.floatingBadge.bottom {
+.badgeBottom {
   left: -12px;
   bottom: 18px;
 }
@@ -618,183 +1709,151 @@ textarea {
 .heroShowcaseCard {
   position: relative;
   overflow: hidden;
-  padding: 26px;
+  padding: 28px;
   background:
-    radial-gradient(circle at top right, rgba(120, 223, 255, 0.18), transparent 26%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.54) 100%);
+    radial-gradient(
+      circle at top right,
+      rgba(17, 201, 107, 0.14),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at left center,
+      rgba(13, 43, 92, 0.08),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(245, 250, 252, 0.88) 100%
+    );
 }
 
 :root[data-theme="dark"] .heroShowcaseCard {
   background:
-    radial-gradient(circle at top right, rgba(120, 223, 255, 0.15), transparent 26%),
-    linear-gradient(180deg, rgba(11, 20, 31, 0.94) 0%, rgba(11, 20, 31, 0.82) 100%);
+    radial-gradient(
+      circle at top right,
+      rgba(17, 201, 107, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at left center,
+      rgba(120, 223, 255, 0.08),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 20, 31, 0.94) 0%,
+      rgba(11, 20, 31, 0.82) 100%
+    );
 }
 
-.showcaseTopBar {
-  margin-bottom: 22px;
+.showcaseHeader {
+  margin-bottom: 26px;
 }
 
 .showcaseEyebrow {
   color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.appPreviewGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.previewPhone {
-  border-radius: 28px;
-  padding: 18px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: var(--shadow-soft);
-}
-
-.previewPhoneTop {
-  margin-bottom: 16px;
-}
-
-.previewPhoneTop h4 {
-  margin: 6px 0 0;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 22px;
-}
-
-.previewLabel {
-  color: var(--muted);
-  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.08em;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-.swipeStack {
-  position: relative;
-  min-height: 290px;
+.showcaseTitle {
+  margin-top: 8px;
+  max-width: 14ch;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
 }
 
-.swipeCard {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--surface-strong);
+.showcaseStoreBadge {
+  display: inline-flex;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.76);
   border: 1px solid var(--line);
-  box-shadow: 0 14px 30px rgba(4, 16, 34, 0.08);
 }
 
-.swipeCardMedia {
-  height: 132px;
-  background:
-    linear-gradient(135deg, rgba(17, 201, 107, 0.2), rgba(13, 43, 92, 0.16)),
-    radial-gradient(circle at top right, rgba(17, 201, 107, 0.38), transparent 35%);
-}
-
-.swipeCardBody {
-  padding: 16px;
-}
-
-.swipeCardTitle {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.swipeCardMeta,
-.swipeCardText {
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.swipeCardMeta {
-  margin-top: 4px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.swipeCardText {
-  margin-top: 12px;
-  font-size: 14px;
-}
-
-.swipeDecision {
-  background: rgba(17, 201, 107, 0.12);
-  color: var(--teal-strong);
-}
-
-.aiPromptBubble {
-  padding: 14px 16px;
-  margin-bottom: 14px;
+.showcaseStoreBadge span {
+  padding: 9px 12px;
+  border-radius: 999px;
   background: rgba(17, 201, 107, 0.08);
-  border: 1px solid rgba(17, 201, 107, 0.16);
-}
-
-.aiPromptBubble p {
-  margin: 0;
   color: var(--text);
-  line-height: 1.7;
-}
-
-.aiFields {
-  min-height: 266px;
-}
-
-.aiField {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.64);
-  border: 1px solid var(--line);
-}
-
-.aiField.filled {
-  box-shadow: 0 12px 24px rgba(17, 201, 107, 0.1);
-}
-
-.aiFieldLabel {
   font-size: 12px;
   font-weight: 800;
-  color: var(--muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.aiFieldValue {
-  margin-top: 5px;
-  color: var(--text);
-  font-weight: 700;
-  line-height: 1.5;
+.heroPhoneCluster {
+  position: relative;
+  min-height: 540px;
+  margin-bottom: 24px;
 }
 
-.showcaseStage {
-  min-height: 405px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-radius: 28px;
-  padding: 28px;
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.deviceShot {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 34px;
+  border: 1px solid rgba(10, 23, 39, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 30px 80px rgba(8, 20, 34, 0.18);
 }
 
-.showcaseStage h3,
+.deviceShot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deviceShot.primary {
+  z-index: 3;
+  top: 0;
+  right: 7%;
+  width: min(100%, 300px);
+  aspect-ratio: 288 / 512;
+}
+
+.deviceShot.left {
+  z-index: 2;
+  left: 0;
+  bottom: 34px;
+  width: min(100%, 240px);
+  aspect-ratio: 237 / 512;
+  transform: rotate(-11deg);
+}
+
+.deviceShot.right {
+  z-index: 1;
+  right: 0;
+  bottom: 18px;
+  width: min(100%, 242px);
+  aspect-ratio: 239 / 512;
+  transform: rotate(11deg);
+}
+
+.wideShotCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.92fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  background: rgba(247, 250, 251, 0.78);
+  border: 1px solid var(--line);
+}
+
+.wideShotCopy h3,
 .featurePanel h3,
 .downloadCard h3 {
-  margin: 20px 0 0;
+  margin: 8px 0 0;
   font-family: "Space Grotesk", sans-serif;
   font-size: 30px;
 }
 
-.showcaseStage p,
+.wideShotCopy p,
 .featurePanel p,
 .downloadCard p,
 .footerBody,
@@ -804,63 +1863,26 @@ textarea {
   line-height: 1.75;
 }
 
-.showcaseIcon {
-  box-shadow: 0 12px 30px rgba(14, 197, 164, 0.22);
-}
-
-.miniMetrics {
-  margin-top: 22px;
-}
-
-.miniMetric {
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.72);
-}
-
-:root[data-theme="dark"] .miniMetric {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-:root[data-theme="dark"] .previewPhone,
-:root[data-theme="dark"] .aiField,
-:root[data-theme="dark"] .swipeCard {
-  background: rgba(255, 255, 255, 0.04);
-}
-
-:root[data-theme="dark"] .aiPromptBubble {
-  background: rgba(17, 201, 107, 0.08);
-  border-color: rgba(17, 201, 107, 0.14);
-}
-
-.miniMetricValue {
-  font-size: 24px;
+.wideShotLabel {
+  color: var(--teal-strong);
+  font-size: 12px;
   font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.miniMetricLabel {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 13px;
+.wideShotMedia {
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(10, 23, 39, 0.08);
+  box-shadow: 0 20px 45px rgba(8, 20, 34, 0.12);
 }
 
-.showcaseDots {
-  justify-content: center;
-  margin-top: 18px;
-}
-
-.showcaseDot {
-  width: 12px;
-  height: 12px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(96, 112, 131, 0.4);
-  cursor: pointer;
-  transition: width 180ms ease, background 180ms ease;
-}
-
-.showcaseDot.active {
-  width: 36px;
-  background: linear-gradient(135deg, var(--teal), #1ad878);
+.wideShotMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .homeSectionStack {
@@ -930,6 +1952,14 @@ textarea {
   padding: 28px;
 }
 
+.compactFeaturePanel h3 {
+  font-size: 22px;
+}
+
+.compactFeaturePanel p {
+  font-size: 14px;
+}
+
 .featurePanel:hover,
 .downloadCard:hover,
 .itemCard:hover,
@@ -985,6 +2015,1032 @@ textarea {
   color: var(--muted);
 }
 
+.siteHeader {
+  position: relative;
+  z-index: 80;
+  padding: 18px 0 0;
+}
+
+.navPanel {
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(13, 43, 92, 0.06);
+  box-shadow: 0 16px 40px rgba(9, 19, 31, 0.06);
+  backdrop-filter: blur(22px);
+}
+
+:root[data-theme="dark"] .navPanel {
+  background: rgba(7, 17, 29, 0.72);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.navPanelInner {
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 22px;
+  padding: 0 18px;
+}
+
+.navPanelInline {
+  grid-template-columns: auto 1fr auto;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandLogo {
+  height: 34px;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.brandWordmark {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .brandWordmark {
+  color: #f4f7fb;
+}
+
+.navDesktop {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.navDesktopLink {
+  padding: 9px 14px;
+  border-radius: 999px !important;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.navDesktopLink.active,
+.navDesktopLink:hover {
+  background: rgba(17, 201, 107, 0.1);
+  color: #0d2b5c;
+}
+
+:root[data-theme="dark"] .navDesktopLink.active,
+:root[data-theme="dark"] .navDesktopLink:hover {
+  color: #ffffff;
+}
+
+.navDesktopActions {
+  justify-self: end;
+  gap: 10px;
+}
+
+.navDesktopActionsInline {
+  display: flex;
+  align-items: center;
+}
+
+.navDesktopToggles {
+  display: flex;
+  align-items: center;
+}
+
+.navUtilityAction {
+  background: rgba(13, 43, 92, 0.04);
+  color: var(--text);
+  border: 1px solid rgba(13, 43, 92, 0.06);
+}
+
+:root[data-theme="dark"] .navUtilityAction {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f7fb;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.navHeroCta {
+  border: 0;
+  border-radius: 999px !important;
+  font-weight: 800;
+  background: linear-gradient(135deg, #11c96b 0%, #0d2b5c 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(13, 43, 92, 0.14);
+}
+
+.navLoginButton {
+  border: 0;
+  border-radius: 999px !important;
+  padding-inline: 24px;
+  background: #ffffff;
+  color: #111827;
+  font-weight: 700;
+}
+
+.navMenuToggle {
+  display: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] .navMenuToggle {
+  color: #ffffff;
+}
+
+.navMenuToggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 999px !important;
+  background: currentColor;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.navMenuToggle span.isOpen {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navMenuToggle span.isHidden {
+  opacity: 0;
+}
+
+.navMenuToggle span.isOpenReverse {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.heroGhostCta {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.navHeroCta:hover,
+.heroGhostCta:hover {
+  transform: translateY(-1px);
+}
+
+.mobileNavOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: linear-gradient(135deg, #11c96b 0%, #0d2b5c 82%);
+}
+
+.mobileNavClose {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+[dir="rtl"] .mobileNavClose {
+  right: auto;
+  left: 28px;
+}
+
+.mobileNavOverlayInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.mobileNavOverlayLink {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 500;
+  transition: opacity 180ms ease;
+}
+
+.mobileNavOverlayLink:hover,
+.mobileNavOverlayLink.active {
+  opacity: 0.8;
+}
+
+.mobileNavOverlayActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.homePage {
+  padding-bottom: 54px;
+}
+
+.heroShell {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0 56px;
+}
+
+.heroContainer,
+.homeSectionStack {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.marketingHeroBoard {
+  overflow: hidden;
+  border-radius: 44px;
+  padding: 38px;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(255, 255, 255, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(255, 255, 255, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #13c76a 0%, #0d2b5c 100%);
+  color: #ffffff;
+  box-shadow: 0 34px 90px rgba(9, 19, 31, 0.16);
+}
+
+.heroBoardContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.95fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.heroCopyColumn {
+  max-width: none;
+}
+
+.heroAnnouncement,
+.sectionBadge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(2.45rem, 5.1vw, 4.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+}
+
+.heroText {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.heroActions,
+.heroTrustRow,
+.featureShowcaseChecks,
+.pricingActions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.heroTrustRow {
+  align-items: center;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trustedDots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.trustedDots span {
+  width: 18px;
+  height: 18px;
+  margin-inline-start: -5px;
+  border-radius: 999px;
+  border: 2px solid rgba(13, 43, 92, 0.25);
+  background: #ffffff;
+}
+
+.trustedDots span:first-child {
+  margin-inline-start: 0;
+}
+
+.heroVisualColumn {
+  position: relative;
+  min-height: 520px;
+}
+
+.heroShot {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 8px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 28px 70px rgba(9, 19, 31, 0.22);
+}
+
+.heroShot img,
+.featureShowcasePhone img,
+.insideCardMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroShot.left {
+  left: 0;
+  bottom: 10px;
+  width: 210px;
+  aspect-ratio: 288 / 512;
+  transform: rotate(-11deg);
+}
+
+.heroShot.center {
+  left: 50%;
+  top: 12px;
+  width: 250px;
+  aspect-ratio: 237 / 512;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.heroShot.right {
+  right: 0;
+  bottom: 30px;
+  width: 210px;
+  aspect-ratio: 239 / 512;
+  transform: rotate(11deg);
+}
+
+.heroDot {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0);
+}
+
+.dotOne {
+  top: 72px;
+  left: 28px;
+  width: 24px;
+  height: 24px;
+}
+
+.dotTwo {
+  top: 128px;
+  right: 34px;
+  width: 28px;
+  height: 28px;
+  background: #0d2b5c;
+}
+
+.dotThree {
+  left: 120px;
+  bottom: 122px;
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.heroStatsGrid {
+  margin-top: 22px;
+}
+
+.heroStatCard,
+.featureInfoCard,
+.insideCard,
+.faqItem {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.heroStatCard {
+  padding: 20px;
+}
+
+.heroStatValue {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.heroStatLabel {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.homeSectionStack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+}
+
+.homeSectionStack > *,
+.habitusSectionHead.split > *,
+.habitusBrandSection > *,
+.habitusSocialSection > *,
+.habitusPlansSection > * {
+  min-width: 0;
+}
+
+.habitusTestimonials,
+.habitusTestimonialsMarquee,
+.habitusCtaPanel,
+.habitusPricingCard,
+.habitusFaqCard,
+.habitusBrandCopy,
+.habitusProcessPanel {
+  min-width: 0;
+}
+
+.loveSection,
+.insideSection,
+.plansSection,
+.downloadBand {
+  border-radius: 34px;
+}
+
+.sectionHeadingRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.sectionHeadingRow h2,
+.insideIntro h2,
+.pricingCard h2,
+.faqCard h2,
+.downloadBandInner h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.sectionLead,
+.insideIntro p,
+.pricingLead,
+.downloadBandInner p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.featureInfoCard,
+.insideCard {
+  height: 100%;
+  padding: 24px;
+}
+
+:root[data-theme="dark"] .featureInfoCard,
+:root[data-theme="dark"] .insideCard,
+:root[data-theme="dark"] .faqCard,
+:root[data-theme="dark"] .downloadBandInner,
+:root[data-theme="dark"] .itemsSwipeSidebar,
+:root[data-theme="dark"] .itemSwipeCardLink,
+:root[data-theme="dark"] .supportList a,
+:root[data-theme="dark"] .supportList div,
+:root[data-theme="dark"] .supportLinkCard,
+:root[data-theme="dark"] .deleteMailLink,
+:root[data-theme="dark"] .greenBlock,
+:root[data-theme="dark"] .safetyBox,
+:root[data-theme="dark"] .deleteInfoNote,
+:root[data-theme="dark"] .howPageShell,
+:root[data-theme="dark"] .aboutPageShell,
+:root[data-theme="dark"] .supportPageShell,
+:root[data-theme="dark"] .howItWorksHeroCard,
+:root[data-theme="dark"] .aboutHeroNote,
+:root[data-theme="dark"] .supportHeroPanel {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.featureIconWrap {
+  background: rgba(17, 201, 107, 0.12);
+  color: var(--teal);
+}
+
+.featureInfoCard h3,
+.insideCard h3 {
+  margin: 18px 0 0;
+  font-size: 28px;
+}
+
+.featureInfoCard p,
+.insideCard p,
+.featureShowcaseCopy p,
+.faqAnswer,
+.footerBody {
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.featureShowcasePanel {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+:root[data-theme="dark"] .featureShowcasePanel {
+  background: transparent;
+}
+
+.featureShowcasePhone {
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(226, 242, 255, 0.9) 0%,
+    rgba(241, 248, 255, 0.92) 100%
+  );
+  border: 1px solid rgba(13, 43, 92, 0.08);
+  padding: 18px;
+}
+
+.featureShowcaseEyebrow {
+  margin: 0;
+  color: var(--teal-strong);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.featureShowcaseChecks {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.featureShowcaseChecks div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.featureShowcaseChecks svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--teal-strong);
+}
+
+:root[data-theme="dark"] .featureShowcasePhone {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 28, 46, 0.98) 0%,
+    rgba(8, 19, 34, 0.94) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .featureShowcaseChecks div {
+  color: #f4f7fb;
+}
+
+.insideSection {
+  padding: 8px 0;
+}
+
+.insideIntro {
+  max-width: none;
+  margin: 0 0 24px;
+  text-align: start;
+}
+
+.insideCardMedia {
+  overflow: hidden;
+  height: 320px;
+  border-radius: 22px;
+  margin-bottom: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(226, 242, 255, 0.9) 0%,
+    rgba(241, 248, 255, 0.92) 100%
+  );
+}
+
+.insideCardIllustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.insideToneAi {
+  background: linear-gradient(
+    180deg,
+    rgba(221, 255, 232, 0.96) 0%,
+    rgba(239, 248, 255, 0.94) 100%
+  );
+}
+
+.insideToneLogin {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 243, 255, 0.96) 0%,
+    rgba(242, 249, 255, 0.94) 100%
+  );
+}
+
+.insideToneMatch {
+  background: linear-gradient(
+    180deg,
+    rgba(231, 255, 243, 0.96) 0%,
+    rgba(238, 247, 255, 0.94) 100%
+  );
+}
+
+.insideOrb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(2px);
+}
+
+.insideOrb.orbA {
+  width: 138px;
+  height: 138px;
+  top: 28px;
+  left: 28px;
+  background: rgba(17, 201, 107, 0.18);
+}
+
+.insideOrb.orbB {
+  width: 110px;
+  height: 110px;
+  right: 34px;
+  bottom: 34px;
+  background: rgba(13, 43, 92, 0.12);
+}
+
+.insideGlyph {
+  position: relative;
+  z-index: 3;
+  width: 118px;
+  height: 118px;
+  border-radius: 32px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--teal-strong);
+  box-shadow: 0 18px 40px rgba(13, 43, 92, 0.12);
+}
+
+.insideMiniCard {
+  position: absolute;
+  z-index: 2;
+  width: 88px;
+  height: 68px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(13, 43, 92, 0.08);
+  box-shadow: 0 14px 28px rgba(13, 43, 92, 0.08);
+}
+
+.insideMiniCard.top {
+  top: 46px;
+  right: 52px;
+  transform: rotate(10deg);
+}
+
+.insideMiniCard.bottom {
+  bottom: 44px;
+  left: 54px;
+  transform: rotate(-10deg);
+}
+
+.insidePulseRing {
+  position: absolute;
+  z-index: 1;
+  width: 168px;
+  height: 168px;
+  border-radius: 999px;
+  border: 2px solid rgba(17, 201, 107, 0.22);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 70%
+  );
+}
+
+:root[data-theme="dark"] .insideCardIllustration {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 28, 46, 0.98) 0%,
+    rgba(8, 19, 34, 0.94) 100%
+  );
+}
+
+:root[data-theme="dark"] .insideGlyph,
+:root[data-theme="dark"] .insideMiniCard {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #f4f7fb;
+}
+
+:root[data-theme="dark"] .insidePulseRing {
+  border-color: rgba(17, 201, 107, 0.3);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+.plansSection {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 22px;
+}
+
+.pricingCard,
+.faqCard,
+.footerPanel,
+.downloadBandInner {
+  padding: 30px;
+  border-radius: 34px;
+}
+
+.pricingCard {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 23, 39, 0.98) 0%,
+    rgba(13, 43, 92, 0.98) 100%
+  );
+  color: #ffffff;
+}
+
+.pricingCard .sectionBadge {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.pricingCard .pricingLead {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pricingAmount {
+  margin-top: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.pricingAmount span {
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pricingAmount small {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+
+.pricingList {
+  margin-top: 24px;
+}
+
+.pricingItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.faqCard {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--line);
+}
+
+.faqList {
+  margin-top: 24px;
+}
+
+.faqItem {
+  padding: 18px 20px;
+}
+
+.faqQuestion {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.faqAnswer {
+  margin-top: 8px;
+}
+
+.faqTone1 {
+  background: rgba(255, 221, 225, 0.88);
+}
+
+.faqTone2 {
+  background: rgba(219, 237, 255, 0.88);
+}
+
+.faqTone3 {
+  background: rgba(228, 245, 233, 0.88);
+}
+
+:root[data-theme="dark"] .faqTone1 {
+  background: rgba(239, 71, 111, 0.12);
+}
+
+:root[data-theme="dark"] .faqTone2 {
+  background: rgba(78, 161, 255, 0.12);
+}
+
+:root[data-theme="dark"] .faqTone3 {
+  background: rgba(17, 201, 107, 0.1);
+}
+
+.downloadBandInner {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(226, 242, 255, 0.9) 0%,
+    rgba(241, 248, 255, 0.92) 100%
+  );
+  border: 1px solid rgba(13, 43, 92, 0.08);
+}
+
+.downloadBandEyebrow {
+  color: var(--teal-strong);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.siteFooter {
+  padding: 8px 0 52px;
+}
+
+.footerPanel {
+  width: 100%;
+  margin: 0 auto;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 251, 255, 0.96) 0%,
+    rgba(237, 245, 251, 0.98) 100%
+  );
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+:root[data-theme="dark"] .footerPanel {
+  background: linear-gradient(180deg, #0a1322 0%, #101d32 100%);
+  color: #f7fbff;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 0.7fr)) minmax(
+      0,
+      1fr
+    );
+  gap: 28px;
+}
+
+.footerBrandLink {
+  min-height: auto;
+}
+
+.footerLogo {
+  height: 34px;
+}
+
+.footerListTitle {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footerLink,
+.footerBottomText,
+.footerNewsletterText {
+  color: color-mix(in srgb, var(--text) 78%, white);
+}
+
+.footerBody {
+  color: color-mix(in srgb, var(--text) 72%, white);
+}
+
+:root[data-theme="dark"] .footerListTitle {
+  color: rgba(247, 251, 255, 0.64);
+}
+
+:root[data-theme="dark"] .footerBody {
+  color: rgba(247, 251, 255, 0.74);
+}
+
+:root[data-theme="dark"] .footerLink,
+:root[data-theme="dark"] .footerBottomText,
+:root[data-theme="dark"] .footerNewsletterText {
+  color: rgba(247, 251, 255, 0.74);
+}
+
+.footerSubscribe {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgba(13, 43, 92, 0.04);
+  border: 1px solid rgba(13, 43, 92, 0.08);
+}
+
+:root[data-theme="dark"] .footerSubscribe {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.footerSubscribe input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 0 10px;
+}
+
+.footerSubscribe input::placeholder {
+  color: rgba(13, 43, 92, 0.46);
+}
+
+:root[data-theme="dark"] .footerSubscribe input {
+  color: #f7fbff;
+}
+
+:root[data-theme="dark"] .footerSubscribe input::placeholder {
+  color: rgba(247, 251, 255, 0.48);
+}
+
+.footerSubscribeButton {
+  flex-shrink: 0;
+}
+
+.footerBottom {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(13, 43, 92, 0.1);
+}
+
+:root[data-theme="dark"] .footerBottom {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
 .page,
 .itemsPage,
 .itemDownloadPage,
@@ -1003,24 +3059,36 @@ textarea {
 .verifiedCard,
 .notFoundCard,
 .adminAuthCard {
-  width: min(1160px, 100%);
+  width: 100%;
   margin: 0 auto;
   border-radius: 34px;
   padding: 34px;
 }
 
 .wideCard {
-  width: min(1240px, 100%);
+  width: 100%;
 }
 
 .page h1,
 .verifiedCard h1,
 .notFoundCard h1 {
-  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-size: clamp(2.15rem, 4.6vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 .page p {
   margin-top: 14px;
+}
+
+.pageIntroBlock {
+  max-width: 760px;
+}
+
+.pageIntroBlock p {
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
 .aboutGrid,
@@ -1036,6 +3104,16 @@ textarea {
 .howStepsGrid,
 .deleteMeta {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.howPageShell,
+.aboutPageShell,
+.supportPageShell {
+  border: 1px solid rgba(13, 43, 92, 0.08);
+  background:
+    radial-gradient(circle at top right, rgba(17, 201, 107, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.92) 100%);
+  box-shadow: 0 24px 70px rgba(10, 23, 39, 0.08);
 }
 
 .aboutBlock,
@@ -1059,12 +3137,12 @@ textarea {
 .deleteCard,
 .howStepCard,
 .howSummaryBox {
-  border-radius: 28px;
+  border-radius: 24px;
   padding: 24px;
 }
 
 .greenBlock {
-  background: rgba(14, 197, 164, 0.1);
+  background: linear-gradient(180deg, rgba(17, 201, 107, 0.12) 0%, rgba(17, 201, 107, 0.05) 100%);
 }
 
 .navyBlock,
@@ -1106,7 +3184,7 @@ textarea {
 }
 
 .contentSection {
-  margin-top: 30px;
+  margin-top: 44px;
 }
 
 .safetyBox {
@@ -1118,18 +3196,20 @@ textarea {
 }
 
 .supportList {
-  margin-top: 24px;
+  margin-top: 34px;
   display: grid;
-  gap: 14px;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .supportList a,
 .supportList div {
+  display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  gap: 16px;
+  padding: 22px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface-strong) 92%, transparent);
 }
 
 .supportLinkCard,
@@ -1145,10 +3225,18 @@ textarea {
 
 .howItWorksHeader,
 .termsHeader {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.46fr);
+  gap: 26px;
   align-items: flex-start;
+}
+
+.aboutHero,
+.supportHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr);
+  gap: 26px;
+  align-items: start;
 }
 
 .howItWorksHeroIcon,
@@ -1156,9 +3244,45 @@ textarea {
 .verifiedIconWrap,
 .notFoundIconWrap,
 .installIcon {
-  width: 86px;
-  height: 86px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
+}
+
+.howItWorksHeroCard,
+.aboutHeroNote,
+.supportHeroPanel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(13, 43, 92, 0.03);
+  box-shadow: var(--shadow-soft);
+}
+
+.howItWorksHeroCard {
+  display: grid;
+  gap: 14px;
+}
+
+.aboutHeroNote,
+.supportHeroPanel {
+  display: flex;
+  gap: 14px;
+}
+
+.aboutHeroNote strong,
+.supportHeroPanel strong,
+.howItWorksHeroCard strong {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.aboutHeroNote p,
+.supportHeroPanel p,
+.howItWorksHeroCard p {
+  margin: 8px 0 0;
+  color: var(--muted);
 }
 
 .howStepTop {
@@ -1168,8 +3292,8 @@ textarea {
 }
 
 .howStepIcon {
-  width: 56px;
-  height: 56px;
+  width: 50px;
+  height: 50px;
   border-radius: 18px;
   display: grid;
   place-items: center;
@@ -1203,10 +3327,37 @@ textarea {
 .howStepCard p,
 .aboutBlock p,
 .aboutListItem p,
-.safetyBox p {
+.safetyBox p,
+.supportList span {
   margin-top: 12px;
   color: var(--muted);
   line-height: 1.8;
+}
+
+.aboutBlock h2,
+.howStepCard h2,
+.howSummaryBox h2,
+.supportList strong {
+  margin-top: 14px;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.aboutListItem p {
+  margin-top: 0;
+}
+
+.howSummaryBox {
+  margin-top: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.howSummaryLine {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(17, 201, 107, 0), rgba(17, 201, 107, 0.55), rgba(17, 201, 107, 0));
 }
 
 .deleteInfoNote {
@@ -1226,7 +3377,7 @@ textarea {
 .itemsHero,
 .itemDownloadHero,
 .installHero {
-  width: min(1320px, 100%);
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -1235,7 +3386,7 @@ textarea {
 }
 
 .itemsHeroCopy {
-  max-width: 720px;
+  max-width: none;
 }
 
 .itemsHeroCopy h1,
@@ -1244,14 +3395,154 @@ textarea {
 .installCard h1 {
   margin: 16px 0 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  font-size: clamp(2.15rem, 4.4vw, 3.7rem);
   line-height: 0.95;
 }
 
 .itemsGridSection,
 .itemDownloadSkeletonShell {
-  width: min(1320px, 100%);
+  width: 100%;
   margin: 0 auto;
+}
+
+.itemsSwipeLayout {
+  display: block;
+}
+
+.itemsSwipeCenter {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.itemsSwipeStage {
+  position: relative;
+  width: min(100%, 520px);
+  min-height: 760px;
+  margin: 28px auto 0;
+  padding-top: 6px;
+}
+
+.itemSwipeCard {
+  position: absolute;
+  inset: 0;
+}
+
+.itemSwipeCardLink {
+  display: block;
+  height: 100%;
+  background: color-mix(in srgb, var(--surface-strong) 90%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  cursor: grab;
+}
+
+.itemSwipePreviewCard {
+  overflow: hidden;
+}
+
+.itemSwipeCard.stackLevel1,
+.itemSwipeCard.stackLevel2 {
+  pointer-events: none;
+}
+
+.itemSwipeCard.stackLevel1 .itemSwipeCardLink,
+.itemSwipeCard.stackLevel2 .itemSwipeCardLink {
+  filter: saturate(0.88);
+}
+
+.swipeIntentBadge {
+  position: absolute;
+  top: 28px;
+  z-index: 4;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.swipeIntentSkip {
+  left: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #cf3046;
+}
+
+.swipeIntentOffer {
+  right: 22px;
+  background: linear-gradient(135deg, #11c96b 0%, #19da79 100%);
+  color: #ffffff;
+}
+
+.itemSwipeControls {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.swipeGhostButton,
+.swipePrimaryButton {
+  position: absolute;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.swipeGhostButtonLeft {
+  left: -72px;
+}
+
+.swipePrimaryButtonRight {
+  right: -72px;
+}
+
+.swipeGhostButton {
+  background: rgba(13, 43, 92, 0.08);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .swipeGhostButton {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f7fb;
+}
+
+.swipePrimaryButton {
+  background: linear-gradient(135deg, #11c96b 0%, #0d2b5c 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 30px rgba(13, 43, 92, 0.18);
+}
+
+.swipeGhostButton:hover,
+.swipePrimaryButton:hover {
+  transform: translateY(calc(-50% - 1px));
+}
+
+.itemsSwipeSidebarIntro h2 {
+  margin: 16px 0 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.98;
+  text-align: center;
+}
+
+.itemsSwipeSidebarIntro p {
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  text-align: center;
 }
 
 .itemsGrid {
@@ -1265,7 +3556,9 @@ textarea {
 .downloadStoreCard {
   overflow: hidden;
   border-radius: 26px;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .itemCardImage,
@@ -1368,26 +3661,99 @@ textarea {
   color: color-mix(in srgb, var(--danger) 72%, var(--text));
 }
 
-.itemsLoadingShell,
+.itemsLoadingOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(250, 252, 255, 0.74);
+  backdrop-filter: blur(14px);
+}
+
 .itemDownloadSkeletonShell {
   display: grid;
-  gap: 18px;
+  place-items: center;
+  width: min(100%, 520px);
+  min-height: 420px;
+  margin: 0 auto;
+  padding-top: 28px;
+  isolation: isolate;
+}
+
+.itemsLoadingCard {
+  width: min(100%, 320px);
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px 26px;
+  border: 1px solid rgba(13, 43, 92, 0.1);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 80px rgba(10, 23, 39, 0.14);
 }
 
 .itemsLoadingHeader {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
   color: var(--muted);
 }
 
-.itemsSpinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(14, 197, 164, 0.18);
-  border-top-color: var(--teal);
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
+.itemsDotsLoader p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.itemsDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.itemsDots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #21d67a 0%, #0d2b5c 100%);
+  box-shadow:
+    0 6px 16px rgba(17, 201, 107, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  animation: itemsDotsPulse 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.itemsDots span:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.itemsDots span:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+:root[data-theme="dark"] .itemsLoadingOverlay {
+  background: rgba(5, 10, 18, 0.74);
+}
+
+:root[data-theme="dark"] .itemsLoadingCard {
+  background: rgba(11, 20, 31, 0.9);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes itemsDotsPulse {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0) scale(0.76);
+    opacity: 0.4;
+  }
+
+  35% {
+    transform: translateY(-8px) scale(1);
+    opacity: 1;
+  }
 }
 
 .itemCardSkeleton,
@@ -1410,7 +3776,12 @@ textarea {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
   animation: shimmer 1.5s infinite;
 }
 
@@ -1682,12 +4053,12 @@ textarea {
   flex-direction: row-reverse;
 }
 
-[dir="rtl"] .floatingBadge.top {
+[dir="rtl"] .badgeTop {
   right: auto;
   left: 10px;
 }
 
-[dir="rtl"] .floatingBadge.bottom {
+[dir="rtl"] .badgeBottom {
   left: auto;
   right: -12px;
 }
@@ -1737,7 +4108,6 @@ textarea {
   text-align: right;
 }
 
-
 @keyframes floatOrb {
   0%,
   100% {
@@ -1782,16 +4152,134 @@ textarea {
     gap: 16px;
   }
 
-  .footerCallout,
+  .navDesktopToggles,
+  .navLoginButton[style] {
+    display: none;
+  }
+
+  .navMenuToggle {
+    display: inline-flex;
+  }
+
   .itemDownloadLayout,
   .itemsGrid,
-  .installStoreGrid {
+  .installStoreGrid,
+  .heroBoardContent,
+  .sectionHeadingRow,
+  .featureShowcasePanel,
+  .plansSection,
+  .footerGrid,
+  .itemsSwipeLayout,
+  .supportList,
+  .howItWorksHeader,
+  .aboutHero,
+  .supportHero {
     grid-template-columns: 1fr;
   }
 
-  .showcaseColumn {
-    max-width: 640px;
-    margin: 0 auto;
+  .heroVisualColumn {
+    min-height: 420px;
+  }
+
+  .downloadBandInner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .itemsSwipeStage {
+    min-height: 680px;
+  }
+
+  .heroBoard {
+    padding: 30px;
+  }
+
+  .featureShowcasePhone,
+  .insideCardMedia {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .downloadBandInner,
+  .footerGrid {
+    gap: 20px;
+  }
+
+  .pricingAmount span {
+    font-size: 48px;
+  }
+
+  .swipeGhostButtonLeft {
+    left: -20px;
+  }
+
+  .swipePrimaryButtonRight {
+    right: -20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .page,
+  .itemsPage,
+  .itemDownloadPage,
+  .installPage,
+  .verifiedSection,
+  .notFoundPage,
+  .adminShell {
+    padding-top: 92px;
+  }
+
+  .featureShowcasePanel,
+  .plansSection,
+  .itemDownloadLayout,
+  .downloadBandInner,
+  .supportList,
+  .aboutHero,
+  .supportHero,
+  .howItWorksHeader,
+  .footerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .downloadBandInner,
+  .habitusDownloadInner,
+  .itemCardFooter,
+  .pricingActions,
+  .installActions,
+  .verifiedActions,
+  .notFoundActions,
+  .notFoundLinks,
+  .footerBottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .downloadBandInner .mantine-Button-root,
+  .habitusDownloadInner .mantine-Button-root,
+  .pricingActions .mantine-Button-root {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .featureShowcasePhone,
+  .insideCardMedia,
+  .itemsSwipeStage,
+  .itemsSwipeCenter,
+  .itemsLoadingCard,
+  .downloadStoreCard,
+  .itemCard,
+  .itemPreviewCard {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .insideCardMedia {
+    height: 280px;
+  }
+
+  .pricingAmount span,
+  .notFoundCode {
+    font-size: clamp(2.25rem, 8vw, 3.5rem);
   }
 }
 
@@ -1829,21 +4317,93 @@ textarea {
     max-width: min(62vw, 240px);
   }
 
+  .brandWordmark {
+    font-size: 15px;
+  }
+
   .heroShell {
-    padding-top: 96px;
+    padding-top: 18px;
   }
 
   .aboutGrid,
   .aboutList,
   .howStepsGrid,
   .deleteMeta,
-  .downloadCardsGrid {
+  .downloadCardsGrid,
+  .supportList {
     grid-template-columns: 1fr;
   }
 
   .howItWorksHeader,
-  .termsHeader {
-    flex-direction: column;
+  .termsHeader,
+  .aboutHero,
+  .supportHero,
+  .plansSection,
+  .itemDownloadLayout,
+  .wideShotCard,
+  .featureShowcasePanel {
+    grid-template-columns: 1fr;
+  }
+
+  .pageCard,
+  .verifiedCard,
+  .notFoundCard,
+  .adminAuthCard,
+  .howPageShell,
+  .aboutPageShell,
+  .supportPageShell,
+  .pricingCard,
+  .faqCard,
+  .footerPanel,
+  .downloadBandInner {
+    padding: 24px;
+  }
+
+  .aboutHeroNote,
+  .supportHeroPanel,
+  .howItWorksHeroCard,
+  .supportList a,
+  .supportList div {
+    padding: 18px;
+  }
+
+  .marketingHeroBoard,
+  .pricingCard,
+  .faqCard,
+  .footerPanel,
+  .downloadBandInner {
+    padding: 24px;
+  }
+
+  .pageCard,
+  .verifiedCard,
+  .notFoundCard,
+  .adminAuthCard,
+  .howPageShell,
+  .aboutPageShell,
+  .supportPageShell {
+    padding: 28px;
+  }
+
+  .featureInfoCard h3,
+  .insideCard h3,
+  .aboutBlock h2,
+  .howStepCard h2,
+  .supportList strong {
+    font-size: 1.15rem;
+  }
+
+  .heroShot.center {
+    width: 220px;
+  }
+
+  .heroShot.left,
+  .heroShot.right {
+    width: 180px;
+  }
+
+  .itemsSwipeSidebar {
+    padding: 20px;
   }
 }
 
@@ -1864,41 +4424,13 @@ textarea {
   .navPanelInner {
     grid-template-columns: minmax(0, 1fr) auto;
     min-height: 70px;
+    padding: 0 14px;
   }
 
-  .siteRibbonInner {
-    gap: 10px;
-  }
-
-  .siteRibbon {
-    border-radius: 22px 22px 16px 16px;
-  }
-
-  .ribbonIcon,
   .glassAction {
     width: 32px;
     height: 32px;
     min-width: 32px;
-  }
-
-  .glassToggle {
-    min-height: 32px;
-    padding-inline: 10px;
-    font-size: 12px;
-  }
-
-  .ribbonSocials,
-  .ribbonActions {
-    gap: 8px;
-  }
-
-  .ribbonTicker {
-    min-height: 40px;
-  }
-
-  .ribbonMessage {
-    gap: 6px;
-    font-size: 11px;
   }
 
   .brandLink {
@@ -1906,8 +4438,12 @@ textarea {
   }
 
   .brandLogo {
-    height: 38px;
-    max-width: min(58vw, 210px);
+    height: 30px;
+    max-width: min(56vw, 180px);
+  }
+
+  .brandWordmark {
+    display: none;
   }
 
   .navDesktopActions {
@@ -1918,31 +4454,258 @@ textarea {
   .page h1,
   .verifiedCard h1,
   .notFoundCard h1 {
-    font-size: clamp(2.4rem, 13vw, 4rem);
+    font-size: clamp(2rem, 10vw, 3rem);
   }
 
-  .heroShowcaseCard,
   .pageCard,
   .verifiedCard,
   .notFoundCard,
-  .adminAuthCard,
-  .footerCallout {
+  .adminAuthCard {
     padding: 22px;
   }
 
-  .showcaseStage {
-    min-height: 340px;
+  .marketingHeroBoard {
     padding: 22px;
   }
 
-  .floatingBadge {
-    position: static;
-    margin-bottom: 12px;
+  .heroTitle {
+    font-size: clamp(2rem, 10vw, 2.9rem);
+  }
+
+  .heroVisualColumn {
+    min-height: 330px;
+  }
+
+  .heroShot {
+    position: relative;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 220px;
+    margin: 0 auto 14px;
+  }
+
+  .featureShowcasePanel {
+    padding: 18px;
+  }
+
+  .featureShowcasePhone {
+    padding: 14px;
+  }
+
+  .insideCardMedia {
+    height: 260px;
+  }
+
+  .insideGlyph {
+    width: 92px;
+    height: 92px;
+  }
+
+  .insidePulseRing {
+    width: 132px;
+    height: 132px;
+  }
+
+  .insideOrb.orbA {
+    width: 100px;
+    height: 100px;
+    top: 18px;
+    left: 18px;
+  }
+
+  .insideOrb.orbB {
+    width: 82px;
+    height: 82px;
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .insideMiniCard.top {
+    top: 24px;
+    right: 22px;
+  }
+
+  .insideMiniCard.bottom {
+    bottom: 24px;
+    left: 22px;
+  }
+
+  .itemsSwipeStage {
+    min-height: 620px;
+  }
+
+  .swipeGhostButton,
+  .swipePrimaryButton {
+    top: auto;
+    bottom: -72px;
+    transform: none;
+  }
+
+  .swipeGhostButtonLeft {
+    left: calc(50% - 62px);
+  }
+
+  .swipePrimaryButtonRight {
+    right: calc(50% - 62px);
+  }
+
+  .swipeGhostButton:hover,
+  .swipePrimaryButton:hover {
+    transform: translateY(-1px);
+  }
+
+  .footerSubscribe {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 24px;
+  }
+
+  .footerBottom {
+    align-items: flex-start;
   }
 
   .installStoreGrid,
   .verifiedActions,
   .notFoundLinks {
     grid-template-columns: 1fr;
+  }
+
+  .featureShowcaseChecks div,
+  .pageIntroBlock p,
+  .page p,
+  .supportList span,
+  .aboutBlock p,
+  .aboutListItem p,
+  .howStepCard p,
+  .faqAnswer {
+    font-size: 0.95rem;
+  }
+
+  .supportList a,
+  .supportList div,
+  .aboutBlock,
+  .howStepCard,
+  .downloadStoreCard,
+  .pricingCard,
+  .faqCard,
+  .footerPanel {
+    padding: 18px;
+  }
+
+  .pageIntroBlock,
+  .pageIntroBlock p,
+  .aboutHeroNote,
+  .supportHeroPanel,
+  .howItWorksHeroCard,
+  .supportList a,
+  .supportList div,
+  .footerBody,
+  .footerNewsletterText,
+  .faqAnswer,
+  .itemCard p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .aboutHeroNote,
+  .supportHeroPanel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .howStepTop {
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .howStepNumber {
+    white-space: normal;
+  }
+
+  .supportLinkCard,
+  .deleteMailLink {
+    width: 100%;
+    justify-content: flex-start;
+    overflow-wrap: anywhere;
+  }
+
+  .featureShowcasePanel,
+  .wideShotCard,
+  .itemDownloadLayout,
+  .aboutHero,
+  .supportHero,
+  .howItWorksHeader,
+  .termsHeader {
+    gap: 18px;
+  }
+
+  .pricingAmount span {
+    font-size: 40px;
+  }
+
+  .pricingActions,
+  .downloadBandInner,
+  .itemCardFooter,
+  .installActions,
+  .verifiedActions,
+  .notFoundActions,
+  .notFoundLinks {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .habitusDownloadInner,
+  .downloadBandInner {
+    gap: 16px;
+  }
+
+  .habitusDownloadInner .mantine-Button-root,
+  .downloadBandInner .mantine-Button-root,
+  .pricingActions .mantine-Button-root,
+  .installActions a,
+  .verifiedActions a,
+  .notFoundActions a,
+  .notFoundLinks a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .page,
+  .itemsPage,
+  .itemDownloadPage,
+  .installPage,
+  .verifiedSection,
+  .notFoundPage,
+  .adminShell {
+    padding-top: 84px;
+    padding-bottom: 36px;
+  }
+
+  .pageCard,
+  .verifiedCard,
+  .notFoundCard,
+  .adminAuthCard,
+  .howPageShell,
+  .aboutPageShell,
+  .supportPageShell,
+  .footerPanel,
+  .downloadBandInner,
+  .pricingCard,
+  .faqCard {
+    border-radius: 24px;
+  }
+
+  .howItWorksHeroCard,
+  .aboutHeroNote,
+  .supportHeroPanel,
+  .supportList a,
+  .supportList div,
+  .aboutListItem,
+  .howStepCard,
+  .aboutBlock {
+    border-radius: 20px;
   }
 }

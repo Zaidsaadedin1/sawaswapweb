@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, BadgeDollarSign, Download, PackageCheck, Repeat, Smartphone } from "lucide-react";
-import { fetchPublicItemById, formatItemPrice, getDisplayOfferType } from "../lib/publicItems";
+import { Alert, Button, Container, Grid, Group, Loader, Stack, Text } from "@mantine/core";
+import { ArrowLeft, CircleAlert, Download, Smartphone } from "lucide-react";
+import { fetchPublicItemById } from "../lib/publicItems";
 import { ANDROID_APP_URL, IOS_APP_URL } from "../lib/appStores";
+import { isArabicLanguage } from "../lib/isArabicLanguage";
+import PublicItemCard from "../components/site/PublicItemCard";
+import { HeroBlock, StoreCards, SurfaceCard } from "../components/site/PublicPrimitives";
 
 function handleStoreClick(url, event) {
   if (!url) {
@@ -11,61 +15,14 @@ function handleStoreClick(url, event) {
   }
 }
 
-function DownloadLoadingState({ label }) {
-  return (
-    <main className="itemDownloadPage">
-      <section className="itemDownloadSkeletonShell" aria-live="polite" aria-busy="true">
-        <div className="itemsLoadingHeader">
-          <div className="itemsSpinner" />
-          <p>{label}</p>
-        </div>
-
-        <div className="itemDownloadLayout">
-          <article className="itemPreviewCard itemCardSkeleton" aria-hidden="true">
-            <div className="skeletonBlock skeletonImage" />
-            <div className="itemPreviewBody">
-              <div className="itemCardMetaRow">
-                <span className="skeletonPill" />
-                <span className="skeletonPill skeletonPillShort" />
-              </div>
-              <div className="skeletonLine skeletonTitle" />
-              <div className="skeletonLine" />
-              <div className="skeletonLine skeletonLineShort" />
-              <div className="skeletonLine skeletonPrice" />
-            </div>
-          </article>
-
-          <section className="downloadCardsPanel" aria-hidden="true">
-            <div className="itemsStateCard">
-              <div className="skeletonLine skeletonCta" />
-              <div className="skeletonLine skeletonTitle" />
-              <div className="skeletonLine" />
-            </div>
-            <div className="downloadCardsGrid">
-              {Array.from({ length: 2 }).map((_, index) => (
-                <div key={index} className="downloadStoreCard itemCardSkeleton">
-                  <div className="skeletonSquare" />
-                  <div className="skeletonLine skeletonStoreTitle" />
-                  <div className="skeletonLine" />
-                  <div className="skeletonLine skeletonLineShort" />
-                  <div className="skeletonButton" />
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      </section>
-    </main>
-  );
-}
-
 export default function ItemDownload() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { itemId } = useParams();
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [isConfigured, setIsConfigured] = useState(true);
+  const isArabic = isArabicLanguage(i18n.resolvedLanguage || i18n.language);
 
   useEffect(() => {
     let cancelled = false;
@@ -100,115 +57,112 @@ export default function ItemDownload() {
   }, [itemId, t]);
 
   if (loading) {
-    return <DownloadLoadingState label={t("itemDownload.loading")} />;
-  }
-
-  if (!isConfigured) {
     return (
-      <main className="itemDownloadPage">
-        <section className="itemDownloadState">{t("itemDownload.notConfigured")}</section>
+      <main className="careemPageWrap">
+        <Container size="xl" className="careemStatusShell">
+          <SurfaceCard>
+            <Group justify="center" gap="sm">
+              <Loader color="green" />
+              <Text className="careemSectionText">{t("itemDownload.loading")}</Text>
+            </Group>
+          </SurfaceCard>
+        </Container>
       </main>
     );
   }
 
-  if (error || !item) {
+  if (!isConfigured || error || !item) {
     return (
-      <main className="itemDownloadPage">
-        <section className="itemDownloadState">
-          {error || t("itemDownload.notFound")}
-          <div className="itemDownloadBackRow">
-            <Link to="/items" className="secondaryBtn">
-              {t("itemDownload.backToItems")}
-            </Link>
-          </div>
-        </section>
+      <main className="careemPageWrap">
+        <Container size="md" className="careemStatusShell">
+          <Alert
+            radius="xl"
+            color={!isConfigured ? "yellow" : "red"}
+            icon={<CircleAlert size={18} />}
+            title={!isConfigured ? t("itemDownload.notConfigured") : t("itemDownload.error")}
+          >
+            {error || (!isConfigured ? t("itemDownload.notConfigured") : t("itemDownload.notFound"))}
+            <Group mt="md">
+              <Button component={Link} to="/items" radius="xl" variant="light" color="green">
+                {t("itemDownload.backToItems")}
+              </Button>
+            </Group>
+          </Alert>
+        </Container>
       </main>
     );
   }
-
-  const offerType = getDisplayOfferType(item);
 
   return (
-    <main className="itemDownloadPage">
-      <section className="itemDownloadHero">
-        <Link to="/items" className="backLink">
-          <ArrowLeft size={16} />
-          {t("itemDownload.backToItems")}
-        </Link>
+    <main className="careemPageWrap">
+      <Container size="xl">
+        <Stack gap="xl" className="careemPageStack">
+          <Group>
+            <Button
+              component={Link}
+              to="/items"
+              variant="subtle"
+              className="careemBackButton"
+              leftSection={<ArrowLeft size={16} />}
+            >
+              {t("itemDownload.backToItems")}
+            </Button>
+          </Group>
 
-        <div className="itemDownloadLayout">
-          <article className="itemPreviewCard">
-            {item.image_url ? (
-              <img className="itemPreviewImage" src={item.image_url} alt={item.title} />
-            ) : (
-              <div className="itemPreviewPlaceholder">
-                <Smartphone size={32} />
-              </div>
-            )}
+          <HeroBlock
+            eyebrow={t("itemDownload.badge")}
+            title={t("itemDownload.title")}
+            description={t("itemDownload.text")}
+            sideContent={
+              <SurfaceCard>
+                <Stack gap="md">
+                  <Text className="careemPillNote">
+                    {isArabic ? t("itemDownload.androidTitle") : t("itemDownload.iosTitle")}
+                  </Text>
+                  <StoreCards />
+                </Stack>
+              </SurfaceCard>
+            }
+          />
 
-            <div className="itemPreviewBody">
-              <div className="itemCardMetaRow">
-                <span className="itemPill itemPillType">
-                  <Repeat size={14} />
-                  {t(`itemsPage.offerTypes.${offerType}`)}
-                </span>
-                <span className="itemPill">
-                  <PackageCheck size={14} />
-                  {t(`admin.options.${item.status}`, { defaultValue: item.status })}
-                </span>
-              </div>
+          <Grid gutter="lg" align="stretch">
+            <Grid.Col span={{ base: 12, lg: 6 }}>
+              <PublicItemCard item={item} t={t} href={`/items/${item.id}`} showAction={false} />
+            </Grid.Col>
 
-              <h1>{item.title}</h1>
-              <p>{item.description || t("itemsPage.noDescription")}</p>
+            <Grid.Col span={{ base: 12, lg: 6 }}>
+              <SurfaceCard>
+                <Stack gap="lg">
+                  <Text className="careemSectionText">{t("itemDownload.text")}</Text>
 
-              <strong className="itemPreviewPrice">
-                <BadgeDollarSign size={18} />
-                {offerType === "free" ? t("itemsPage.freePrice") : formatItemPrice(item)}
-              </strong>
-            </div>
-          </article>
+                  <Button
+                    component="a"
+                    href={IOS_APP_URL || "#"}
+                    radius="xl"
+                    className="careemPrimaryButton"
+                    leftSection={<Smartphone size={16} />}
+                    onClick={(event) => handleStoreClick(IOS_APP_URL, event)}
+                  >
+                    {IOS_APP_URL ? t("itemDownload.downloadNow") : t("itemDownload.comingSoon")}
+                  </Button>
 
-          <section className="downloadCardsPanel">
-            <div className="downloadPanelIntro">
-              <div className="badge">{t("itemDownload.badge")}</div>
-              <h2>{t("itemDownload.title")}</h2>
-              <p>{t("itemDownload.text")}</p>
-            </div>
-
-            <div className="downloadCardsGrid">
-              <a
-                href={ANDROID_APP_URL || "#"}
-                className={`downloadStoreCard${ANDROID_APP_URL ? "" : " isDisabled"}`}
-                onClick={(event) => handleStoreClick(ANDROID_APP_URL, event)}
-              >
-                <div className="downloadStoreIcon">
-                  <Download size={22} />
-                </div>
-                <h3>{t("itemDownload.androidTitle")}</h3>
-                <p>{t("itemDownload.androidText")}</p>
-                <span className="primaryBtn downloadStoreBtn">
-                  {ANDROID_APP_URL ? t("itemDownload.downloadNow") : t("itemDownload.comingSoon")}
-                </span>
-              </a>
-
-              <a
-                href={IOS_APP_URL || "#"}
-                className={`downloadStoreCard${IOS_APP_URL ? "" : " isDisabled"}`}
-                onClick={(event) => handleStoreClick(IOS_APP_URL, event)}
-              >
-                <div className="downloadStoreIcon">
-                  <Download size={22} />
-                </div>
-                <h3>{t("itemDownload.iosTitle")}</h3>
-                <p>{t("itemDownload.iosText")}</p>
-                <span className="primaryBtn downloadStoreBtn">
-                  {IOS_APP_URL ? t("itemDownload.downloadNow") : t("itemDownload.comingSoon")}
-                </span>
-              </a>
-            </div>
-          </section>
-        </div>
-      </section>
+                  <Button
+                    component="a"
+                    href={ANDROID_APP_URL || "#"}
+                    radius="xl"
+                    variant="light"
+                    color="green"
+                    leftSection={<Download size={16} />}
+                    onClick={(event) => handleStoreClick(ANDROID_APP_URL, event)}
+                  >
+                    {ANDROID_APP_URL ? t("itemDownload.downloadNow") : t("itemDownload.comingSoon")}
+                  </Button>
+                </Stack>
+              </SurfaceCard>
+            </Grid.Col>
+          </Grid>
+        </Stack>
+      </Container>
     </main>
   );
 }

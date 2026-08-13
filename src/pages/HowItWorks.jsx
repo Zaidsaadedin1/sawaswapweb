@@ -1,75 +1,80 @@
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
-import {
-    BadgeCheck,
-    Camera,
-    Compass,
-    MessageSquareMore,
-    ArrowRightLeft,
-} from "lucide-react";
+import { Container, Group, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { ArrowRightLeft, BadgeCheck, Camera, Compass, MessageSquareMore } from "lucide-react";
+import { HeroBlock, SectionHeader, StoreButtons, SurfaceCard } from "../components/site/PublicPrimitives";
 
 const icons = [BadgeCheck, Camera, Compass, MessageSquareMore];
 
 export default function HowItWorks() {
-    const { t } = useTranslation();
-    const steps = t("howItWorks.steps", { returnObjects: true });
+  const { t } = useTranslation();
+  const steps = t("howItWorks.steps", { returnObjects: true });
 
-    return (
-        <main className="page howItWorksPage">
-            <motion.section
-                className="pageCard wideCard"
-                initial={{ opacity: 0, y: 35 }}
-                animate={{ opacity: 1, y: 0 }}
-            >
-                <span className="badge">{t("howItWorks.badge")}</span>
+  return (
+    <main className="careemPageWrap">
+      <Container size="xl">
+        <Stack gap="xl" className="careemPageStack">
+          <HeroBlock
+            eyebrow={t("howItWorks.badge")}
+            title={t("howItWorks.title")}
+            description={t("howItWorks.intro")}
+            actions={<StoreButtons />}
+            sideContent={
+              <SurfaceCard>
+                <Stack gap="md">
+                  <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                    <ArrowRightLeft size={24} />
+                  </ThemeIcon>
+                  <Title order={3} className="careemMiniTitle">
+                    {t("howItWorks.summaryTitle")}
+                  </Title>
+                  <Text className="careemSectionText">{t("howItWorks.summary")}</Text>
+                </Stack>
+              </SurfaceCard>
+            }
+          />
 
-                <div className="howItWorksHeader">
-                    <div>
-                        <h1>{t("howItWorks.title")}</h1>
-                        <p>{t("howItWorks.intro")}</p>
-                    </div>
+          <div>
+            <SectionHeader
+              eyebrow={t("howItWorks.badge")}
+              title={t("howItWorks.title")}
+              text={t("howItWorks.intro")}
+            />
+            <SimpleGrid cols={{ base: 1, md: 2, xl: 4 }} spacing="lg" mt="xl">
+              {steps.map((step, index) => {
+                const Icon = icons[index] || ArrowRightLeft;
 
-                    <div className="howItWorksHeroIcon">
-                        <ArrowRightLeft />
-                    </div>
-                </div>
+                return (
+                  <SurfaceCard key={step.title} className="careemServiceCard">
+                    <Stack gap="lg">
+                      <Group justify="space-between" align="flex-start">
+                        <ThemeIcon size={52} radius="xl" color="green" variant="light">
+                          <Icon size={22} />
+                        </ThemeIcon>
 
-                <div className="howStepsGrid">
-                    {steps.map((step, index) => {
-                        const Icon = icons[index] || ArrowRightLeft;
+                      </Group>
+                      <Title order={3} className="careemMiniTitle">
+                        {step.title}
+                      </Title>
+                      <Text className="careemSectionText">{step.body}</Text>
+                    </Stack>
+                  </SurfaceCard>
+                );
+              })}
+            </SimpleGrid>
+          </div>
 
-                        return (
-                            <motion.article
-                                key={step.title}
-                                className="howStepCard"
-                                initial={{ opacity: 0, y: 18 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.04 }}
-                            >
-                                <div className="howStepTop">
-                                    <div className="howStepIcon">
-                                        <Icon />
-                                    </div>
-                                    <span className="howStepNumber">
-                                        {t("howItWorks.stepLabel", {
-                                            number: index + 1,
-                                        })}
-                                    </span>
-                                </div>
-
-                                <h2>{step.title}</h2>
-                                <p>{step.body}</p>
-                            </motion.article>
-                        );
-                    })}
-                </div>
-
-                <section className="howSummaryBox">
-                    <h2>{t("howItWorks.summaryTitle")}</h2>
-                    <p>{t("howItWorks.summary")}</p>
-                </section>
-            </motion.section>
-        </main>
-    );
+          <SurfaceCard tone="dark">
+            <Stack gap="lg">
+              <SectionHeader
+                eyebrow={t("marketing.inside.badge")}
+                title={t("marketing.inside.title")}
+                text={t("marketing.inside.text")}
+              />
+              <StoreButtons />
+            </Stack>
+          </SurfaceCard>
+        </Stack>
+      </Container>
+    </main>
+  );
 }

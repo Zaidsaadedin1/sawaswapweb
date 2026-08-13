@@ -21,16 +21,17 @@ import NotFound from "./pages/NotFound";
 import Items from "./pages/Items";
 import ItemDownload from "./pages/ItemDownload";
 import InstallApp from "./pages/InstallApp";
+import { isArabicLanguage } from "./lib/isArabicLanguage";
 
 const theme = createTheme({
   primaryColor: "green",
-  defaultRadius: 0,
+  defaultRadius: "xl",
   fontFamily:
     '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   headings: {
     fontFamily:
-      '"Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif',
-    fontWeight: "700",
+      '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    fontWeight: "800",
   },
   colors: {
     green: [
@@ -57,12 +58,11 @@ export default function App() {
   const location = useLocation();
   const [colorScheme, setColorScheme] = useLocalStorage({
     key: "sawaswap-color-scheme",
-    defaultValue: "dark",
+    defaultValue: "light",
   });
 
-  const isArabic = i18n.language === "ar";
+  const isArabic = isArabicLanguage(i18n.resolvedLanguage || i18n.language);
   const isAdminRoute = location.pathname.startsWith("/admin");
-
   useEffect(() => {
     document.documentElement.dataset.theme = colorScheme;
   }, [colorScheme]);
@@ -71,7 +71,7 @@ export default function App() {
     <MantineProvider theme={theme} forceColorScheme={colorScheme}>
       <div
         dir={isArabic ? "rtl" : "ltr"}
-        className={isAdminRoute ? "app adminApp" : "app"}
+        className={isAdminRoute ? "app adminApp" : "app publicApp"}
       >
         {!isAdminRoute ? (
           <Navbar

@@ -1,12 +1,16 @@
 import { useEffect } from "react";
-import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowRightLeft, Compass, LifeBuoy, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ArrowLeft, ArrowRight, ArrowRightLeft, Compass, LifeBuoy } from "lucide-react";
+import { Button, Group, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import StatusPage from "../components/site/StatusPage";
+import { SurfaceCard } from "../components/site/PublicPrimitives";
+import { isArabicLanguage } from "../lib/isArabicLanguage";
 
 export default function NotFound() {
   const { t, i18n } = useTranslation();
-  const directionalArrow = i18n.language === "ar" ? <ArrowLeft size={18} /> : <ArrowRight size={18} />;
+  const directionalArrow =
+    isArabicLanguage(i18n.resolvedLanguage || i18n.language) ? <ArrowLeft size={18} /> : <ArrowRight size={18} />;
 
   useEffect(() => {
     document.title = `${t("notFound.pageTitle")} | SawaSwap`;
@@ -19,50 +23,37 @@ export default function NotFound() {
   ];
 
   return (
-    <main className="notFoundPage">
-      <section className="notFoundSection">
-        <motion.div
-          className="notFoundCard"
-          initial={{ opacity: 0, y: 28, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.55 }}
-        >
-          <motion.div
-            className="notFoundIconWrap"
-            initial={{ rotate: -14, scale: 0.75, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            transition={{ delay: 0.12, type: "spring", stiffness: 180 }}
-          >
-            <ArrowRightLeft className="notFoundIcon" />
-          </motion.div>
+    <StatusPage
+      icon={<ArrowRightLeft size={30} />}
+      eyebrow={t("notFound.badge")}
+      title={t("notFound.title")}
+      text={t("notFound.text")}
+    >
+      <Button component={Link} to="/" radius="xl" className="careemPrimaryButton" rightSection={directionalArrow}>
+        {t("notFound.cta")}
+      </Button>
 
-          <div className="badge notFoundBadge">{t("notFound.badge")}</div>
-          <p className="notFoundCode">404</p>
-          <h1>{t("notFound.title")}</h1>
-          <p className="notFoundLead">{t("notFound.text")}</p>
+      <Text className="careemPillNote">{t("notFound.hint")}</Text>
 
-          <div className="notFoundHint">
-            <Search size={18} />
-            <span>{t("notFound.hint")}</span>
-          </div>
-
-          <div className="notFoundActions">
-            <Link to="/" className="primaryBtn">
-              {t("notFound.cta")}
-              {directionalArrow}
-            </Link>
-          </div>
-
-          <div className="notFoundLinks">
-            {links.map((link) => (
-              <Link key={link.to} to={link.to} className="notFoundLinkCard">
-                <div className="notFoundLinkIcon">{link.icon}</div>
-                <span>{link.label}</span>
-              </Link>
-            ))}
-          </div>
-        </motion.div>
-      </section>
-    </main>
+      <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md" w="100%">
+        {links.map((link) => (
+          <SurfaceCard key={link.to}>
+            <Stack gap="sm" align="center">
+              <ThemeIcon size={44} radius="xl" color="green" variant="light">
+                {link.icon}
+              </ThemeIcon>
+              <Title order={4} className="careemMiniTitle" ta="center">
+                {link.label}
+              </Title>
+              <Group justify="center">
+                <Button component={Link} to={link.to} radius="xl" variant="light" color="green">
+                  {link.label}
+                </Button>
+              </Group>
+            </Stack>
+          </SurfaceCard>
+        ))}
+      </SimpleGrid>
+    </StatusPage>
   );
 }

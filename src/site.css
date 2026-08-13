@@ -1,0 +1,856 @@
+:root {
+  --careem-green: #22c36a;
+  --careem-green-strong: #11a84f;
+  --careem-ink: #142116;
+  --careem-muted: #5b6b5f;
+  --careem-border: rgba(20, 33, 22, 0.08);
+  --careem-surface: #ffffff;
+  --careem-surface-soft: #f3f7f1;
+  --careem-surface-strong: #e6f5e8;
+  --careem-shadow: 0 22px 60px rgba(17, 28, 19, 0.08);
+  --careem-contrast-text: #f6fff7;
+  --careem-contrast-muted: rgba(246, 255, 247, 0.72);
+  --careem-contrast-border: rgba(255, 255, 255, 0.08);
+  --careem-soft-accent-bg: rgba(34, 195, 106, 0.12);
+  --careem-soft-accent-fg: #0f8a45;
+  --careem-item-price: var(--careem-ink);
+  --careem-drawer-bg: #f7fbf6;
+}
+
+.publicApp {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(34, 195, 106, 0.16), transparent 26%),
+    linear-gradient(180deg, #f8fbf6 0%, #f3f7f1 52%, #eef4ec 100%);
+  color: var(--careem-ink);
+}
+
+.publicApp .mantine-Container-root {
+  max-width: min(1280px, calc(100vw - 32px));
+}
+
+.careemHeader {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 18px 0 0;
+  backdrop-filter: blur(18px);
+}
+
+.careemHeaderShell {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--careem-border);
+  box-shadow: var(--careem-shadow);
+}
+
+.careemHeaderInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 74px;
+}
+
+.careemBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.careemBrandLogo {
+  height: 36px;
+  width: auto;
+}
+
+.careemNavGroup {
+  gap: 8px;
+}
+
+.careemNavButton {
+  font-weight: 700;
+}
+
+.careemNavButton[data-active="false"] {
+  color: var(--careem-ink);
+}
+
+.careemNavButton[data-active="true"] {
+  background: var(--careem-green);
+  color: #ffffff;
+}
+
+.careemHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.careemActionIcon {
+  border: 1px solid var(--careem-border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--careem-ink);
+}
+
+.careemActionIcon:hover,
+.careemNavButton[data-active="false"]:hover {
+  background: rgba(20, 33, 22, 0.06);
+}
+
+.careemHeaderCta,
+.careemPrimaryButton {
+  background: linear-gradient(135deg, var(--careem-green) 0%, var(--careem-green-strong) 100%);
+  color: #ffffff;
+  border: 0;
+}
+
+.careemSecondaryButton {
+  border-color: rgba(34, 195, 106, 0.24);
+}
+
+.careemDrawer {
+  background:
+    radial-gradient(circle at top right, rgba(34, 195, 106, 0.12), transparent 28%),
+    var(--careem-drawer-bg);
+  color: var(--careem-ink);
+}
+
+.careemDrawerHeader {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--careem-border);
+  background: transparent;
+}
+
+.careemDrawerBody {
+  padding-top: 18px;
+}
+
+.careemDrawerOverlay {
+  backdrop-filter: blur(8px);
+  background: rgba(12, 20, 14, 0.18);
+}
+
+.careemDrawerTitle,
+.careemDrawerTitleText {
+  width: 100%;
+  color: var(--careem-ink);
+  text-align: center;
+}
+
+.careemDrawerBrand {
+  width: 100%;
+  justify-content: center;
+}
+
+.careemDrawerBrandLogo {
+  height: 34px;
+}
+
+.careemDrawerClose {
+  color: var(--careem-ink);
+  border: 1px solid var(--careem-border);
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+}
+
+.careemDrawerClose:hover {
+  background: rgba(20, 33, 22, 0.06);
+}
+
+.careemDrawerStack {
+  min-height: calc(100dvh - 92px);
+}
+
+.careemDrawerLink {
+  font-weight: 700;
+  text-align: center;
+}
+
+.careemDrawerLink .mantine-Button-inner,
+.careemDrawerLink .mantine-Button-label {
+  justify-content: center;
+  text-align: center;
+}
+
+.careemDrawerDivider {
+  border-color: var(--careem-border);
+}
+
+.careemDrawerCta {
+  margin-top: 4px;
+}
+
+.careemDrawerActions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.careemBurger {
+  border: 1px solid var(--careem-border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--careem-ink);
+  border-radius: 999px;
+}
+
+.careemBurger:hover {
+  background: rgba(20, 33, 22, 0.06);
+}
+
+.careemBurger span {
+  color: currentColor;
+}
+
+.careemPageWrap {
+  padding: 44px 0 56px;
+}
+
+.careemPageStack {
+  display: grid;
+  gap: 32px;
+}
+
+.careemSurfaceCard {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--careem-border);
+  box-shadow: var(--careem-shadow);
+}
+
+.careemSurfaceCard--dark {
+  background: linear-gradient(180deg, #152316 0%, #1b2d1d 100%);
+  color: var(--careem-contrast-text);
+  border-color: var(--careem-contrast-border);
+}
+
+.careemHeroBlock {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top right, rgba(34, 195, 106, 0.14), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 244, 0.96) 100%);
+}
+
+.careemHeroBlock::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -120px;
+  bottom: -150px;
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+  background: rgba(34, 195, 106, 0.08);
+}
+
+.careemHeroBadge,
+.careemEyebrowBadge {
+  background: var(--careem-soft-accent-bg);
+  color: var(--careem-soft-accent-fg);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.careemHeroTitle {
+  max-width: 11ch;
+  font-size: clamp(2.9rem, 5vw, 5.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.careemHeroText,
+.careemSectionText {
+  color: var(--careem-muted);
+  line-height: 1.8;
+}
+
+.careemHeroSide {
+  position: relative;
+  z-index: 1;
+}
+
+.careemHeroMock {
+  overflow: hidden;
+  border-radius: 34px;
+  background: linear-gradient(180deg, #ecf8ee 0%, #ffffff 100%);
+  border: 1px solid rgba(20, 33, 22, 0.06);
+  box-shadow: 0 30px 80px rgba(17, 28, 19, 0.12);
+}
+
+.careemHeroMock img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.careemServiceCard {
+  height: 100%;
+}
+
+.careemMiniTitle {
+  line-height: 1.15;
+}
+
+.careemMetric {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: rgba(34, 195, 106, 0.08);
+}
+
+.careemMetricValue {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.careemMetricLabel {
+  color: var(--careem-muted);
+  font-size: 0.95rem;
+}
+
+.careemSectionTitle {
+  font-size: clamp(2rem, 3.2vw, 3.3rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.careemStoryGrid,
+.careemFeatureGrid {
+  gap: 24px;
+}
+
+.careemStoryCard {
+  height: 100%;
+}
+
+.careemStoryMedia {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: 26px;
+  border: 1px solid rgba(20, 33, 22, 0.06);
+  background:
+    radial-gradient(circle at top right, rgba(34, 195, 106, 0.16), transparent 30%),
+    linear-gradient(180deg, #edf7ee 0%, #f8fbf6 100%);
+}
+
+.careemStoryMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.careemStoryIconShell {
+  width: min(170px, 58%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(20, 33, 22, 0.08);
+  box-shadow: 0 20px 50px rgba(17, 28, 19, 0.12);
+}
+
+.careemStoryIcon {
+  color: var(--careem-green-strong);
+}
+
+.careemTestimonialCard {
+  height: 100%;
+  background:
+    radial-gradient(circle at top right, rgba(34, 195, 106, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(21, 35, 22, 0.96) 0%, rgba(27, 45, 29, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.careemTestimonialCard p,
+.careemTestimonialCard .mantine-Text-root {
+  color: var(--careem-contrast-muted);
+}
+
+.careemTestimonialName {
+  color: var(--careem-contrast-text);
+  font-weight: 800;
+}
+
+.careemTestimonialRole {
+  color: var(--careem-contrast-muted);
+}
+
+.careemFaq {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 247, 241, 0.98) 100%);
+}
+
+.careemFaq .mantine-Accordion-item {
+  border-bottom: 1px solid rgba(20, 33, 22, 0.08);
+}
+
+.careemFaq .mantine-Accordion-control {
+  font-weight: 700;
+  padding-inline: 0;
+}
+
+.careemFaq .mantine-Accordion-panel {
+  color: var(--careem-muted);
+  padding-inline: 0;
+}
+
+.careemDownloadBand {
+  background:
+    radial-gradient(circle at top left, rgba(34, 195, 106, 0.18), transparent 24%),
+    linear-gradient(135deg, #17331f 0%, #0f2416 100%);
+  color: #ffffff;
+}
+
+.careemDownloadBand .careemSectionText,
+.careemSurfaceCard--dark .careemSectionText,
+.careemDownloadBand .careemDetailList li,
+.careemSurfaceCard--dark .careemDetailList li,
+.careemDownloadBand .careemDeleteList li,
+.careemSurfaceCard--dark .careemDeleteList li {
+  color: var(--careem-contrast-muted);
+}
+
+.careemDownloadBand .mantine-Title-root,
+.careemSurfaceCard--dark .mantine-Title-root,
+.careemDownloadBand .mantine-Accordion-control,
+.careemSurfaceCard--dark .mantine-Accordion-control {
+  color: var(--careem-contrast-text);
+}
+
+.careemFooter {
+  padding: 0 0 36px;
+}
+
+.careemFooterPanel {
+  background: #112117;
+  color: #f4fff6;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.careemFooterPanel .careemSectionText,
+.careemFooterPanel .mantine-Text-root,
+.careemFooterPanel .mantine-Anchor-root {
+  color: rgba(244, 255, 246, 0.74);
+}
+
+.careemFooterPanel .mantine-Anchor-root:hover {
+  color: #ffffff;
+}
+
+.careemFooterHeading {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.careemFooterBottom {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.careemItemCard {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--careem-border);
+  box-shadow: var(--careem-shadow);
+}
+
+.careemStoreCard {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--careem-border);
+  box-shadow: var(--careem-shadow);
+  color: var(--careem-ink);
+}
+
+.careemStoreCard .mantine-Title-root {
+  color: var(--careem-ink);
+}
+
+.careemStoreCard .careemSectionText {
+  color: var(--careem-muted);
+}
+
+.careemItemCardMedia {
+  overflow: hidden;
+  border-radius: 24px;
+  background: #edf5ee;
+}
+
+.careemItemPlaceholder {
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #edf6ef 0%, #f8fbf6 100%);
+}
+
+.careemItemPrice {
+  color: var(--careem-item-price);
+  font-weight: 800;
+}
+
+.careemStatusShell {
+  min-height: calc(100vh - 240px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.careemCenteredCard {
+  width: min(720px, 100%);
+}
+
+.careemLegalAccordion .mantine-Accordion-item {
+  border-bottom: 1px solid rgba(20, 33, 22, 0.08);
+}
+
+.careemLegalAccordion .mantine-Accordion-control {
+  padding-inline: 0;
+  font-weight: 700;
+}
+
+.careemLegalAccordion .mantine-Accordion-panel {
+  padding-inline: 0;
+  color: var(--careem-muted);
+}
+
+.careemDetailList li,
+.careemDeleteList li {
+  color: var(--careem-muted);
+  line-height: 1.8;
+}
+
+.careemPillNote {
+  width: fit-content;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: var(--careem-soft-accent-bg);
+  color: var(--careem-soft-accent-fg);
+  font-weight: 700;
+}
+
+.careemContactCard {
+  height: 100%;
+}
+
+.careemBackButton {
+  background: transparent;
+  color: var(--careem-ink);
+}
+
+.careemBackButton:hover {
+  background: rgba(20, 33, 22, 0.06);
+}
+
+.careemFooterPanel .mantine-Input-input {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--careem-contrast-text);
+}
+
+.careemFooterPanel .mantine-Input-input::placeholder {
+  color: rgba(244, 255, 246, 0.48);
+}
+
+.careemFooterPanel .mantine-Input-input:focus,
+.careemFooterPanel .mantine-Input-input:focus-within {
+  border-color: rgba(34, 195, 106, 0.56);
+}
+
+.careemStoreButtons--stacked {
+  width: 100%;
+  display: grid;
+}
+
+.careemStoreButtons,
+.careemHeroActions,
+.careemResponsiveActions {
+  width: 100%;
+}
+
+.careemStoreButtons--stacked > * {
+  width: 100%;
+}
+
+.careemResponsiveSplit {
+  width: 100%;
+}
+
+.careemItemCardFooter {
+  width: 100%;
+}
+
+:root[data-theme="dark"] {
+  --careem-soft-accent-bg: rgba(34, 195, 106, 0.18);
+  --careem-soft-accent-fg: #9cf5bf;
+  --careem-item-price: #effbef;
+  --careem-drawer-bg: #0d1a11;
+}
+
+:root[data-theme="dark"] .publicApp {
+  background:
+    radial-gradient(circle at top left, rgba(34, 195, 106, 0.14), transparent 26%),
+    linear-gradient(180deg, #07110b 0%, #08130d 55%, #0a1610 100%);
+  color: #effbef;
+}
+
+:root[data-theme="dark"] .careemHeaderShell,
+:root[data-theme="dark"] .careemSurfaceCard,
+:root[data-theme="dark"] .careemItemCard,
+:root[data-theme="dark"] .careemStoreCard {
+  background: rgba(13, 24, 17, 0.82);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .careemSurfaceCard--dark {
+  background: linear-gradient(180deg, #152316 0%, #1b2d1d 100%);
+  border-color: var(--careem-contrast-border);
+}
+
+:root[data-theme="dark"] .careemDownloadBand {
+  background:
+    radial-gradient(circle at top left, rgba(34, 195, 106, 0.16), transparent 24%),
+    linear-gradient(135deg, #17331f 0%, #102116 100%);
+  border-color: var(--careem-contrast-border);
+}
+
+:root[data-theme="dark"] .careemHeroBlock {
+  background:
+    radial-gradient(circle at top right, rgba(34, 195, 106, 0.14), transparent 30%),
+    linear-gradient(180deg, rgba(10, 19, 14, 0.98) 0%, rgba(11, 20, 15, 0.96) 100%);
+}
+
+:root[data-theme="dark"] .careemHeroText,
+:root[data-theme="dark"] .careemSectionText,
+:root[data-theme="dark"] .careemMetricLabel,
+:root[data-theme="dark"] .careemLegalAccordion .mantine-Accordion-panel,
+:root[data-theme="dark"] .careemDetailList li,
+:root[data-theme="dark"] .careemDeleteList li {
+  color: rgba(239, 251, 239, 0.72);
+}
+
+:root[data-theme="dark"] .careemHeroMock,
+:root[data-theme="dark"] .careemStoryMedia,
+:root[data-theme="dark"] .careemItemCardMedia,
+:root[data-theme="dark"] .careemItemPlaceholder {
+  background: #102016;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .careemStoryMedia {
+  background:
+    radial-gradient(circle at top right, rgba(34, 195, 106, 0.18), transparent 30%),
+    linear-gradient(180deg, rgba(16, 32, 22, 0.98) 0%, rgba(13, 24, 17, 0.96) 100%);
+}
+
+:root[data-theme="dark"] .careemStoryIconShell {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .careemStoryIcon {
+  color: #9cf5bf;
+}
+
+:root[data-theme="dark"] .careemTestimonialCard {
+  background:
+    radial-gradient(circle at top right, rgba(34, 195, 106, 0.16), transparent 34%),
+    linear-gradient(180deg, rgba(12, 23, 15, 0.96) 0%, rgba(16, 31, 20, 0.96) 100%);
+}
+
+:root[data-theme="dark"] .careemActionIcon {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #effbef;
+}
+
+:root[data-theme="dark"] .careemDrawerHeader {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .careemDrawer {
+  background:
+    radial-gradient(circle at top right, rgba(34, 195, 106, 0.14), transparent 28%),
+    var(--careem-drawer-bg);
+  color: #effbef;
+}
+
+:root[data-theme="dark"] .careemDrawerOverlay {
+  background: rgba(2, 7, 4, 0.44);
+}
+
+:root[data-theme="dark"] .careemDrawerTitle,
+:root[data-theme="dark"] .careemDrawerTitleText,
+:root[data-theme="dark"] .careemDrawerClose {
+  color: #effbef;
+}
+
+:root[data-theme="dark"] .careemDrawerClose {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .careemDrawerClose:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .careemBurger {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #effbef;
+}
+
+:root[data-theme="dark"] .careemBurger:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .careemActionIcon:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .careemNavButton[data-active="false"] {
+  color: #effbef;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme="dark"] .careemNavButton[data-active="false"]:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.careemDrawer .careemNavButton {
+  border: 1px solid var(--careem-border);
+}
+
+.careemDrawer .careemNavButton[data-active="false"] {
+  --button-bg: rgba(255, 255, 255, 0.72);
+  --button-hover: rgba(20, 33, 22, 0.06);
+  --button-color: var(--careem-ink);
+  background-color: var(--button-bg) !important;
+  color: var(--button-color) !important;
+}
+
+.careemDrawer .careemNavButton[data-active="true"] {
+  --button-color: #ffffff;
+  background: linear-gradient(135deg, var(--careem-green) 0%, var(--careem-green-strong) 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent;
+}
+
+.careemDrawer .careemNavButton .mantine-Button-label {
+  color: inherit !important;
+}
+
+:root[data-theme="dark"] .careemDrawer .careemNavButton {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .careemDrawer .careemNavButton[data-active="false"] {
+  --button-bg: rgba(255, 255, 255, 0.05);
+  --button-hover: rgba(255, 255, 255, 0.1);
+  --button-color: #effbef;
+  background-color: var(--button-bg) !important;
+  color: var(--button-color) !important;
+}
+
+:root[data-theme="dark"] .careemDrawer .careemNavButton[data-active="true"] {
+  background: linear-gradient(135deg, var(--careem-green) 0%, var(--careem-green-strong) 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent;
+}
+
+:root[data-theme="dark"] .careemBackButton,
+:root[data-theme="dark"] .careemFooterPanel .mantine-Anchor-root:hover {
+  color: #effbef;
+}
+
+:root[data-theme="dark"] .careemBackButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .careemDrawerDivider {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .careemFaq {
+  background: rgba(13, 24, 17, 0.82);
+}
+
+:root[data-theme="dark"] .careemStoreCard {
+  color: var(--careem-contrast-text);
+}
+
+:root[data-theme="dark"] .careemStoreCard .mantine-Title-root {
+  color: var(--careem-contrast-text);
+}
+
+:root[data-theme="dark"] .careemStoreCard .careemSectionText {
+  color: var(--careem-contrast-muted);
+}
+
+@media (max-width: 1024px) {
+  .careemHeaderInner {
+    min-height: 68px;
+  }
+
+  .careemHeroTitle {
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .careemPageWrap {
+    padding: 30px 0 44px;
+  }
+
+  .careemHeader {
+    padding-top: 12px;
+  }
+
+  .careemHeroBlock::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .publicApp .mantine-Container-root {
+    max-width: calc(100vw - 24px);
+  }
+
+  .careemBrandLogo {
+    height: 30px;
+  }
+
+  .careemHeroTitle {
+    font-size: clamp(2.2rem, 11vw, 3.4rem);
+  }
+
+  .careemSectionTitle {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .careemMetric {
+    padding: 16px 18px;
+  }
+
+  .careemHeroActions,
+  .careemStoreButtons,
+  .careemResponsiveActions,
+  .careemItemCardFooter,
+  .careemResponsiveSplit {
+    display: grid;
+  }
+
+  .careemHeroActions > *,
+  .careemStoreButtons > *,
+  .careemResponsiveActions > *,
+  .careemItemCardFooter > *,
+  .careemResponsiveSplit > * {
+    width: 100%;
+  }
+
+  .careemResponsiveSplit {
+    gap: 16px;
+  }
+}

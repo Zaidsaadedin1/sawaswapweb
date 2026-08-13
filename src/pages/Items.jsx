@@ -1,56 +1,45 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BadgeDollarSign, PackageCheck, Repeat, Sparkles } from "lucide-react";
-import { fetchPublicItems, formatItemPrice, getDisplayOfferType } from "../lib/publicItems";
+import {
+  Alert,
+  Button,
+  Center,
+  Container,
+  Group,
+  Loader,
+  SimpleGrid,
+  Skeleton,
+  Stack,
+  Text,
+} from "@mantine/core";
+import { CircleAlert } from "lucide-react";
+import heroSwipe from "../assets/home/hero-swipe.png";
+import { fetchPublicItems } from "../lib/publicItems";
+import PublicItemCard from "../components/site/PublicItemCard";
+import { HeroBlock, SurfaceCard } from "../components/site/PublicPrimitives";
 
-function ItemVisual({ item, alt }) {
-  if (item.image_url) {
-    return <img className="itemCardImage" src={item.image_url} alt={alt} loading="lazy" />;
-  }
-
+function LoadingGrid() {
   return (
-    <div className="itemCardPlaceholder">
-      <Sparkles size={28} />
-    </div>
-  );
-}
-
-function LoadingItemsGrid({ label }) {
-  return (
-    <div className="itemsLoadingShell" aria-live="polite" aria-busy="true">
-      <div className="itemsLoadingHeader">
-        <div className="itemsSpinner" />
-        <p>{label}</p>
-      </div>
-
-      <div className="itemsGrid">
-        {Array.from({ length: 6 }).map((_, index) => (
-          <div key={index} className="itemCard itemCardSkeleton" aria-hidden="true">
-            <div className="skeletonBlock skeletonImage" />
-            <div className="itemCardBody">
-              <div className="itemCardMetaRow">
-                <span className="skeletonPill" />
-                <span className="skeletonPill skeletonPillShort" />
-              </div>
-              <div className="skeletonLine skeletonTitle" />
-              <div className="skeletonLine" />
-              <div className="skeletonLine skeletonLineShort" />
-              <div className="itemCardFooter">
-                <span className="skeletonLine skeletonPrice" />
-                <span className="skeletonLine skeletonCta" />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <SimpleGrid cols={{ base: 1, md: 2, xl: 3 }} spacing="lg">
+      {Array.from({ length: 6 }).map((_, index) => (
+        <SurfaceCard key={index}>
+          <Stack gap="md">
+            <Skeleton height={240} radius="xl" />
+            <Skeleton height={18} width="50%" radius="xl" />
+            <Skeleton height={32} radius="xl" />
+            <Skeleton height={14} radius="xl" />
+            <Skeleton height={14} width="85%" radius="xl" />
+            <Skeleton height={42} radius="xl" />
+          </Stack>
+        </SurfaceCard>
+      ))}
+    </SimpleGrid>
   );
 }
 
 export default function Items() {
-  const { t, i18n } = useTranslation();
-  const inlineArrow = i18n.language === "ar" ? <ArrowLeft size={16} /> : <ArrowRight size={16} />;
+  const { t } = useTranslation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -89,69 +78,71 @@ export default function Items() {
   }, [t]);
 
   return (
-    <main className="itemsPage">
-      <section className="itemsHero">
-        <div className="itemsHeroCopy">
-          <div className="badge">{t("itemsPage.badge")}</div>
-          <h1>{t("itemsPage.title")}</h1>
-          <p>{t("itemsPage.text")}</p>
-        </div>
-      </section>
+    <main className="careemPageWrap">
+      <Container size="xl">
+        <Stack gap="xl" className="careemPageStack">
+          <HeroBlock
+            eyebrow={t("itemsPage.badge")}
+            title={t("itemsPage.title")}
+            description={t("itemsPage.text")}
+            actions={
+              <div className="careemPillNote">
+                {loading ? t("itemsPage.loading") : t("itemsPage.swipeHint", { count: items.length })}
+              </div>
+            }
+            sideContent={
+              <div className="careemHeroMock">
+                <img src={heroSwipe} alt="SawaSwap listings" />
+              </div>
+            }
+          />
 
-      <section className="itemsGridSection">
-        {loading ? <LoadingItemsGrid label={t("itemsPage.loading")} /> : null}
+          {!isConfigured ? (
+            <Alert radius="xl" color="yellow" title={t("itemsPage.notConfigured")}>
+              {t("itemsPage.notConfigured")}
+            </Alert>
+          ) : null}
 
-        {!loading && !isConfigured ? (
-          <div className="itemsStateCard">{t("itemsPage.notConfigured")}</div>
-        ) : null}
+          {error ? (
+            <Alert radius="xl" color="red" icon={<CircleAlert size={18} />} title={t("itemsPage.error")}>
+              {error}
+            </Alert>
+          ) : null}
 
-        {!loading && error ? <div className="itemsStateCard itemsErrorCard">{error}</div> : null}
+          {loading ? <LoadingGrid /> : null}
 
-        {!loading && isConfigured && !error && items.length === 0 ? (
-          <div className="itemsStateCard">{t("itemsPage.empty")}</div>
-        ) : null}
+          {!loading && isConfigured && !error && items.length === 0 ? (
+            <SurfaceCard>
+              <Center py="xl">
+                <Stack align="center" gap="sm">
+                  <Loader color="green" />
+                  <Text className="careemSectionText">{t("itemsPage.empty")}</Text>
+                </Stack>
+              </Center>
+            </SurfaceCard>
+          ) : null}
 
-        {!loading && isConfigured && !error && items.length > 0 ? (
-          <div className="itemsGrid">
-            {items.map((item) => {
-              const offerType = getDisplayOfferType(item);
+          {!loading && isConfigured && !error && items.length > 0 ? (
+            <>
+              <Group justify="space-between" align="flex-end">
+                <Stack gap={6}>
+                  <Text className="careemPillNote">{t("itemsPage.stackBadge")}</Text>
+                  <Text className="careemSectionText">{t("itemsPage.stackText")}</Text>
+                </Stack>
+                <Button component={Link} to="/install" radius="xl" className="careemPrimaryButton">
+                  {t("itemDownload.downloadNow")}
+                </Button>
+              </Group>
 
-              return (
-                <Link key={item.id} to={`/items/${item.id}`} className="itemCard">
-                  <ItemVisual item={item} alt={item.title} />
-
-                  <div className="itemCardBody">
-                    <div className="itemCardMetaRow">
-                      <span className="itemPill itemPillType">
-                        <Repeat size={14} />
-                        {t(`itemsPage.offerTypes.${offerType}`)}
-                      </span>
-                      <span className="itemPill">
-                        <PackageCheck size={14} />
-                        {t(`admin.options.${item.status}`, { defaultValue: item.status })}
-                      </span>
-                    </div>
-
-                    <h2>{item.title}</h2>
-                    <p>{item.description || t("itemsPage.noDescription")}</p>
-
-                    <div className="itemCardFooter">
-                      <strong>
-                        <BadgeDollarSign size={16} />
-                        {offerType === "free" ? t("itemsPage.freePrice") : formatItemPrice(item)}
-                      </strong>
-                      <span>
-                        {t("itemsPage.viewItem")}
-                        {inlineArrow}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        ) : null}
-      </section>
+              <SimpleGrid cols={{ base: 1, md: 2, xl: 3 }} spacing="lg">
+                {items.map((item) => (
+                  <PublicItemCard key={item.id} item={item} t={t} href={`/items/${item.id}`} compact />
+                ))}
+              </SimpleGrid>
+            </>
+          ) : null}
+        </Stack>
+      </Container>
     </main>
   );
 }
