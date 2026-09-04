@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -10,15 +9,12 @@ import {
   Paper,
   Stack,
   Text,
-  TextInput,
 } from "@mantine/core";
 import logo from "../assets/logo-transparent.png";
 import { StoreButtons } from "./site/PublicPrimitives";
 
 export default function Footer() {
   const { t } = useTranslation();
-  const [email, setEmail] = useState("");
-
   return (
     <footer className="careemFooter">
       <Container size="xl">
@@ -73,29 +69,6 @@ export default function Footer() {
               </Stack>
             </Grid.Col>
 
-            <Grid.Col span={{ base: 12, md: 3 }}>
-              <Stack gap="sm">
-                <Text className="careemFooterHeading">{t("marketing.footer.newsletter")}</Text>
-                <Text className="careemSectionText">{t("marketing.footer.newsletterText")}</Text>
-                <form
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                  }}
-                >
-                  <Stack gap="sm">
-                    <TextInput
-                      radius="xl"
-                      value={email}
-                      onChange={(event) => setEmail(event.currentTarget.value)}
-                      placeholder={t("marketing.footer.newsletterPlaceholder")}
-                    />
-                    <Button radius="xl" className="careemHeaderCta" type="submit">
-                      {t("marketing.footer.subscribe")}
-                    </Button>
-                  </Stack>
-                </form>
-              </Stack>
-            </Grid.Col>
           </Grid>
 
           <Group justify="space-between" mt="xl" className="careemFooterBottom careemResponsiveSplit">

@@ -1013,7 +1013,12 @@
 .sawaExploreSection { padding: 90px 0; background: #fff; }.sawaExploreHeader { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: end; }.sawaExploreHeader h2 { color: var(--sawa-navy); font-size: clamp(2.2rem, 4vw, 3.7rem); letter-spacing: -.06em; line-height: 1.05; margin: 16px 0 0; }.sawaExploreHeader > p { color: var(--sawa-muted); line-height: 1.7; max-width: 48ch; }.sawaExploreLinks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }.sawaExploreLinks a { display: flex; align-items: center; gap: 11px; padding: 20px 18px; border-radius: 18px; color: var(--sawa-navy); background: var(--sawa-bg); text-decoration: none; font-weight: 800; }.sawaExploreLinks a svg:first-child { color: var(--sawa-green); }.sawaExploreLinks a svg:last-child { margin-inline-start: auto; color: var(--sawa-muted); }.sawaFreeNote { display: flex; align-items: baseline; gap: 10px; margin-top: 24px; color: #fff; }.sawaFreeNote strong { font-size: 2.2rem; letter-spacing: -.05em; }.sawaFreeNote span { color: rgba(255,255,255,.6); }
 .sawaFaqSection { padding: 128px 0; background: var(--sawa-bg); }.sawaFaqSection .sawaSectionIntro { text-align: center; margin-inline: auto; }.sawaFaqSection .sawaSectionIntro > * { margin-inline: auto; }.sawaAccordion { margin-top: 45px; }.sawaAccordion .mantine-Accordion-item { border: 0; border-bottom: 1px solid rgba(6,42,68,.14); background: transparent; border-radius: 0; }.sawaAccordion .mantine-Accordion-control { padding: 23px 0; color: var(--sawa-navy); font-size: 1.1rem; font-weight: 800; }.sawaAccordion .mantine-Accordion-panel { color: var(--sawa-muted); line-height: 1.7; padding-inline: 0; }.sawaAccordion .mantine-Accordion-chevron { color: var(--sawa-green); }
 .sawaDownloadSection { padding: 100px 0 0; background: var(--sawa-navy); color: #fff; }.sawaDownloadInner { display: grid; grid-template-columns: 1fr 420px; gap: 70px; align-items: center; min-height: 460px; }.sawaDownloadInner h2 { color: #fff; max-width: 11ch; }.sawaDownloadInner p { color: rgba(255,255,255,.68); }.sawaDownloadInner .careemStoreButtons { margin-top: 28px; }.sawaDownloadInner .careemSecondaryButton { color: var(--sawa-navy); background: #fff; }.sawaDownloadPhone { display: flex; justify-content: center; align-self: end; height: 410px; overflow: hidden; }.sawaDownloadPhone img { width: 430px; object-fit: contain; object-position: top; filter: drop-shadow(0 18px 28px rgba(0,0,0,.24)); }
-.careemFooter { background: var(--sawa-navy); padding: 70px 0; }.careemFooterPanel { background: transparent; border: 0; box-shadow: none; color: #fff; }.careemFooterPanel .careemSectionText, .careemFooterPanel a { color: rgba(255,255,255,.66); }.careemFooterHeading { color: #fff; font-weight: 800; }.careemFooterPanel .careemBrandLogo { filter: brightness(0) invert(1); }
+.careemFooter { background: var(--sawa-bg); padding: 70px 0; }.careemFooterPanel { background: transparent; border: 0; box-shadow: none; color: var(--sawa-navy); }.careemFooterPanel .careemSectionText, .careemFooterPanel a { color: var(--sawa-muted); }.careemFooterHeading { color: var(--sawa-navy); font-weight: 800; }.careemFooterPanel .careemBrandLogo { filter: none; }
+.publicApp .careemFooterPanel,
+.publicApp .careemFooterPanel .mantine-Text-root,
+.publicApp .careemFooterPanel .mantine-Anchor-root { color: var(--sawa-navy) !important; }
+.publicApp .careemFooterPanel .careemSectionText,
+.publicApp .careemFooterPanel a { color: var(--sawa-muted) !important; }
 .sawaHero:has(.sawaHeroImageFull) { width: 100%; min-height: 0; height: auto; padding: 0; display: block; background: #fff; }
 .sawaHeroImageFull { display: block; width: 100%; height: auto; max-width: none; margin: 0; object-fit: contain; object-position: top; filter: none; }
 .careemHeader { position: relative; top: auto; padding: 18px 0 0; background: rgba(247,250,248,.92); backdrop-filter: blur(18px); }
@@ -1052,3 +1057,44 @@
 .careemHeaderCta { min-height: 44px; padding-inline: 21px; border-radius: 12px !important; background: var(--sawa-green); box-shadow: 0 8px 18px rgba(0,184,117,.16); }
 .careemHeaderCta:hover { background: #009e66; }
 @media (max-width: 600px) { .careemHeader > .mantine-Container-root { padding-inline: 20px; }.careemHeaderInner { min-height: 64px; }.careemBrand { min-width: auto; }.careemBrandLogo { height: 31px; } }
+:root[data-theme="dark"] .careemFooter { background: #061F33; }
+:root[data-theme="dark"] .careemFooterPanel { color: #F7FAF8; }
+:root[data-theme="dark"] .careemFooterHeading { color: #F7FAF8; }
+:root[data-theme="dark"] .careemFooterPanel .careemSectionText,
+:root[data-theme="dark"] .careemFooterPanel a { color: rgba(247,250,248,.68); }
+:root[data-theme="dark"] .careemFooterPanel .careemBrandLogo { filter: brightness(0) invert(1); }
+:root[data-theme="dark"] .publicApp .careemFooterPanel,
+:root[data-theme="dark"] .publicApp .careemFooterPanel .mantine-Text-root,
+:root[data-theme="dark"] .publicApp .careemFooterPanel .mantine-Anchor-root { color: #F7FAF8 !important; }
+:root[data-theme="dark"] .publicApp .careemFooterPanel .careemSectionText,
+:root[data-theme="dark"] .publicApp .careemFooterPanel a { color: rgba(247,250,248,.68) !important; }
+.howItWorksSection .mantine-Grid-col:nth-child(2) > .mantine-Stack-root { gap: 18px; }
+.howItWorksSection .mantine-Grid-col:nth-child(2) .mantine-Group-root { min-height: 150px; padding: 28px; border: 1px solid rgba(6,42,68,.08); border-radius: 28px; background: #fff; box-shadow: 0 14px 35px rgba(6,42,68,.05); }
+.howItWorksSection .mantine-Grid-col:nth-child(2) .mantine-Group-root > .mantine-Text-root:first-child { display: none; }
+.howItWorksSection .mantine-Grid-col:nth-child(2) .mantine-Group-root > *:first-child { display: none !important; }
+@media (max-width: 600px) { .howItWorksSection .mantine-Grid-col:nth-child(2) .mantine-Group-root { min-height: 130px; padding: 20px; } }
+:root[data-theme="dark"] .publicApp .sawaHome { background: #061F33; }
+:root[data-theme="dark"] .publicApp .sawaHome > section,
+:root[data-theme="dark"] .publicApp .sawaHome > div { background-color: #061F33 !important; color: #F7FAF8; }
+:root[data-theme="dark"] .publicApp .sawaHome > .mantine-Box-root { background-color: #061F33 !important; color: #F7FAF8; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Title-root { color: #F7FAF8 !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Text-root { color: rgba(247,250,248,.72) !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Text-root[style*="00B875"],
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Text-root[style*="00b875"] { color: #75E5B4 !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Paper-root[style*="FFF1F2"] { background: #3A2028 !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Paper-root[style*="EAF9F2"] { background: #0D423A !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .howItWorksSection .mantine-Group-root { background: #0A3447 !important; border-color: rgba(255,255,255,.1) !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Paper-root { background-color: #0A3447 !important; color: #F7FAF8 !important; border-color: rgba(255,255,255,.1) !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Paper-root .mantine-Title-root { color: #F7FAF8 !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Paper-root .mantine-Text-root { color: rgba(247,250,248,.72) !important; }
+:root[data-theme="dark"] .publicApp .sawaHome .mantine-Paper-root .mantine-Badge-root { color: #75E5B4 !important; background: rgba(0,184,117,.16) !important; }
+:root[data-theme="dark"] .publicApp .careemHeader,
+:root[data-theme="dark"] .publicApp .careemHeaderShell { background: #061F33 !important; }
+:root[data-theme="dark"] .publicApp .careemHeaderInner { border-bottom-color: rgba(255,255,255,.12); }
+:root[data-theme="dark"] .publicApp .careemNavButton { color: #F7FAF8 !important; }
+:root[data-theme="dark"] .publicApp .careemNavButton[data-active="false"]:hover { background: rgba(117,229,180,.1) !important; color: #75E5B4 !important; }
+:root[data-theme="dark"] .publicApp .careemNavButton[data-active="true"] { color: #75E5B4 !important; }
+:root[data-theme="dark"] .publicApp .careemActionIcon,
+:root[data-theme="dark"] .publicApp .careemBurger { border-color: rgba(255,255,255,.14); background: #0A3447; color: #F7FAF8; }
+:root[data-theme="dark"] .publicApp .careemActionIcon:hover,
+:root[data-theme="dark"] .publicApp .careemBurger:hover { background: rgba(117,229,180,.12); color: #75E5B4; }
