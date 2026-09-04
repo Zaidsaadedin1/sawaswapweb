@@ -657,6 +657,117 @@
 :root[data-theme="dark"] .sawaHomeHeader p, :root[data-theme="dark"] .sawaDeckCard .careemSectionText, :root[data-theme="dark"] .sawaEmptyState p { color: #a9b9c7; }
 :root[data-theme="dark"] .sawaDeckCard .careemItemCard, :root[data-theme="dark"] .sawaEmptyState, :root[data-theme="dark"] .sawaSkeletonCard { background: #102a23; }
 
+/* Immersive marketplace deck for /items */
+.itemsDiscoveryPage { position: relative; min-height: calc(100svh - 88px); overflow: hidden; padding: 48px 40px 96px; color: #effbef; background: #071923; }
+.itemsDiscoveryInner { position: relative; z-index: 1; width: min(100%, 1440px); min-height: calc(100svh - 144px); margin: auto; }
+.itemsDiscoveryGlow { position: absolute; width: 780px; height: 780px; top: 12%; inset-inline-end: 3%; border-radius: 50%; background: radial-gradient(circle, rgba(23, 201, 107, .2), transparent 66%); filter: blur(16px); pointer-events: none; }
+.itemsDiscoveryGrid { position: absolute; inset: 0; opacity: .16; pointer-events: none; background-image: linear-gradient(rgba(160, 235, 195, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(160, 235, 195, .08) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent); }
+.itemsDiscoveryLayout { display: grid; grid-template-columns: minmax(290px, .62fr) minmax(600px, 1fr); gap: clamp(42px, 6vw, 100px); align-items: center; min-height: calc(100svh - 150px); }
+.itemsDiscoveryIntro { position: sticky; top: 122px; align-self: start; padding-top: 36px; }
+.itemsFreshBadge { color: #062a1a; background: #a1f4bf; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.itemsDiscoveryIntro h1 { max-width: 10ch; margin: 22px 0 20px; color: #f3fff7; font-family: "Space Grotesk", sans-serif; font-size: clamp(3.5rem, 5.5vw, 5.2rem); line-height: .91; letter-spacing: -.07em; }
+.itemsDiscoveryLead { max-width: 43ch; color: #9ab3ad; font-size: 1.08rem; line-height: 1.75; }
+.itemsFilterChips { display: flex; gap: 8px; margin-top: 34px; overflow-x: auto; scrollbar-width: none; }
+.itemsFilterChips::-webkit-scrollbar { display: none; }
+.itemsFilterChips button { flex: 0 0 auto; border: 1px solid rgba(188, 240, 208, .16); border-radius: 999px; padding: 11px 18px; color: #b3c8c2; background: rgba(255,255,255,.045); font: inherit; font-weight: 800; cursor: pointer; transition: .2s ease; }
+.itemsFilterChips button:hover { border-color: rgba(161,244,191,.5); color: #effbef; }
+.itemsFilterChips button.is-active { border-color: #a1f4bf; color: #062a1a; background: #a1f4bf; }
+.itemsUtilityFilters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.itemsUtilityFilters button { display: inline-flex; align-items: center; gap: 8px; border: 0; padding: 8px 0; color: #b3c8c2; background: transparent; font: inherit; font-size: .9rem; cursor: pointer; }
+.itemsUtilityFilters button + button { padding-inline-start: 16px; border-inline-start: 1px solid rgba(188,240,208,.16); }
+.itemsUtilityFilters svg { color: #72df9c; }
+.itemsSwipeHelp { margin-top: 58px; padding-inline-start: 18px; border-inline-start: 2px solid #72df9c; color: #9ab3ad; }
+.itemsHelpLabel { color: #72df9c; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.itemsSwipeHelp p { margin: 8px 0 18px; font-size: .94rem; }
+.itemsSwipeHelp > div { display: flex; flex-wrap: wrap; gap: 20px; color: #e9fff1; font-size: .88rem; font-weight: 700; }
+.itemsSwipeHelp span { display: inline-flex; align-items: center; gap: 7px; }
+.itemsDiscoveryDeck { width: min(100%, 650px); justify-self: center; }
+.itemsDeckMeta { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 14px; color: #8aa59e; font-size: .8rem; font-weight: 800; letter-spacing: .12em; }
+.itemsDragHint { display: inline-flex; align-items: center; gap: 7px; color: #bdeaca; font-weight: 700; letter-spacing: 0; transition: opacity .25s ease; }
+.itemsDeck { position: relative; width: min(100%, 600px); height: clamp(650px, 72vh, 760px); margin: auto; touch-action: pan-y; user-select: none; }
+.itemsDeckCard { position: absolute; inset: 0; transform-origin: 50% 92%; will-change: transform; }
+.itemsDeckCard.is-front { z-index: 3; cursor: grab; }
+.itemsDeckCard.is-front:active { cursor: grabbing; }
+.itemsListingCard { height: 100%; overflow: hidden; border: 1px solid rgba(196, 255, 219, .14); border-radius: 32px; background: #102b28; box-shadow: 0 30px 80px rgba(0,0,0,.32), 0 0 0 1px rgba(161,244,191,.04); }
+.itemsListingMedia { position: relative; height: 55%; min-height: 340px; overflow: hidden; background: #183934; }
+.itemsListingMedia img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.itemsListingPlaceholder { display: grid; place-items: center; height: 100%; color: #72df9c; background: radial-gradient(circle, #225d4d, #122c2c); }
+.itemsMediaShade { position: absolute; inset: 35% 0 0; background: linear-gradient(180deg, transparent, rgba(7,25,35,.7)); pointer-events: none; }
+.itemsMediaBadges { position: absolute; top: 24px; inset-inline: 24px; display: flex; gap: 8px; }
+.itemsMediaBadges .mantine-Badge-root { color: #062a1a; background: #a1f4bf; }
+.itemsMediaBadges .itemsStatusBadge { color: #effbef; background: rgba(7,25,35,.66); backdrop-filter: blur(10px); }
+.itemsListingBody { display: flex; flex-direction: column; height: 45%; padding: 26px 30px 28px; }
+.itemsListingHeading { display: flex; justify-content: space-between; gap: 20px; }
+.itemsListingHeading h2 { margin: 0 0 8px; color: #f3fff7; font-size: clamp(1.65rem, 3vw, 2.15rem); letter-spacing: -.04em; }
+.itemsListingHeading p { max-width: 35ch; color: #a6bbb4; line-height: 1.55; }
+.itemsPrice { flex: 0 0 auto; display: flex; align-items: center; gap: 7px; align-self: start; color: #a1f4bf; font-size: 1.1rem; white-space: nowrap; }
+.itemsListingMeta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: auto; color: #9ab3ad; font-size: .83rem; }
+.itemsListingMeta span { display: inline-flex; align-items: center; gap: 6px; }
+.itemsListingMeta svg { color: #72df9c; }
+.itemsOpenButton { width: 100%; margin-top: 18px; color: #062a1a; background: #a1f4bf; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+.itemsOpenButton:hover { color: #062a1a; background: #c3ffd4; transform: translateY(-2px); }
+.itemsIntent { position: absolute; top: 34px; z-index: 5; display: flex; align-items: center; gap: 9px; padding: 13px 18px; border: 2px solid currentColor; border-radius: 14px; font-size: 1.05rem; font-weight: 800; pointer-events: none; }
+.itemsIntentOffer { inset-inline-start: 28px; color: #062a1a; background: #a1f4bf; transform: rotate(-8deg); }
+.itemsIntentSkip { inset-inline-end: 28px; color: #ffd9df; background: #9c3045; transform: rotate(8deg); }
+.itemsDeckActions { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+.itemsDeckActions button, .itemsCenterAction { min-height: 50px; border-radius: 999px; padding: 0 18px; font: inherit; font-weight: 800; cursor: pointer; }
+.itemsDeckActions button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(196,255,219,.18); color: #d9f9e4; background: rgba(255,255,255,.06); }
+.itemsDeckActions button:hover { background: rgba(255,255,255,.12); }
+.itemsDeckActions .itemsOfferAction { color: #062a1a; border-color: #a1f4bf; background: #a1f4bf; }
+.itemsCenterAction { color: #d9f9e4; background: #1d413c; }
+.itemsCenterAction:hover { color: #fff; background: #28574d; }
+.itemsEmptyState { min-height: 520px; padding: 42px 24px; text-align: center; border: 1px solid rgba(196,255,219,.14); border-radius: 32px; background: #102b28; }
+.itemsEmptyIcon { display: grid; place-items: center; width: 68px; height: 68px; margin-bottom: 18px; border-radius: 22px; color: #062a1a; background: #a1f4bf; }
+.itemsEmptyState h2 { color: #f3fff7; }
+.itemsEmptyState p { margin: 8px 0 22px; color: #a6bbb4; }
+.itemsEmptyState button { color: #062a1a; background: #a1f4bf; }
+.itemsDiscoverySkeleton { width: min(100%, 600px); margin: 40px auto; }
+.itemsDiscoverySkeleton .mantine-Skeleton-root { background: rgba(255,255,255,.1); }
+
+@media (max-width: 1100px) { .itemsDiscoveryPage { padding-inline: 24px; } .itemsDiscoveryLayout { grid-template-columns: 1fr; gap: 24px; min-height: 0; } .itemsDiscoveryIntro { position: static; padding-top: 0; } .itemsDiscoveryIntro h1 { font-size: clamp(3rem, 9vw, 4.8rem); } .itemsDiscoveryLead { max-width: 55ch; } .itemsSwipeHelp { margin-top: 26px; } .itemsDiscoveryDeck { width: min(100%, 600px); } }
+@media (max-width: 600px) { .itemsDiscoveryPage { min-height: 0; padding: 30px 16px 64px; } .itemsDiscoveryInner { min-height: 0; } .itemsDiscoveryIntro h1 { margin-top: 18px; font-size: clamp(2.7rem, 14vw, 4rem); } .itemsDiscoveryLead { font-size: .96rem; } .itemsFilterChips { margin-top: 24px; margin-inline: -2px; } .itemsSwipeHelp { display: none; } .itemsDeck { height: min(690px, calc(100vw * 1.45)); min-height: 510px; } .itemsListingMedia { min-height: 0; } .itemsListingBody { padding: 20px; } .itemsListingHeading { display: block; } .itemsPrice { margin-top: 14px; } .itemsListingMeta { margin-top: 18px; } .itemsDeckActions { gap: 7px; margin-top: 16px; } .itemsDeckActions button, .itemsCenterAction { min-height: 44px; padding: 0 11px; font-size: .79rem; } }
+
+/* Keep /items in sync with the home screen's dark theme palette. */
+:root[data-theme="dark"] .itemsDiscoveryPage { background: #061F33; color: #F7FAF8; }
+:root[data-theme="dark"] .itemsDiscoveryGlow { background: radial-gradient(circle, rgba(0,184,117,.2), transparent 66%); }
+:root[data-theme="dark"] .itemsDiscoveryGrid { background-image: linear-gradient(rgba(117,229,180,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(117,229,180,.08) 1px, transparent 1px); }
+:root[data-theme="dark"] .itemsDiscoveryIntro h1,
+:root[data-theme="dark"] .itemsListingHeading h2,
+:root[data-theme="dark"] .itemsEmptyState h2 { color: #F7FAF8; }
+:root[data-theme="dark"] .itemsDiscoveryLead,
+:root[data-theme="dark"] .itemsListingHeading p,
+:root[data-theme="dark"] .itemsListingMeta,
+:root[data-theme="dark"] .itemsDeckMeta,
+:root[data-theme="dark"] .itemsDragHint,
+:root[data-theme="dark"] .itemsEmptyState p { color: rgba(247,250,248,.72); }
+:root[data-theme="dark"] .itemsFreshBadge,
+:root[data-theme="dark"] .itemsFilterChips button.is-active,
+:root[data-theme="dark"] .itemsListingCard .mantine-Badge-root,
+:root[data-theme="dark"] .itemsOpenButton,
+:root[data-theme="dark"] .itemsDeckActions .itemsOfferAction,
+:root[data-theme="dark"] .itemsEmptyState button { color: #061F33; background: #00B875; }
+:root[data-theme="dark"] .itemsUtilityFilters button,
+:root[data-theme="dark"] .itemsFilterChips button,
+:root[data-theme="dark"] .itemsDeckActions button,
+:root[data-theme="dark"] .itemsCenterAction { color: rgba(247,250,248,.86); }
+:root[data-theme="dark"] .itemsUtilityFilters svg,
+:root[data-theme="dark"] .itemsPrice,
+:root[data-theme="dark"] .itemsListingMeta svg,
+:root[data-theme="dark"] .itemsSwipeHelp,
+:root[data-theme="dark"] .itemsHelpLabel { color: #75E5B4; }
+:root[data-theme="dark"] .itemsFilterChips button,
+:root[data-theme="dark"] .itemsDeckActions button { border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.06); }
+:root[data-theme="dark"] .itemsFilterChips button.is-active,
+:root[data-theme="dark"] .itemsDeckActions .itemsOfferAction { border-color: #00B875; background: #00B875; }
+:root[data-theme="dark"] .itemsListingCard,
+:root[data-theme="dark"] .itemsEmptyState { border-color: rgba(255,255,255,.1); background: #0A3447; }
+:root[data-theme="dark"] .itemsListingMedia { background: #0D423A; }
+:root[data-theme="dark"] .itemsListingPlaceholder { color: #75E5B4; background: #0D423A; }
+:root[data-theme="dark"] .itemsStatusBadge { color: #F7FAF8 !important; background: rgba(6,31,51,.72) !important; }
+:root[data-theme="dark"] .itemsCenterAction { background: #0D423A; }
+:root[data-theme="dark"] .itemsCenterAction:hover { background: #15536a; }
+:root[data-theme="dark"] .itemsIntentOffer { color: #061F33; background: #00B875; }
+
 :root[data-theme="dark"] {
   --careem-soft-accent-bg: rgba(34, 195, 106, 0.18);
   --careem-soft-accent-fg: #9cf5bf;
@@ -695,6 +806,39 @@
   background:
     radial-gradient(circle at top right, rgba(34, 195, 106, 0.14), transparent 30%),
     linear-gradient(180deg, rgba(10, 19, 14, 0.98) 0%, rgba(11, 20, 15, 0.96) 100%);
+}
+
+:root[data-theme="dark"] .careemInfoPage {
+  color: #f7faf8;
+}
+
+:root[data-theme="dark"] .careemInfoPage .careemHeroBlock,
+:root[data-theme="dark"] .careemInfoPage .careemSurfaceCard {
+  background: rgba(10, 52, 71, 0.88);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+:root[data-theme="dark"] .careemInfoPage .careemHeroBlock {
+  background:
+    radial-gradient(circle at top right, rgba(0, 196, 122, 0.2), transparent 32%),
+    linear-gradient(135deg, #062a44 0%, #0a3447 100%);
+}
+
+:root[data-theme="dark"] .careemInfoPage .mantine-Title-root,
+:root[data-theme="dark"] .careemInfoPage .mantine-List-item,
+:root[data-theme="dark"] .careemInfoPage .mantine-Anchor-root {
+  color: #f7faf8;
+}
+
+:root[data-theme="dark"] .careemInfoPage .careemSectionText,
+:root[data-theme="dark"] .careemInfoPage .careemHeroText {
+  color: rgba(247, 250, 248, 0.72);
+}
+
+:root[data-theme="dark"] .careemInfoPage .careemSurfaceCard .mantine-ThemeIcon-root {
+  background: rgba(0, 196, 122, 0.16);
+  color: #75e5b4;
 }
 
 :root[data-theme="dark"] .careemHeroText,

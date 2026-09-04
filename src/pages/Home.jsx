@@ -72,7 +72,7 @@ function SectionHeading({ badge, title, text, centered = false }) {
   );
 }
 
-function SwipeCards({ cards, activeIndex, onSwipe, status, result, onContinue, t }) {
+export function SwipeCards({ cards, activeIndex, onSwipe, status, result, onContinue, t }) {
   const cardRefs = useRef([]);
   const dragRef = useRef({ startX: 0, pointerId: null });
 

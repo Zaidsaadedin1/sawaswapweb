@@ -32,7 +32,7 @@ export default function Support() {
   ];
 
   return (
-    <main className="careemPageWrap">
+    <main className="careemPageWrap careemInfoPage">
       <Container size="xl">
         <Stack gap="xl" className="careemPageStack">
           <HeroBlock

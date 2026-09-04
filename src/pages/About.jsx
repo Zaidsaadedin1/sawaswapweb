@@ -10,7 +10,7 @@ export default function About() {
   const items = t("about.whatItems", { returnObjects: true });
 
   return (
-    <main className="careemPageWrap">
+    <main className="careemPageWrap careemInfoPage">
       <Container size="xl">
         <Stack gap="xl" className="careemPageStack">
           <HeroBlock
