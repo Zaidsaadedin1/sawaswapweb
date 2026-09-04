@@ -12,7 +12,6 @@ import {
   Group,
   Paper,
   Stack,
-  Text,
 } from "@mantine/core";
 import { Globe2, MoonStar, SunMedium } from "lucide-react";
 import logo from "../assets/logo-transparent.png";

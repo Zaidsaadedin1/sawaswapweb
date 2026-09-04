@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, Container, List, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Button, Container, List, SimpleGrid, Stack, Text, ThemeIcon } from "@mantine/core";
 import { Mail, ShieldCheck, Trash2 } from "lucide-react";
 import { HeroBlock, SectionHeader, SurfaceCard } from "../components/site/PublicPrimitives";
 

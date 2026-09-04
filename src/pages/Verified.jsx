@@ -15,7 +15,6 @@ import {
   CircleAlert,
   KeyRound,
   LoaderCircle,
-  ShieldCheck,
 } from "lucide-react";
 import { getSupabaseConfig } from "../lib/supabase";
 import { isArabicLanguage } from "../lib/isArabicLanguage";
