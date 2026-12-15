@@ -1,3 +1,4 @@
+import { Box as LayoutBox } from "@mantine/core";
 import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Group, Stack } from "@mantine/core";
@@ -38,15 +39,14 @@ export default function InstallApp() {
       title={t("installApp.title")}
       text={t(`installApp.states.${redirectState}`)}
     >
-      {redirectUrl ? <div className="careemPillNote">{t("installApp.redirecting")}</div> : null}
+      {redirectUrl ? <LayoutBox>{t("installApp.redirecting")}</LayoutBox> : null}
 
-      <Group justify="center" gap="sm" wrap="wrap" className="careemResponsiveActions">
+      <Group justify="center" gap="sm" wrap="wrap">
         <Button
           component="a"
           href={redirectUrl || IOS_APP_URL}
           target="_self"
           radius="xl"
-          className="careemPrimaryButton"
           leftSection={<ExternalLink size={16} />}
         >
           {redirectUrl ? t("installApp.openDetectedStore") : t("installApp.openAppStore")}
@@ -57,7 +57,7 @@ export default function InstallApp() {
           target="_self"
           radius="xl"
           variant="light"
-          color="green"
+          color="teal"
           leftSection={<Download size={16} />}
         >
           {t("installApp.openPlayStore")}

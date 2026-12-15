@@ -1,3 +1,4 @@
+import { Box as LayoutBox } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
@@ -58,23 +59,23 @@ export default function ItemDownload() {
 
   if (loading) {
     return (
-      <main className="careemPageWrap">
-        <Container size="xl" className="careemStatusShell">
+      <LayoutBox component="main" py="xl">
+        <Container size="lg">
           <SurfaceCard>
             <Group justify="center" gap="sm">
-              <Loader color="green" />
-              <Text className="careemSectionText">{t("itemDownload.loading")}</Text>
+              <Loader color="teal" />
+              <Text>{t("itemDownload.loading")}</Text>
             </Group>
           </SurfaceCard>
         </Container>
-      </main>
+      </LayoutBox>
     );
   }
 
   if (!isConfigured || error || !item) {
     return (
-      <main className="careemPageWrap">
-        <Container size="md" className="careemStatusShell">
+      <LayoutBox component="main" py="xl">
+        <Container size="md">
           <Alert
             radius="xl"
             color={!isConfigured ? "yellow" : "red"}
@@ -83,26 +84,25 @@ export default function ItemDownload() {
           >
             {error || (!isConfigured ? t("itemDownload.notConfigured") : t("itemDownload.notFound"))}
             <Group mt="md">
-              <Button component={Link} to="/items" radius="xl" variant="light" color="green">
+              <Button component={Link} to="/items" radius="xl" variant="light" color="teal">
                 {t("itemDownload.backToItems")}
               </Button>
             </Group>
           </Alert>
         </Container>
-      </main>
+      </LayoutBox>
     );
   }
 
   return (
-    <main className="careemPageWrap">
-      <Container size="xl">
-        <Stack gap="xl" className="careemPageStack">
+    <LayoutBox component="main" py="xl">
+      <Container size="lg">
+        <Stack gap="xl">
           <Group>
             <Button
               component={Link}
               to="/items"
               variant="subtle"
-              className="careemBackButton"
               leftSection={<ArrowLeft size={16} />}
             >
               {t("itemDownload.backToItems")}
@@ -116,7 +116,7 @@ export default function ItemDownload() {
             sideContent={
               <SurfaceCard>
                 <Stack gap="md">
-                  <Text className="careemPillNote">
+                  <Text>
                     {isArabic ? t("itemDownload.androidTitle") : t("itemDownload.iosTitle")}
                   </Text>
                   <StoreCards />
@@ -133,13 +133,12 @@ export default function ItemDownload() {
             <Grid.Col span={{ base: 12, lg: 6 }}>
               <SurfaceCard>
                 <Stack gap="lg">
-                  <Text className="careemSectionText">{t("itemDownload.text")}</Text>
+                  <Text>{t("itemDownload.text")}</Text>
 
                   <Button
                     component="a"
                     href={IOS_APP_URL || "#"}
                     radius="xl"
-                    className="careemPrimaryButton"
                     leftSection={<Smartphone size={16} />}
                     onClick={(event) => handleStoreClick(IOS_APP_URL, event)}
                   >
@@ -151,7 +150,7 @@ export default function ItemDownload() {
                     href={ANDROID_APP_URL || "#"}
                     radius="xl"
                     variant="light"
-                    color="green"
+                    color="teal"
                     leftSection={<Download size={16} />}
                     onClick={(event) => handleStoreClick(ANDROID_APP_URL, event)}
                   >
@@ -163,6 +162,6 @@ export default function ItemDownload() {
           </Grid>
         </Stack>
       </Container>
-    </main>
+    </LayoutBox>
   );
 }

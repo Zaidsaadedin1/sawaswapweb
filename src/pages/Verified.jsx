@@ -116,14 +116,14 @@ export default function Verified() {
       >
         {status === "success" ? (
           <Stack w="100%" gap="md">
-            <Alert color="green" radius="xl" icon={<CheckCircle2 size={18} />}>
+            <Alert color="teal" radius="xl" icon={<CheckCircle2 size={18} />}>
               {t("passwordReset.success")}
             </Alert>
             <Group justify="center">
-              <Button component={Link} to="/" radius="xl" className="careemPrimaryButton" rightSection={directionalArrow}>
+              <Button component={Link} to="/" radius="xl" rightSection={directionalArrow}>
                 {t("passwordReset.home")}
               </Button>
-              <Button component={Link} to="/support" radius="xl" variant="light" color="green">
+              <Button component={Link} to="/support" radius="xl" variant="light" color="teal">
                 {t("passwordReset.support")}
               </Button>
             </Group>
@@ -156,17 +156,17 @@ export default function Verified() {
             />
 
             <Group justify="center">
-              <Button type="submit" radius="xl" className="careemPrimaryButton" disabled={status === "loading"}>
+              <Button type="submit" radius="xl" disabled={status === "loading"}>
                 {status === "loading" ? (
                   <>
-                    <LoaderCircle size={16} className="spin" />
+                    <LoaderCircle size={16} />
                     {t("passwordReset.submitting")}
                   </>
                 ) : (
                   t("passwordReset.submit")
                 )}
               </Button>
-              <Button component={Link} to="/support" radius="xl" variant="light" color="green">
+              <Button component={Link} to="/support" radius="xl" variant="light" color="teal">
                 {t("passwordReset.support")}
               </Button>
             </Group>
@@ -184,10 +184,10 @@ export default function Verified() {
       text={t("verified.text")}
     >
       <Group justify="center">
-        <Button component={Link} to="/" radius="xl" className="careemPrimaryButton" rightSection={directionalArrow}>
+        <Button component={Link} to="/" radius="xl" rightSection={directionalArrow}>
           {t("verified.home")}
         </Button>
-        <Button component={Link} to="/support" radius="xl" variant="light" color="green">
+        <Button component={Link} to="/support" radius="xl" variant="light" color="teal">
           {t("verified.support")}
         </Button>
       </Group>

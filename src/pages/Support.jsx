@@ -1,3 +1,4 @@
+import { Box as LayoutBox } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Anchor, Button, Container, Group, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
@@ -32,9 +33,9 @@ export default function Support() {
   ];
 
   return (
-    <main className="careemPageWrap careemInfoPage">
-      <Container size="xl">
-        <Stack gap="xl" className="careemPageStack">
+    <LayoutBox component="main" py="xl">
+      <Container size="lg">
+        <Stack gap="xl">
           <HeroBlock
             eyebrow={t("support.badge")}
             title={t("support.title")}
@@ -44,7 +45,6 @@ export default function Support() {
                 component="a"
                 href={`mailto:${t("support.email")}`}
                 radius="xl"
-                className="careemPrimaryButton"
               >
                 {t("support.email")}
               </Button>
@@ -52,11 +52,11 @@ export default function Support() {
             sideContent={
               <SurfaceCard>
                 <Stack gap="md">
-                  <Title order={3} className="careemMiniTitle">
+                  <Title order={3}>
                     {t("support.deleteAccountLink")}
                   </Title>
-                  <Text className="careemSectionText">{t("support.noreply")}</Text>
-                  <Button component={Link} to="/delete-account" radius="xl" variant="light" color="green">
+                  <Text>{t("support.noreply")}</Text>
+                  <Button component={Link} to="/delete-account" radius="xl" variant="light" color="teal">
                     {t("support.deleteAccountLink")}
                   </Button>
                 </Stack>
@@ -64,7 +64,7 @@ export default function Support() {
             }
           />
 
-          <div>
+          <LayoutBox>
             <SectionHeader
               eyebrow={t("support.badge")}
               title={t("support.title")}
@@ -75,15 +75,15 @@ export default function Support() {
                 const Icon = cards[index] || Mail;
 
                 return (
-                  <SurfaceCard key={card.title} className="careemContactCard">
+                  <SurfaceCard key={card.title}>
                     <Stack gap="md">
-                      <ThemeIcon size={52} radius="xl" color="green" variant="light">
+                      <ThemeIcon size={52} radius="xl" color="teal" variant="light">
                         <Icon size={22} />
                       </ThemeIcon>
-                      <Title order={3} className="careemMiniTitle">
+                      <Title order={3}>
                         {card.title}
                       </Title>
-                      <Text className="careemSectionText">{card.text}</Text>
+                      <Text>{card.text}</Text>
                       {card.internal ? (
                         <Anchor component={Link} to={card.href} fw={700}>
                           {card.action}
@@ -98,15 +98,15 @@ export default function Support() {
                 );
               })}
             </SimpleGrid>
-          </div>
+          </LayoutBox>
 
           <SurfaceCard tone="dark">
-            <Group justify="space-between" align="flex-end" gap="lg" className="careemResponsiveSplit">
+            <Group justify="space-between" align="flex-end" gap="lg">
               <Stack gap="sm">
-                <Title order={2} className="careemSectionTitle">
+                <Title order={2}>
                   {t("support.ctaTitle")}
                 </Title>
-                <Text className="careemSectionText">
+                <Text>
                   {t("support.ctaText")}
                 </Text>
               </Stack>
@@ -114,7 +114,6 @@ export default function Support() {
                 component="a"
                 href={`mailto:${t("support.email")}`}
                 radius="xl"
-                className="careemPrimaryButton"
               >
                 {t("support.ctaButton")}
               </Button>
@@ -122,6 +121,6 @@ export default function Support() {
           </SurfaceCard>
         </Stack>
       </Container>
-    </main>
+    </LayoutBox>
   );
 }

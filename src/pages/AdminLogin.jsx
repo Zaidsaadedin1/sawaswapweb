@@ -1,3 +1,4 @@
+import { Alert, Button, PasswordInput, Stack, TextInput, Title, Text, Paper, Container } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { Shield, ShieldAlert } from "lucide-react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
@@ -14,7 +15,7 @@ export default function AdminLogin() {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const redirectTo = location.state?.from?.pathname || "/admin/dashboard";
+  const redirectTo = location.state?.from ? location.state.from.pathname + location.state.from.search + location.state.from.hash : "/admin/dashboard";
 
   useEffect(() => {
     document.title = `${t("admin.login.pageTitle")} | SawaSwap`;
@@ -28,16 +29,16 @@ export default function AdminLogin() {
 
   if (!supabase) {
     return (
-      <main className="adminShell">
-        <section className="adminAuthCard">
-          <div className="adminAuthBadge">
+      <Container component="main" size="xs" py={64}>
+        <Paper withBorder p="xl"><Stack>
+          <Stack gap="xs" c="teal.7">
             <ShieldAlert size={16} />
             {t("admin.login.missingConfigBadge")}
-          </div>
-          <h1>{t("admin.login.missingConfigTitle")}</h1>
-          <p>{t("admin.login.missingConfigText")}</p>
-        </section>
-      </main>
+          </Stack>
+          <Title>{t("admin.login.missingConfigTitle")}</Title>
+          <Text>{t("admin.login.missingConfigText")}</Text>
+        </Stack></Paper>
+      </Container>
     );
   }
 
@@ -65,22 +66,20 @@ export default function AdminLogin() {
   }
 
   return (
-    <main className="adminShell">
-      <section className="adminAuthCard">
-        <div className="adminAuthBadge">
+    <Container component="main" size="xs" py={64}>
+      <Paper withBorder p="xl"><Stack>
+        <Stack gap="xs" c="teal.7">
           <Shield size={16} />
           {t("admin.login.restrictedBadge")}
-        </div>
+        </Stack>
 
-        <h1>{t("admin.login.title")}</h1>
+        <Title>{t("admin.login.title")}</Title>
 
-        {authError ? <div className="adminAlert adminAlertError">{authError}</div> : null}
-        {error ? <div className="adminAlert adminAlertError">{error}</div> : null}
+        {authError ? <Alert color="red">{authError}</Alert> : null}
+        {error ? <Alert color="red">{error}</Alert> : null}
 
-        <form className="adminAuthForm" onSubmit={handleSubmit}>
-          <label className="adminField">
-            <span>{t("admin.fields.email")}</span>
-            <input
+        <Stack component="form" onSubmit={handleSubmit}>
+          <TextInput label={t("admin.fields.email")}
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -88,29 +87,26 @@ export default function AdminLogin() {
               autoComplete="email"
               required
             />
-          </label>
+          
 
-          <label className="adminField">
-            <span>{t("admin.fields.password")}</span>
-            <input
-              type="password"
+          <PasswordInput label={t("admin.fields.password")}
+              
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder={t("admin.login.passwordPlaceholder")}
               autoComplete="current-password"
               required
             />
-          </label>
+          
 
-          <button
-            className="adminPrimaryBtn"
+          <Button
             type="submit"
             disabled={isSubmitting}
           >
             {isSubmitting ? t("admin.login.signingIn") : t("admin.login.submit")}
-          </button>
-        </form>
-      </section>
-    </main>
+          </Button>
+        </Stack>
+      </Stack></Paper>
+    </Container>
   );
 }

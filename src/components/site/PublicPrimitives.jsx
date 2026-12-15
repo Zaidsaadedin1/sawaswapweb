@@ -1,3 +1,4 @@
+import { Box as LayoutBox } from "@mantine/core";
 import {
   Badge,
   Button,
@@ -14,17 +15,15 @@ import { Download, Smartphone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ANDROID_APP_URL, IOS_APP_URL } from "../../lib/appStores";
 
-function joinClassNames(...values) {
-  return values.filter(Boolean).join(" ");
-}
 
-export function SurfaceCard({ children, className, tone = "light", ...props }) {
+export function SurfaceCard({ children, tone = "light", ...props }) {
   return (
     <Paper
       withBorder
-      radius="32"
+      radius="lg"
       p="xl"
-      className={joinClassNames("careemSurfaceCard", `careemSurfaceCard--${tone}`, className)}
+      bg={tone === "dark" ? "#123e36" : undefined}
+      c={tone === "dark" ? "white" : undefined}
       {...props}
     >
       {children}
@@ -32,22 +31,22 @@ export function SurfaceCard({ children, className, tone = "light", ...props }) {
   );
 }
 
-export function SectionHeader({ eyebrow, title, text, align = "start", className }) {
+export function SectionHeader({ eyebrow, title, text, align = "start" }) {
   return (
     <Stack
       gap="sm"
       align={align}
-      className={joinClassNames("careemSectionHeader", className)}
+
     >
       {eyebrow ? (
-        <Badge radius="xl" variant="light" className="careemEyebrowBadge">
+        <Badge radius="xl" variant="light">
           {eyebrow}
         </Badge>
       ) : null}
-      <Title order={2} className="careemSectionTitle">
+      <Title order={2}>
         {title}
       </Title>
-      {text ? <Text className="careemSectionText">{text}</Text> : null}
+      {text ? <Text>{text}</Text> : null}
     </Stack>
   );
 }
@@ -59,29 +58,28 @@ export function HeroBlock({
   actions,
   sideContent,
   tone = "light",
-  className,
 }) {
   return (
     <SurfaceCard
-      className={joinClassNames("careemHeroBlock", className)}
+
       tone={tone}
       p={{ base: "xl", md: "3rem" }}
-      radius="40"
+      radius="lg"
     >
       <Grid gutter={{ base: "xl", md: 48 }} align="center">
         <Grid.Col span={{ base: 12, lg: sideContent ? 7 : 12 }}>
-          <Stack gap="lg" align="flex-start" className="careemHeroCopy">
+          <Stack gap="lg" align="flex-start">
             {eyebrow ? (
-              <Badge radius="xl" variant="light" className="careemHeroBadge">
+              <Badge radius="xl" variant="light">
                 {eyebrow}
               </Badge>
             ) : null}
-            <Title order={1} className="careemHeroTitle">
+            <Title order={1}>
               {title}
             </Title>
-            <Text className="careemHeroText">{description}</Text>
+            <Text>{description}</Text>
             {actions ? (
-              <Group gap="sm" wrap="wrap" className="careemHeroActions">
+              <Group gap="sm" wrap="wrap">
                 {actions}
               </Group>
             ) : null}
@@ -90,7 +88,7 @@ export function HeroBlock({
 
         {sideContent ? (
           <Grid.Col span={{ base: 12, lg: 5 }}>
-            <div className="careemHeroSide">{sideContent}</div>
+            <LayoutBox>{sideContent}</LayoutBox>
           </Grid.Col>
         ) : null}
       </Grid>
@@ -98,25 +96,19 @@ export function HeroBlock({
   );
 }
 
-export function StoreButtons({ className, fullWidth = false }) {
+export function StoreButtons() {
   const { t } = useTranslation();
 
   return (
     <Group
       gap="sm"
       wrap="wrap"
-      className={joinClassNames(
-        "careemStoreButtons",
-        fullWidth ? "careemStoreButtons--stacked" : "",
-        className,
-      )}
     >
       <Button
         component="a"
         href={IOS_APP_URL}
         radius="xl"
         size="md"
-        className="careemPrimaryButton"
         leftSection={<Smartphone size={16} />}
       >
         {t("itemDownload.iosTitle")}
@@ -127,8 +119,7 @@ export function StoreButtons({ className, fullWidth = false }) {
         radius="xl"
         size="md"
         variant="light"
-        color="green"
-        className="careemSecondaryButton"
+        color="teal"
         leftSection={<Download size={16} />}
       >
         {t("itemDownload.androidTitle")}
@@ -162,19 +153,18 @@ export function StoreCards() {
           key={card.title}
           component="a"
           href={card.href}
-          radius="28"
+          radius="lg"
           p="lg"
           withBorder
-          className="careemStoreCard"
         >
           <Stack gap="sm">
-            <ThemeIcon size={46} radius="xl" variant="light" color="green">
+            <ThemeIcon size={46} radius="xl" variant="light" color="teal">
               {card.icon}
             </ThemeIcon>
-            <Title order={3} className="careemMiniTitle">
+            <Title order={3}>
               {card.title}
             </Title>
-            <Text className="careemSectionText">{card.text}</Text>
+            <Text>{card.text}</Text>
           </Stack>
         </Paper>
       ))}

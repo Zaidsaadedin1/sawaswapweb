@@ -1,30 +1,30 @@
+import { Box as LayoutBox } from "@mantine/core";
 import { Container, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 
-export default function StatusPage({ icon, eyebrow, title, text, children, className }) {
+export default function StatusPage({ icon, eyebrow, title, text, children }) {
   return (
-    <main className="careemPageWrap">
-      <Container size="md" className="careemStatusShell">
+    <LayoutBox component="main" py="xl">
+      <Container size="md">
         <Paper
           withBorder
-          radius="40"
+          radius="lg"
           p={{ base: "xl", md: "2.5rem" }}
-          className={`careemSurfaceCard careemCenteredCard ${className || ""}`.trim()}
         >
           <Stack gap="lg" align="center">
-            <ThemeIcon size={70} radius="xl" color="green" variant="light">
+            <ThemeIcon size={70} radius="xl" color="teal" variant="light">
               {icon}
             </ThemeIcon>
-            <Text className="careemPillNote">{eyebrow}</Text>
-            <Title order={1} ta="center" className="careemSectionTitle">
+            <Text>{eyebrow}</Text>
+            <Title order={1} ta="center">
               {title}
             </Title>
-            <Text className="careemSectionText" ta="center">
+            <Text ta="center">
               {text}
             </Text>
             {children}
           </Stack>
         </Paper>
       </Container>
-    </main>
+    </LayoutBox>
   );
 }

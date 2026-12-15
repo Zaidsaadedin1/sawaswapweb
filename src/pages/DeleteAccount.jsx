@@ -1,3 +1,4 @@
+import { Box as LayoutBox } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Button, Container, List, SimpleGrid, Stack, Text, ThemeIcon } from "@mantine/core";
 import { Mail, ShieldCheck, Trash2 } from "lucide-react";
@@ -8,9 +9,9 @@ export default function DeleteAccount() {
   const items = t("deleteAccount.items", { returnObjects: true });
 
   return (
-    <main className="careemPageWrap">
-      <Container size="xl">
-        <Stack gap="xl" className="careemPageStack">
+    <LayoutBox component="main" py="xl">
+      <Container size="lg">
+        <Stack gap="xl">
           <HeroBlock
             eyebrow={t("deleteAccount.badge")}
             title={t("deleteAccount.title")}
@@ -20,7 +21,6 @@ export default function DeleteAccount() {
                 component="a"
                 href="mailto:support@sawaswap.com?subject=Delete%20my%20SawaSwap%20account"
                 radius="xl"
-                className="careemPrimaryButton"
                 leftSection={<Mail size={16} />}
               >
                 support@sawaswap.com
@@ -29,10 +29,10 @@ export default function DeleteAccount() {
             sideContent={
               <SurfaceCard>
                 <Stack gap="md">
-                  <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                  <ThemeIcon size={56} radius="xl" color="teal" variant="light">
                     <Trash2 size={24} />
                   </ThemeIcon>
-                  <Text className="careemSectionText">{t("deleteAccount.inAppOption")}</Text>
+                  <Text>{t("deleteAccount.inAppOption")}</Text>
                 </Stack>
               </SurfaceCard>
             }
@@ -46,7 +46,7 @@ export default function DeleteAccount() {
                   title={t("deleteAccount.subjectValue")}
                   text={t("deleteAccount.emailInstruction")}
                 />
-                <Text className="careemPillNote">{t("deleteAccount.includeValue")}</Text>
+                <Text>{t("deleteAccount.includeValue")}</Text>
               </Stack>
             </SurfaceCard>
 
@@ -71,11 +71,10 @@ export default function DeleteAccount() {
               mt="xl"
               spacing="sm"
               icon={
-                <ThemeIcon size={24} radius="xl" color="green" variant="light">
+                <ThemeIcon size={24} radius="xl" color="teal" variant="light">
                   <ShieldCheck size={14} />
                 </ThemeIcon>
               }
-              className="careemDeleteList"
             >
               {items.map((item) => (
                 <List.Item key={item}>{item}</List.Item>
@@ -84,6 +83,6 @@ export default function DeleteAccount() {
           </SurfaceCard>
         </Stack>
       </Container>
-    </main>
+    </LayoutBox>
   );
 }

@@ -1,3 +1,4 @@
+import { Box as LayoutBox } from "@mantine/core";
 import {
   Badge,
   Button,
@@ -26,26 +27,25 @@ export default function PublicItemCard({ item, t, href, compact = false, showAct
 
   return (
     <Card
-      radius="32"
+      radius="lg"
       padding={compact ? "lg" : "xl"}
-      className="careemItemCard"
       withBorder
     >
-      <Card.Section className="careemItemCardMedia">
+      <Card.Section>
         {item.image_url ? (
           <Image src={item.image_url} alt={item.title} h={compact ? 220 : 260} fit="cover" />
         ) : (
-          <div className="careemItemPlaceholder">
-            <ThemeIcon size={54} radius="xl" variant="light" color="green">
+          <LayoutBox>
+            <ThemeIcon size={54} radius="xl" variant="light" color="teal">
               <Sparkles size={22} />
             </ThemeIcon>
-          </div>
+          </LayoutBox>
         )}
       </Card.Section>
 
       <Stack gap="md" mt="lg">
         <Group gap="xs">
-          <Badge radius="xl" variant="light" color="green" leftSection={<Repeat size={12} />}>
+          <Badge radius="xl" variant="light" color="teal" leftSection={<Repeat size={12} />}>
             {t(`itemsPage.offerTypes.${offerType}`)}
           </Badge>
           <Badge radius="xl" variant="light" color="gray" leftSection={<PackageCheck size={12} />}>
@@ -54,18 +54,18 @@ export default function PublicItemCard({ item, t, href, compact = false, showAct
         </Group>
 
         <Stack gap={6}>
-          <Title order={compact ? 4 : 3} className="careemMiniTitle">
+          <Title order={compact ? 4 : 3}>
             {item.title}
           </Title>
-          <Text lineClamp={compact ? 3 : 4} className="careemSectionText">
+          <Text lineClamp={compact ? 3 : 4}>
             {item.description || t("itemsPage.noDescription")}
           </Text>
         </Stack>
 
-        <Group justify="space-between" align="center" gap="sm" wrap="wrap" className="careemItemCardFooter">
-          <Group gap={8} className="careemItemPrice">
+        <Group justify="space-between" align="center" gap="sm" wrap="wrap">
+          <Group gap={8}>
             <BadgeDollarSign size={18} />
-            <span>{priceLabel}</span>
+            <LayoutBox component="span">{priceLabel}</LayoutBox>
           </Group>
 
           {showAction ? (
@@ -74,7 +74,7 @@ export default function PublicItemCard({ item, t, href, compact = false, showAct
               to={href}
               radius="xl"
               variant="light"
-              color="green"
+              color="teal"
               rightSection={<ArrowRight size={16} />}
             >
               {t("itemsPage.viewItem")}

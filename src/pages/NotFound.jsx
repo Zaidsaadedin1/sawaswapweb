@@ -29,24 +29,24 @@ export default function NotFound() {
       title={t("notFound.title")}
       text={t("notFound.text")}
     >
-      <Button component={Link} to="/" radius="xl" className="careemPrimaryButton" rightSection={directionalArrow}>
+      <Button component={Link} to="/" radius="xl" rightSection={directionalArrow}>
         {t("notFound.cta")}
       </Button>
 
-      <Text className="careemPillNote">{t("notFound.hint")}</Text>
+      <Text>{t("notFound.hint")}</Text>
 
       <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md" w="100%">
         {links.map((link) => (
           <SurfaceCard key={link.to}>
             <Stack gap="sm" align="center">
-              <ThemeIcon size={44} radius="xl" color="green" variant="light">
+              <ThemeIcon size={44} radius="xl" color="teal" variant="light">
                 {link.icon}
               </ThemeIcon>
-              <Title order={4} className="careemMiniTitle" ta="center">
+              <Title order={4} ta="center">
                 {link.label}
               </Title>
               <Group justify="center">
-                <Button component={Link} to={link.to} radius="xl" variant="light" color="green">
+                <Button component={Link} to={link.to} radius="xl" variant="light" color="teal">
                   {link.label}
                 </Button>
               </Group>

@@ -1,3 +1,4 @@
+import { Box as LayoutBox } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Container, Group, List, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { ArrowRightLeft, HeartHandshake, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
@@ -10,9 +11,9 @@ export default function About() {
   const items = t("about.whatItems", { returnObjects: true });
 
   return (
-    <main className="careemPageWrap careemInfoPage">
-      <Container size="xl">
-        <Stack gap="xl" className="careemPageStack">
+    <LayoutBox component="main" py="xl">
+      <Container size="lg">
+        <Stack gap="xl">
           <HeroBlock
             eyebrow={t("about.badge")}
             title={t("about.title")}
@@ -21,13 +22,13 @@ export default function About() {
             sideContent={
               <SurfaceCard>
                 <Stack gap="md">
-                  <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                  <ThemeIcon size={56} radius="xl" color="teal" variant="light">
                     <ShieldCheck size={24} />
                   </ThemeIcon>
-                  <Title order={3} className="careemMiniTitle">
+                  <Title order={3}>
                     {t("about.safetyTitle")}
                   </Title>
-                  <Text className="careemSectionText">{t("about.safety")}</Text>
+                  <Text>{t("about.safety")}</Text>
                 </Stack>
               </SurfaceCard>
             }
@@ -36,25 +37,25 @@ export default function About() {
           <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
             <SurfaceCard>
               <Stack gap="md">
-                <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                <ThemeIcon size={56} radius="xl" color="teal" variant="light">
                   <Sparkles size={24} />
                 </ThemeIcon>
-                <Title order={2} className="careemSectionTitle">
+                <Title order={2}>
                   {t("about.missionTitle")}
                 </Title>
-                <Text className="careemSectionText">{t("about.mission")}</Text>
+                <Text>{t("about.mission")}</Text>
               </Stack>
             </SurfaceCard>
 
             <SurfaceCard tone="dark">
               <Stack gap="md">
-                <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                <ThemeIcon size={56} radius="xl" color="teal" variant="light">
                   <HeartHandshake size={24} />
                 </ThemeIcon>
-                <Title order={2} className="careemSectionTitle">
+                <Title order={2}>
                   {t("about.communityTitle")}
                 </Title>
-                <Text className="careemSectionText">{t("about.community")}</Text>
+                <Text>{t("about.community")}</Text>
               </Stack>
             </SurfaceCard>
           </SimpleGrid>
@@ -72,10 +73,10 @@ export default function About() {
                 return (
                   <SurfaceCard key={item}>
                     <Group align="flex-start" wrap="nowrap">
-                      <ThemeIcon size={44} radius="xl" color="green" variant="light">
+                      <ThemeIcon size={44} radius="xl" color="teal" variant="light">
                         <Icon size={18} />
                       </ThemeIcon>
-                      <Text className="careemSectionText">{item}</Text>
+                      <Text>{item}</Text>
                     </Group>
                   </SurfaceCard>
                 );
@@ -83,7 +84,7 @@ export default function About() {
             </SimpleGrid>
           </SurfaceCard>
 
-          <SurfaceCard className="careemDownloadBand">
+          <SurfaceCard>
             <Stack gap="lg">
               <SectionHeader
                 eyebrow={t("marketing.downloadBand.badge")}
@@ -93,11 +94,10 @@ export default function About() {
               <List
                 spacing="sm"
                 icon={
-                  <ThemeIcon size={24} radius="xl" color="green" variant="white">
+                  <ThemeIcon size={24} radius="xl" color="teal" variant="white">
                     <ShieldCheck size={14} />
                   </ThemeIcon>
                 }
-                className="careemDetailList"
               >
                 <List.Item>{t("marketing.companyChecks.one")}</List.Item>
                 <List.Item>{t("marketing.companyChecks.two")}</List.Item>
@@ -107,6 +107,6 @@ export default function About() {
           </SurfaceCard>
         </Stack>
       </Container>
-    </main>
+    </LayoutBox>
   );
 }

@@ -1,3 +1,4 @@
+import { Container, Stack, Title, Text } from "@mantine/core";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { ShieldAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -7,13 +8,13 @@ function AdminLoadingScreen() {
   const { t } = useTranslation();
 
   return (
-    <main className="adminShell adminLoadingShell">
-      <div className="adminEmptyState">
+    <Container component="main" size="sm" py={64}>
+      <Stack>
         <ShieldAlert size={28} />
-        <h2>{t("admin.route.loadingTitle")}</h2>
-        <p>{t("admin.route.loadingText")}</p>
-      </div>
-    </main>
+        <Title order={2}>{t("admin.route.loadingTitle")}</Title>
+        <Text>{t("admin.route.loadingText")}</Text>
+      </Stack>
+    </Container>
   );
 }
 
@@ -32,13 +33,13 @@ export default function AdminRoute() {
 
   if (!isAdmin) {
     return (
-      <main className="adminShell adminLoadingShell">
-        <div className="adminEmptyState">
+      <Container component="main" size="sm" py={64}>
+        <Stack>
           <ShieldAlert size={28} />
-          <h2>{t("admin.route.deniedTitle")}</h2>
-          <p>{error || t("admin.route.deniedText")}</p>
-        </div>
-      </main>
+          <Title order={2}>{t("admin.route.deniedTitle")}</Title>
+          <Text>{error || t("admin.route.deniedText")}</Text>
+        </Stack>
+      </Container>
     );
   }
 

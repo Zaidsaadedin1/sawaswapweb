@@ -1,3 +1,4 @@
+import { Box as LayoutBox } from "@mantine/core";
 import { Accordion, Container, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { HeroBlock, SurfaceCard } from "./PublicPrimitives";
 
@@ -10,9 +11,9 @@ export default function LegalPage({
   icon,
 }) {
   return (
-    <main className="careemPageWrap">
-      <Container size="xl">
-        <Stack gap="xl" className="careemPageStack">
+    <LayoutBox component="main" py="xl">
+      <Container size="lg">
+        <Stack gap="xl">
           <HeroBlock
             eyebrow={badge}
             title={title}
@@ -20,21 +21,21 @@ export default function LegalPage({
             sideContent={
               <SurfaceCard>
                 <Stack gap="md" align="flex-start">
-                  <ThemeIcon size={56} radius="xl" color="green" variant="light">
+                  <ThemeIcon size={56} radius="xl" color="teal" variant="light">
                     {icon}
                   </ThemeIcon>
-                  <Text className="careemPillNote">{updated}</Text>
+                  <Text>{updated}</Text>
                 </Stack>
               </SurfaceCard>
             }
           />
 
           <SurfaceCard>
-            <Accordion className="careemLegalAccordion" variant="separated" radius="xl">
+            <Accordion variant="separated" radius="xl">
               {sections.map((section) => (
                 <Accordion.Item key={section.title} value={section.title}>
                   <Accordion.Control>
-                    <Title order={3} className="careemMiniTitle">
+                    <Title order={3}>
                       {section.title}
                     </Title>
                   </Accordion.Control>
@@ -45,6 +46,6 @@ export default function LegalPage({
           </SurfaceCard>
         </Stack>
       </Container>
-    </main>
+    </LayoutBox>
   );
 }

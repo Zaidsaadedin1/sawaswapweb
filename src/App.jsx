@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
-import { createTheme, MantineProvider } from "@mantine/core";
+import { Box, createTheme, MantineProvider } from "@mantine/core";
 import { useLocalStorage } from "@mantine/hooks";
-import { useTranslation } from "react-i18next";
-import Navbar from "./components/Navbar";
+import Navbar, { LanguageSwitch } from "./components/Navbar";
 import Footer from "./components/Footer";
 import AdminRoute from "./components/AdminRoute";
 import Home from "./pages/Home";
@@ -21,47 +20,21 @@ import NotFound from "./pages/NotFound";
 import Items from "./pages/Items";
 import ItemDownload from "./pages/ItemDownload";
 import InstallApp from "./pages/InstallApp";
-import { isArabicLanguage } from "./lib/isArabicLanguage";
 
 const theme = createTheme({
-  primaryColor: "green",
-  defaultRadius: "xl",
-  fontFamily:
-    '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  headings: {
-    fontFamily:
-      '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    fontWeight: "800",
-  },
-  colors: {
-    green: [
-      "#ebfff2",
-      "#d0fce0",
-      "#a0f5bf",
-      "#6bed9d",
-      "#3ce37f",
-      "#1fd86c",
-      "#10c763",
-      "#06a24f",
-      "#028040",
-      "#006633",
-    ],
-  },
-  shadows: {
-    md: "0 18px 45px rgba(4, 16, 34, 0.12)",
-    xl: "0 36px 90px rgba(4, 16, 34, 0.18)",
-  },
+  primaryColor: "teal", primaryShade: { light: 8, dark: 5 }, defaultRadius: "md",
+  fontFamily: 'system-ui, "Geeza Pro", Tahoma, sans-serif',
+  headings: { fontFamily: 'system-ui, "Geeza Pro", Tahoma, sans-serif', fontWeight: "750" },
+  components: { Button: { defaultProps: { radius: "md" } }, Paper: { defaultProps: { radius: "lg" } } },
 });
 
 export default function App() {
-  const { i18n } = useTranslation();
   const location = useLocation();
   const [colorScheme, setColorScheme] = useLocalStorage({
     key: "sawaswap-color-scheme",
     defaultValue: "light",
   });
 
-  const isArabic = isArabicLanguage(i18n.resolvedLanguage || i18n.language);
   const isAdminRoute = location.pathname.startsWith("/admin");
   useEffect(() => {
     document.documentElement.dataset.theme = colorScheme;
@@ -69,10 +42,7 @@ export default function App() {
 
   return (
     <MantineProvider theme={theme} forceColorScheme={colorScheme}>
-      <div
-        dir={isArabic ? "rtl" : "ltr"}
-        className={isAdminRoute ? "app adminApp" : "app publicApp"}
-      >
+      <Box bg={colorScheme === "dark" ? "dark.8" : "#f8f7f2"} mih="100vh">
         {!isAdminRoute ? (
           <Navbar
             colorScheme={colorScheme}
@@ -82,6 +52,7 @@ export default function App() {
           />
         ) : null}
 
+        {isAdminRoute && <Box component="nav" ta="end" p="sm"><LanguageSwitch/></Box>}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/install" element={<InstallApp />} />
@@ -103,7 +74,7 @@ export default function App() {
 
         {!isAdminRoute ? <Footer /> : null}
         <Analytics />
-      </div>
+      </Box>
     </MantineProvider>
   );
 }
