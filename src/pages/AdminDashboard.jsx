@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ActionIcon, Avatar, Badge, Box, Button, Card, Divider, Drawer, Flex, Image as PreviewImage, Indicator, NativeSelect, NavLink, Paper, Progress, SimpleGrid, Stack, Text, Textarea, TextInput, Title, Tooltip } from "@mantine/core";
+import { useForm } from "@mantine/form";
+import { ActionIcon, Alert, Avatar, Badge, Box, Button, Card, Divider, Drawer, Flex, Grid, Group, Image as PreviewImage, Indicator, Menu as MantineMenu, Modal, NativeSelect, Paper, Progress, SimpleGrid, Stack, Text, Textarea, TextInput, Title, Tooltip } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import ResourceTable from "../admin/ResourceTable";
-import { AlertTriangle, Ban, BarChart3, Bell, Bookmark, ClipboardList, Columns3, Eye, Filter, GalleryHorizontal, Heart, Image, KeyRound, LayoutGrid, LogOut, Menu, MessageCircleMore, MessageSquare, Pencil, Plus, RefreshCw, ScanSearch, ScrollText, Send, ShieldAlert, ShieldCheck, SlidersHorizontal, Tag, Trash2, X, User, UserRound, Users } from "lucide-react";
+import { AlertTriangle, Ban, BarChart3, Bell, Bookmark, ClipboardList, Download, Eye, Filter, GalleryHorizontal, Heart, Image, KeyRound, LayoutGrid, LogOut, Menu, MessageCircleMore, MessageSquare, MoreHorizontal, Pencil, Plus, RefreshCw, ScanSearch, ScrollText, Send, ShieldAlert, ShieldCheck, SlidersHorizontal, Tag, Trash2, X, User, UserRound, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 import { adminResourceMap, adminResources } from "../admin/resources";
 import { useAdminAuth } from "../context/useAdminAuth";
 import { isArabicLanguage } from "../lib/isArabicLanguage";
@@ -94,6 +96,9 @@ function getModerationDisplayValue(resource, column, row) {
       if (row.accepted === false) {
         return "rejected";
       }
+      if (row.accepted == null && row.status !== "deleted") {
+        return "pending";
+      }
     }
   }
   return row[column];
@@ -145,10 +150,8 @@ function compareValues(left, right) {
     sensitivity: "base"
   });
 }
-function getColumnList(resource, rows) {
-  const declaredColumns = Object.keys(resource.fields);
-  const rowColumns = Array.from(new Set(rows.flatMap(row => Object.keys(row || {})).filter(column => !declaredColumns.includes(column))));
-  return [...declaredColumns, ...rowColumns];
+function getColumnList(resource) {
+  return resource.listFields || Object.keys(resource.fields).filter(field => !resource.fields[field].virtual);
 }
 function uniqueValues(values) {
   return Array.from(new Set(values.filter(Boolean)));
@@ -355,6 +358,36 @@ async function enrichSwipeRows(rows, supabase) {
     item_owner_name: getProfileName(profilesById[itemsById[row.item_id]?.owner_id], itemsById[row.item_id]?.owner_id)
   }));
 }
+async function enrichDirectoryRows(resource, rows, supabase) {
+  const profileIds = uniqueValues(rows.flatMap(row => [row.user_id, row.blocker_id, row.blocked_user_id, row.reporter_id, row.reported_user_id, row.requester_id, row.owner_id, row.moderator_id]));
+  const itemIds = uniqueValues(rows.flatMap(row => [row.item_id, row.requested_item_id, row.offered_item_id]));
+  const [profilesById, itemsResult] = await Promise.all([
+    loadProfilesMap(supabase, profileIds),
+    itemIds.length ? supabase.from("items").select("id, title, owner_id").in("id", itemIds) : Promise.resolve({ data: [], error: null }),
+  ]);
+  if (itemsResult.error) throw itemsResult.error;
+  const itemsById = Object.fromEntries((itemsResult.data || []).map(item => [item.id, item]));
+  const profileName = id => getProfileName(profilesById[id], id);
+  const itemTitle = id => itemsById[id]?.title || id || "";
+  return rows.map(row => ({
+    ...row,
+    ...(resource.table === "blocked_users" ? { blocker_name: profileName(row.blocker_id), blocked_user_name: profileName(row.blocked_user_id) } : {}),
+    ...(resource.table === "favorites" ? { user_name: profileName(row.user_id), item_title: itemTitle(row.item_id) } : {}),
+    ...(resource.table === "item_images" ? { item_title: itemTitle(row.item_id) } : {}),
+    ...(resource.table === "notifications" || resource.table === "terms_acceptance" || resource.table === "user_push_tokens" ? { user_name: profileName(row.user_id) } : {}),
+    ...(resource.table === "reports" ? {
+      reporter_name: profileName(row.reporter_id),
+      reported_user_name: profileName(row.reported_user_id),
+      item_title: itemTitle(row.item_id),
+    } : {}),
+    ...(resource.table === "trade_offers" ? {
+      requester_name: profileName(row.requester_id),
+      owner_name: profileName(row.owner_id),
+      requested_item_title: itemTitle(row.requested_item_id),
+      offered_item_title: itemTitle(row.offered_item_id),
+    } : {}),
+  }));
+}
 async function enrichAdminRows(resource, rows, supabase) {
   switch (resource.table) {
     case "matches":
@@ -365,6 +398,15 @@ async function enrichAdminRows(resource, rows, supabase) {
       return enrichOfferMessageRows(rows, supabase);
     case "swipes":
       return enrichSwipeRows(rows, supabase);
+    case "blocked_users":
+    case "favorites":
+    case "item_images":
+    case "notifications":
+    case "reports":
+    case "terms_acceptance":
+    case "trade_offers":
+    case "user_push_tokens":
+      return enrichDirectoryRows(resource, rows, supabase);
     default:
       return rows;
   }
@@ -429,7 +471,7 @@ function isFieldVisibleInMode(resource, fieldName, fieldConfig, formState, mode)
     return false;
   }
   if (mode === "view") {
-    return true;
+    return !Array.isArray(resource.viewFields) || resource.viewFields.includes(fieldName);
   }
   if (mode === "create" && fieldConfig.hideInCreate) {
     return false;
@@ -437,7 +479,7 @@ function isFieldVisibleInMode(resource, fieldName, fieldConfig, formState, mode)
   if (mode === "edit" && fieldConfig.hideInEdit) {
     return false;
   }
-  const allowedFields = resource.formFields?.[mode];
+  const allowedFields = mode === "edit" ? resource.editFields : resource.createFields;
   if (Array.isArray(allowedFields) && !allowedFields.includes(fieldName)) {
     return false;
   }
@@ -450,7 +492,9 @@ function getResourceLabel(t, resource) {
 }
 function getFieldLabel(t, resource, fieldName) {
   return t(`admin.tables.${resource.table}.fields.${fieldName}`, {
-    defaultValue: fieldName.replaceAll("_", " ")
+    defaultValue: t(`admin.fields.${fieldName}`, {
+      defaultValue: fieldName.replaceAll("_", " ")
+    })
   });
 }
 function getOptionLabel(t, value) {
@@ -468,7 +512,7 @@ function getOptionLabel(t, value) {
     defaultValue: String(value)
   });
 }
-function getGridLocaleText(t) {
+function getGridLocaleText(t, resource) {
   return {
     toolbarColumns: t("admin.grid.toolbarColumns"),
     toolbarFilters: t("admin.grid.toolbarFilters"),
@@ -476,6 +520,15 @@ function getGridLocaleText(t) {
     toolbarExport: t("admin.grid.toolbarExport"),
     toolbarQuickFilterPlaceholder: t("admin.grid.toolbarQuickFilterPlaceholder"),
     toolbarQuickFilterLabel: t("admin.grid.toolbarQuickFilterLabel"),
+    searchIn: t("admin.grid.searchIn"),
+    filterBy: t("admin.grid.filterBy"),
+    allStatuses: t("admin.grid.allStatuses"),
+    sortBy: t("admin.grid.sortBy"),
+    pagination: t("admin.grid.pagination"),
+    loading: t("admin.messages.loading"),
+    resultCount: ({ from, to, total }) => t("admin.panel.results", { from, to, total }),
+    fieldLabels: Object.fromEntries(resource.searchFields.map(field => [field, getFieldLabel(t, resource, field)])),
+    optionLabels: Object.fromEntries((resource.quickFilters || []).flatMap(filter => filter.options.map(option => [option, getOptionLabel(t, option)]))),
     toolbarQuickFilterDeleteIconLabel: t("admin.grid.toolbarQuickFilterDeleteIconLabel"),
     columnsManagementSearchTitle: t("admin.grid.columnsManagementSearchTitle"),
     columnsManagementNoColumns: t("admin.grid.columnsManagementNoColumns"),
@@ -512,16 +565,21 @@ function isAuditOnlyResource(resource) {
 function getRowId(resource, row, index = 0) {
   return String(row?.[resource.primaryKey] ?? row?.id ?? `${resource.table}-${index}-${row?.created_at || row?.accepted_at || "row"}`);
 }
-function buildCsv(rows) {
-  if (rows.length === 0) {
+function buildCsv(rows, columns) {
+  if (rows.length === 0 || columns.length === 0) {
     return "";
   }
-  const headers = Object.keys(rows[0]);
+  const headers = columns.map(column => column.headerName);
   const escapeCell = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
-  return [headers.join(","), ...rows.map(row => headers.map(header => escapeCell(row[header])).join(","))].join("\n");
+  const cellValue = (column, row) => {
+    const value = row[column.field];
+    if (value && typeof value === "object" && !Array.isArray(value)) return value.label || "";
+    return column.valueGetter ? column.valueGetter(value, row) : formatValue({ fields: {} }, column.field, row);
+  };
+  return [headers.map(escapeCell).join(","), ...rows.map(row => columns.map(column => escapeCell(cellValue(column, row))).join(","))].join("\n");
 }
-function downloadCsv(filename, rows) {
-  const csv = buildCsv(rows);
+function downloadCsv(filename, rows, columns) {
+  const csv = buildCsv(rows, columns);
   const blob = new Blob([csv], {
     type: "text/csv;charset=utf-8"
   });
@@ -533,7 +591,8 @@ function downloadCsv(filename, rows) {
   URL.revokeObjectURL(url);
 }
 function withTradeOfferReviewFields(resource, payload) {
-  return payload;
+  if (resource.table !== "trade_offers" || !payload.admin_review_status) return payload;
+  return { ...payload, admin_reviewed_at: new Date().toISOString() };
 }
 async function withItemModerationFields(resource, payload, formState, supabase, t) {
   if (resource.table !== "items") {
@@ -653,6 +712,7 @@ function LinkedRecordCell({
   value,
   onOpen
 }) {
+  const { t } = useTranslation();
   if (!value || typeof value !== "object") {
     return <Text size="sm">—</Text>;
   }
@@ -669,8 +729,8 @@ function LinkedRecordCell({
             {value.secondary}
           </Text> : null}
       </Box>
-      <Tooltip label={"Open record"}>
-        <ActionIcon size="sm" onClick={onOpen}>
+      <Tooltip label={t("admin.actions.openRelated")}>
+        <ActionIcon size="sm" onClick={onOpen} aria-label={t("admin.actions.openRelated")}>
           <Eye size={16} />
         </ActionIcon>
       </Tooltip>
@@ -681,7 +741,7 @@ function FormField({
   fieldName,
   fieldConfig,
   value,
-  onChange,
+  form,
   readOnly,
   required
 }) {
@@ -690,14 +750,21 @@ function FormField({
   } = useTranslation();
   const label = getFieldLabel(t, resource, fieldName);
   const options = fieldConfig.options || (fieldName === "review_reason_code" ? ITEM_REVIEW_REASON_CODES : []);
+  if (fieldConfig.type === "image-list") {
+    const images = Array.isArray(value) ? value : [];
+    return <Stack gap="xs"><Text size="sm" fw={500}>{label}</Text>{images.length ? <Flex gap="xs" wrap="wrap">{images.map((image, index) => <PreviewImage key={`${image.image_url}-${index}`} src={image.image_url} alt={t("admin.messages.imagePreviewAlt", { index: index + 1 })} w={88} h={88} fit="cover" radius="sm" />)}</Flex> : <Text size="sm" c="dimmed">{t("admin.messages.noImages")}</Text>}</Stack>;
+  }
+  if (fieldConfig.type === "linked-preview") {
+    return value?.label ? <Group gap="sm"><Avatar src={value.imageUrl} alt={value.label}>{String(value.label).charAt(0)}</Avatar><Stack gap={0}><Text size="sm" fw={500}>{value.label}</Text>{value.secondary ? <Text size="xs" c="dimmed">{value.secondary}</Text> : null}</Stack></Group> : <Text size="sm" c="dimmed">{t("admin.messages.noRelatedRecord")}</Text>;
+  }
   if (fieldConfig.type === "boolean") {
-    return <NativeSelect label={label} value={value ? "true" : "false"} onChange={event => onChange(event.target.value === "true")} disabled={readOnly} data={["true", "false"].map(value => ({
+    return <NativeSelect label={label} value={value ? "true" : "false"} onChange={event => form.setFieldValue(fieldName, event.currentTarget.value === "true")} disabled={readOnly} data={["true", "false"].map(value => ({
       value,
       label: t("admin.options." + value)
     }))} />;
   }
   if (fieldConfig.type === "select") {
-    return <NativeSelect label={label} value={value} onChange={event => onChange(event.target.value)} disabled={readOnly} required={required} data={[{
+    return <NativeSelect label={label} value={value} onChange={event => form.setFieldValue(fieldName, event.currentTarget.value)} disabled={readOnly} required={required} data={[{
       value: "",
       label: t("admin.form.select")
     }, ...options.map(option => ({
@@ -707,7 +774,7 @@ function FormField({
   }
   const multiline = fieldConfig.type === "textarea" || fieldConfig.type === "json";
   const Field = multiline ? Textarea : TextInput;
-  return <Field size="sm" label={label} value={value} onChange={event => onChange(event.target.value)} minRows={multiline ? fieldConfig.type === "json" ? 6 : 4 : undefined} type={multiline ? "text" : fieldConfig.type || "text"} required={required} step={fieldConfig.step} readOnly={readOnly} />;
+  return <Field key={form.key(fieldName)} {...form.getInputProps(fieldName)} size="sm" label={label} minRows={multiline ? fieldConfig.type === "json" ? 6 : 4 : undefined} type={multiline ? "text" : fieldConfig.type || "text"} required={required} step={fieldConfig.step} readOnly={readOnly} />;
 }
 function PanelDrawer({
   open,
@@ -721,7 +788,7 @@ function PanelDrawer({
     t
   } = useTranslation();
   const isArabic = isArabicLanguage(i18n.resolvedLanguage || i18n.language);
-  return <Drawer onClose={onClose} opened={open} position={isArabic ? "left" : "right"} size="lg">
+  return <Drawer onClose={onClose} opened={open} position="right" size="lg" dir={isArabic ? "rtl" : "ltr"}>
       <Box>
         <Flex direction="row" gap="sm" align={"center"} justify={"space-between"}>
           <Box>
@@ -731,7 +798,7 @@ function PanelDrawer({
             <Title order={4}>{title}</Title>
           </Box>
           <ActionIcon onClick={onClose} aria-label={t("admin.actions.close")}>
-            <Menu size={18} />
+            <X size={18} />
           </ActionIcon>
         </Flex>
         <Divider />
@@ -753,40 +820,71 @@ function ResourceFormDrawer({
     t
   } = useTranslation();
   const [formState, setFormState] = useState(() => buildInitialForm(resource, record));
+  const form = useForm({ mode: "uncontrolled", initialValues: formState, onValuesChange: setFormState });
   const [error, setError] = useState("");
+  const [discardOpen, setDiscardOpen] = useState(false);
   const resourceLabel = getResourceLabel(t, resource);
   const isViewMode = mode === "view";
+  const originalFormState = useMemo(() => buildInitialForm(resource, record), [record, resource]);
+  const hasUnsavedChanges = !isViewMode && JSON.stringify(formState) !== JSON.stringify(originalFormState);
+  function requestClose() {
+    if (busy) return;
+    if (hasUnsavedChanges) setDiscardOpen(true);
+    else onClose();
+  }
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
+    const values = form.getValues();
     try {
       const payload = {};
       Object.entries(resource.fields).forEach(([fieldName, fieldConfig]) => {
-        if (isViewMode || !isFieldVisibleInMode(resource, fieldName, fieldConfig, formState, mode) || fieldConfig.virtual) {
+        if (isViewMode || !isFieldVisibleInMode(resource, fieldName, fieldConfig, values, mode) || fieldConfig.virtual) {
           return;
         }
-        if (isFieldRequired(fieldConfig, formState) && formState[fieldName] === "") {
+        if (isFieldRequired(fieldConfig, values) && values[fieldName] === "") {
           throw new Error(t("admin.messages.requiredField", {
             field: getFieldLabel(t, resource, fieldName)
           }));
         }
-        payload[fieldName] = parseInputValue(formState[fieldName], fieldConfig.type);
+        if (fieldConfig.type === "number" && values[fieldName] !== "" && !Number.isFinite(Number(values[fieldName]))) {
+          throw new Error(t("admin.messages.invalidNumber", { field: getFieldLabel(t, resource, fieldName) }));
+        }
+        try {
+          payload[fieldName] = parseInputValue(values[fieldName], fieldConfig.type);
+        } catch (parseError) {
+          if (fieldConfig.type === "json") {
+            throw new Error(t("admin.form.invalidJson", { field: getFieldLabel(t, resource, fieldName) }), { cause: parseError });
+          }
+          throw parseError;
+        }
       });
-      await onSubmit(payload, formState);
+      await onSubmit(payload, values);
     } catch (submitError) {
       setError(submitError.message || t("admin.messages.saveError"));
     }
   }
-  return <PanelDrawer open={open} title={mode === "create" ? t("admin.drawer.addTitle", {
+  return <>
+    <Modal opened={discardOpen} onClose={() => setDiscardOpen(false)} title={t("admin.form.unsavedTitle")} centered>
+      <Stack>
+        <Text>{t("admin.form.unsavedText")}</Text>
+        <Group justify="flex-end">
+          <Button variant="default" onClick={() => setDiscardOpen(false)}>{t("admin.form.keepEditing")}</Button>
+          <Button color="red" onClick={() => { setDiscardOpen(false); onClose(); }}>{t("admin.form.discardChanges")}</Button>
+        </Group>
+      </Stack>
+    </Modal>
+    <PanelDrawer open={open} title={mode === "create" ? t("admin.drawer.addTitle", {
     resource: resourceLabel
   }) : mode === "edit" ? t("admin.drawer.editTitle", {
     resource: resourceLabel
   }) : t("admin.drawer.viewTitle", {
     resource: resourceLabel
-  })} subtitle={resource.table} onClose={onClose}>
-      <Stack component="form" onSubmit={handleSubmit} gap="sm">
-        {error ? <Badge color="red">{error}</Badge> : null}
+  })} subtitle={resourceLabel} onClose={requestClose}>
+      <Stack component="form" onSubmit={handleSubmit} gap="sm" p="md">
+        {error ? <Text role="alert" c="red">{error}</Text> : null}
 
+        {isViewMode ? <Paper withBorder p="md"><Text size="sm" c="dimmed">{resourceLabel}</Text><Title order={3}>{record?.title || record?.name_en || record?.username || record?.full_name || record?.terms_version || resourceLabel}</Title><Text size="sm" c="dimmed">{record?.status || record?.moderation_status || record?.admin_review_status || record?.created_at || ""}</Text></Paper> : null}
         <SimpleGrid cols={{
         base: 1,
         lg: 2
@@ -796,16 +894,13 @@ function ResourceFormDrawer({
             return null;
           }
           return <Box key={fieldName}>
-                <FormField resource={resource} fieldName={fieldName} fieldConfig={fieldConfig} value={formState[fieldName]} onChange={nextValue => setFormState(current => ({
-              ...current,
-              [fieldName]: nextValue
-            }))} readOnly={fieldConfig.readOnly || isViewMode} required={isFieldRequired(fieldConfig, formState)} supabase={supabase} />
+                <FormField resource={resource} fieldName={fieldName} fieldConfig={fieldConfig} form={form} value={formState[fieldName]} readOnly={fieldConfig.readOnly || isViewMode} required={isFieldRequired(fieldConfig, formState)} supabase={supabase} />
               </Box>;
         })}
         </SimpleGrid>
 
         {!isViewMode ? <Flex direction="row" gap="sm" justify={"flex-end"}>
-            <Button variant="outline" onClick={onClose}>
+            <Button variant="outline" onClick={requestClose}>
               {t("admin.actions.cancel")}
             </Button>
             <Button variant="filled" type="submit" disabled={busy}>
@@ -813,7 +908,8 @@ function ResourceFormDrawer({
             </Button>
           </Flex> : null}
       </Stack>
-    </PanelDrawer>;
+    </PanelDrawer>
+  </>;
 }
 function PasswordResetDrawer({
   open,
@@ -1059,32 +1155,74 @@ function OverviewPanel({
   } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [generatedAt, setGeneratedAt] = useState(() => Date.now());
   const [snapshot, setSnapshot] = useState({
     items: [],
     reports: [],
     offers: [],
     profiles: [],
-    matches: []
+    matches: [],
+    counts: {},
   });
   const loadSnapshot = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const [itemsResult, reportsResult, offersResult, profilesResult, matchesResult] = await Promise.all([supabase.from("items").select("id, title, accepted, status, created_at"), supabase.from("reports").select("id, status, reason, created_at, details"), supabase.from("trade_offers").select("id, status, created_at"), supabase.from("profiles").select("id, full_name, username, is_admin, created_at, moderation_status"), supabase.from("matches").select("id, status, updated_at")]);
-      for (const result of [itemsResult, reportsResult, offersResult, profilesResult, matchesResult]) {
-        if (result.error) {
-          throw result.error;
-        }
+      const countQuery = async (table, apply = query => query) => {
+        const result = await apply(supabase.from(table).select("id", { count: "exact", head: true }));
+        if (result.error) throw result.error;
+        return result.count || 0;
+      };
+      const dayAgoIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const weekAgoIso = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      const [
+        recentItemsResult, recentReportsResult, recentProfilesResult,
+        newItemsCount, totalItemsCount, pendingItemsCount, rejectedItemsCount,
+        overdueReportsCount, openReportsCount, totalReportsCount, resolvedReportsCount,
+        pendingOffersCount, totalOffersCount,
+        newUsersCount, activeMatchesCount, totalProfilesCount, adminAccountsCount,
+        flaggedProfilesCount, moderatedItemsCount, acceptedItemsCount, stalePendingItemsCount,
+      ] = await Promise.all([
+        supabase.from("items").select("id, title, accepted, status, created_at").neq("status", "deleted").order("created_at", { ascending: false }).limit(5),
+        supabase.from("reports").select("id, status, reason, created_at, details").order("created_at", { ascending: false }).limit(5),
+        supabase.from("profiles").select("id, full_name, username, is_admin, created_at, moderation_status").order("created_at", { ascending: false }).limit(5),
+        countQuery("items", query => query.gte("created_at", weekAgoIso).neq("status", "deleted")),
+        countQuery("items", query => query.neq("status", "deleted")),
+        countQuery("items", query => query.is("accepted", null).neq("status", "deleted")),
+        countQuery("items", query => query.eq("accepted", false)),
+        countQuery("reports", query => query.in("status", ["open", "reviewing"]).lt("created_at", dayAgoIso)),
+        countQuery("reports", query => query.in("status", ["open", "reviewing"])),
+        countQuery("reports"),
+        countQuery("reports", query => query.in("status", ["resolved", "dismissed", "closed"])),
+        countQuery("trade_offers", query => query.eq("admin_review_status", "pending")),
+        countQuery("trade_offers"),
+        countQuery("profiles", query => query.gte("created_at", weekAgoIso)),
+        countQuery("matches", query => query.eq("status", "active")),
+        countQuery("profiles"),
+        countQuery("profiles", query => query.eq("is_admin", true)),
+        countQuery("profiles", query => query.in("moderation_status", ["warned", "suspended", "banned", "reviewing"])),
+        countQuery("items", query => query.not("accepted", "is", null).neq("status", "deleted")),
+        countQuery("items", query => query.eq("accepted", true)),
+        countQuery("items", query => query.is("accepted", null).neq("status", "deleted").lt("created_at", dayAgoIso)),
+      ]);
+      for (const result of [recentItemsResult, recentReportsResult, recentProfilesResult]) {
+        if (result.error) throw result.error;
       }
       setSnapshot({
-        items: itemsResult.data || [],
-        reports: reportsResult.data || [],
-        offers: offersResult.data || [],
-        profiles: profilesResult.data || [],
-        matches: matchesResult.data || []
+        items: recentItemsResult.data || [],
+        reports: recentReportsResult.data || [],
+        profiles: recentProfilesResult.data || [],
+        offers: [],
+        matches: [],
+        counts: {
+          newItems: newItemsCount, pendingItems: pendingItemsCount, rejectedItems: rejectedItemsCount,
+          overdueReports: overdueReportsCount, openReports: openReportsCount, totalReports: totalReportsCount,
+          resolvedReports: resolvedReportsCount, pendingOffers: pendingOffersCount, newUsers: newUsersCount,
+          activeMatches: activeMatchesCount, totalProfiles: totalProfilesCount, totalItems: totalItemsCount,
+          totalOffers: totalOffersCount, adminAccounts: adminAccountsCount,
+          flaggedProfiles: flaggedProfilesCount, moderatedItems: moderatedItemsCount,
+          acceptedItems: acceptedItemsCount, stalePendingItems: stalePendingItemsCount,
+        },
       });
-      setGeneratedAt(Date.now());
     } catch (loadError) {
       setError(loadError.message || t("admin.overview.messages.loadError"));
     } finally {
@@ -1096,24 +1234,21 @@ function OverviewPanel({
       void loadSnapshot();
     });
   }, [loadSnapshot]);
-  const now = generatedAt;
-  const dayAgo = now - 24 * 60 * 60 * 1000;
-  const weekAgo = now - 7 * 24 * 60 * 60 * 1000;
-  const newItems = snapshot.items.filter(item => new Date(item.created_at).getTime() >= weekAgo).length;
-  const pendingItems = snapshot.items.filter(item => item.accepted == null && item.status !== "deleted").length;
-  const rejectedItems = snapshot.items.filter(item => item.accepted === false).length;
-  const openReports = snapshot.reports.filter(report => ["open", "reviewing"].includes(report.status)).length;
-  const overdueReports = snapshot.reports.filter(report => ["open", "reviewing"].includes(report.status) && new Date(report.created_at).getTime() < dayAgo).length;
-  const pendingOffers = snapshot.offers.filter(offer => offer.status === "pending").length;
-  const newUsers = snapshot.profiles.filter(profile => new Date(profile.created_at).getTime() >= weekAgo).length;
-  const activeMatches = snapshot.matches.filter(match => match.status === "active").length;
-  const moderatedItems = snapshot.items.filter(item => item.accepted != null).length;
-  const acceptedItems = snapshot.items.filter(item => item.accepted === true).length;
+  const newItems = snapshot.counts.newItems || 0;
+  const pendingItems = snapshot.counts.pendingItems || 0;
+  const rejectedItems = snapshot.counts.rejectedItems || 0;
+  const openReports = snapshot.counts.openReports || 0;
+  const overdueReports = snapshot.counts.overdueReports || 0;
+  const pendingOffers = snapshot.counts.pendingOffers || 0;
+  const newUsers = snapshot.counts.newUsers || 0;
+  const activeMatches = snapshot.counts.activeMatches || 0;
+  const moderatedItems = snapshot.counts.moderatedItems || 0;
+  const acceptedItems = snapshot.counts.acceptedItems || 0;
   const acceptanceRate = moderatedItems ? Math.round(acceptedItems / moderatedItems * 100) : 0;
-  const resolvedReports = snapshot.reports.filter(report => ["resolved", "dismissed", "closed"].includes(report.status)).length;
-  const reportResolutionRate = snapshot.reports.length ? Math.round(resolvedReports / snapshot.reports.length * 100) : 0;
-  const flaggedProfiles = snapshot.profiles.filter(profile => ["warned", "suspended", "banned", "reviewing"].includes(String(profile.moderation_status || "").toLowerCase())).length;
-  const stalePendingItems = snapshot.items.filter(item => item.accepted == null && item.status !== "deleted" && new Date(item.created_at).getTime() < dayAgo).length;
+  const resolvedReports = snapshot.counts.resolvedReports || 0;
+  const reportResolutionRate = snapshot.counts.totalReports ? Math.round(resolvedReports / snapshot.counts.totalReports * 100) : 0;
+  const flaggedProfiles = snapshot.counts.flaggedProfiles || 0;
+  const stalePendingItems = snapshot.counts.stalePendingItems || 0;
   const recentReports = [...snapshot.reports].sort((a, b) => compareValues(b.created_at, a.created_at)).slice(0, 5);
   const recentItems = [...snapshot.items].sort((a, b) => compareValues(b.created_at, a.created_at)).slice(0, 5);
   const recentUsers = [...snapshot.profiles].sort((a, b) => compareValues(b.created_at, a.created_at)).slice(0, 5);
@@ -1134,7 +1269,12 @@ function OverviewPanel({
         </Button>
       </Flex>
 
-      {error ? <Badge color="red">{error}</Badge> : null}
+      {error ? <Alert color="red" title={t("admin.messages.errorTitle")} role="alert">
+        <Stack gap="xs">
+          <Text size="sm">{error}</Text>
+          <Button size="xs" variant="default" onClick={() => void loadSnapshot()} leftSection={<RefreshCw size={14} />}>{t("admin.actions.tryAgain")}</Button>
+        </Stack>
+      </Alert> : null}
 
       <SimpleGrid cols={{
       base: 1,
@@ -1149,8 +1289,8 @@ function OverviewPanel({
         <SummaryCard title={t("admin.overview.cards.rejectedItems.title")} value={rejectedItems} hint={t("admin.overview.cards.rejectedItems.hint")} icon={Ban} tone="error" />
         <SummaryCard title={t("admin.overview.cards.newUsers.title")} value={newUsers} hint={t("admin.overview.cards.newUsers.hint")} icon={User} tone="success" />
         <SummaryCard title={t("admin.overview.cards.activeMatches.title")} value={activeMatches} hint={t("admin.overview.cards.activeMatches.hint")} icon={MessageSquare} tone="primary" />
-        <SummaryCard title={t("admin.overview.cards.adminAccounts.title")} value={snapshot.profiles.filter(profile => profile.is_admin).length} hint={t("admin.overview.cards.adminAccounts.hint", {
-        count: snapshot.profiles.length
+        <SummaryCard title={t("admin.overview.cards.adminAccounts.title")} value={snapshot.counts.adminAccounts || 0} hint={t("admin.overview.cards.adminAccounts.hint", {
+        count: snapshot.counts.totalProfiles || 0
       })} icon={ShieldCheck} tone="success" />
       </SimpleGrid>
 
@@ -1176,12 +1316,12 @@ function OverviewPanel({
         }}>
             <OverviewMetricRow label={t("admin.overview.priority.pendingReview")} value={pendingItems} helper={t("admin.overview.priority.pendingReviewHint", {
             count: stalePendingItems
-          })} progress={snapshot.items.length ? pendingItems / snapshot.items.length * 100 : 0} tone="warning" />
+          })} progress={snapshot.counts.totalItems ? pendingItems / snapshot.counts.totalItems * 100 : 0} tone="warning" />
             <OverviewMetricRow label={t("admin.overview.priority.openReports")} value={openReports} helper={t("admin.overview.priority.openReportsHint", {
             count: overdueReports
           })} progress={snapshot.reports.length ? openReports / snapshot.reports.length * 100 : 0} tone="error" />
-            <OverviewMetricRow label={t("admin.overview.priority.pendingOffers")} value={pendingOffers} helper={t("admin.overview.priority.pendingOffersHint")} progress={snapshot.offers.length ? pendingOffers / snapshot.offers.length * 100 : 0} tone="secondary" />
-            <OverviewMetricRow label={t("admin.overview.priority.flaggedProfiles")} value={flaggedProfiles} helper={t("admin.overview.priority.flaggedProfilesHint")} progress={snapshot.profiles.length ? flaggedProfiles / snapshot.profiles.length * 100 : 0} tone="primary" />
+            <OverviewMetricRow label={t("admin.overview.priority.pendingOffers")} value={pendingOffers} helper={t("admin.overview.priority.pendingOffersHint")} progress={snapshot.counts.totalOffers ? pendingOffers / snapshot.counts.totalOffers * 100 : 0} tone="secondary" />
+            <OverviewMetricRow label={t("admin.overview.priority.flaggedProfiles")} value={flaggedProfiles} helper={t("admin.overview.priority.flaggedProfilesHint")} progress={snapshot.counts.totalProfiles ? flaggedProfiles / snapshot.counts.totalProfiles * 100 : 0} tone="primary" />
           </SimpleGrid>
         </Paper>
 
@@ -1315,12 +1455,15 @@ function AdminResourcePanel({
     t
   } = useTranslation();
   const [rows, setRows] = useState([]);
+  const [totalRows, setTotalRows] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [viewRecord, setViewRecord] = useState(null);
   const [linkedViewState, setLinkedViewState] = useState(null);
   const [editingRecord, setEditingRecord] = useState(null);
   const [passwordResetRecord, setPasswordResetRecord] = useState(null);
+  const [pendingDelete, setPendingDelete] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
   const [broadcastOpen, setBroadcastOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -1332,25 +1475,56 @@ function AdminResourcePanel({
     subtitle: "",
     messages: []
   });
+  const [searchParams] = useSearchParams();
   const resourceLabel = getResourceLabel(t, resource);
-  const visibleColumns = useMemo(() => getColumnList(resource, rows), [resource, rows]);
-  const gridLocaleText = useMemo(() => getGridLocaleText(t), [t]);
+  const visibleColumns = useMemo(() => getColumnList(resource), [resource]);
+  const gridLocaleText = useMemo(() => getGridLocaleText(t, resource), [resource, t]);
+  const queryState = {
+    query: searchParams.get(`${resource.table}.q`) || "",
+    searchField: searchParams.get(`${resource.table}.field`) || resource.searchFields[0] || "",
+    filter: searchParams.get(`${resource.table}.filter`) || "",
+    page: Math.max(1, Number(searchParams.get(`${resource.table}.page`) || 1)),
+    size: Math.max(10, Number(searchParams.get(`${resource.table}.size`) || 25)),
+    sort: searchParams.get(`${resource.table}.sort`) || resource.defaultSort?.column || resource.primaryKey,
+    direction: searchParams.get(`${resource.table}.dir`) || (resource.defaultSort?.ascending === false ? "desc" : "asc"),
+  };
   const loadRows = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      let query = supabase.from(resource.table).select("*");
+      let query = supabase.from(resource.table).select("*", { count: "exact" });
       if (resource.table === "items") {
         query = query.neq("status", "deleted");
       }
+      if (queryState.query && resource.searchFields.includes(queryState.searchField)) {
+        query = query.ilike(queryState.searchField, `%${queryState.query}%`);
+      }
+      if (queryState.filter) {
+        const [filterField, filterValue] = queryState.filter.split(":");
+        const allowedFilter = resource.quickFilters?.some(filter => filter.field === filterField && filter.options.includes(filterValue));
+        if (allowedFilter && resource.table === "items" && filterField === "moderation_status") {
+          query = filterValue === "pending" ? query.is("accepted", null) : query.eq("accepted", filterValue === "accepted");
+        } else if (allowedFilter && resource.fields[filterField] && !resource.fields[filterField].virtual) {
+          query = query.eq(filterField, filterValue);
+        }
+      }
+      const sortableField = resource.fields[queryState.sort] && !resource.fields[queryState.sort].virtual ? queryState.sort : resource.defaultSort?.column || resource.primaryKey;
+      query = query.order(sortableField, { ascending: queryState.direction === "asc", nullsFirst: false });
+      if (sortableField !== resource.primaryKey && resource.fields[resource.primaryKey] && !resource.fields[resource.primaryKey].virtual) {
+        query = query.order(resource.primaryKey, { ascending: true });
+      }
+      const start = (queryState.page - 1) * queryState.size;
+      query = query.range(start, start + queryState.size - 1);
       const {
         data,
-        error: queryError
+        error: queryError,
+        count,
       } = await query;
       if (queryError) {
         throw queryError;
       }
       let nextRows = data || [];
+      setTotalRows(count ?? nextRows.length);
       if (resource.table === "items" && nextRows.length > 0) {
         const itemIds = nextRows.map(row => row.id).filter(Boolean);
         const {
@@ -1369,18 +1543,26 @@ function AdminResourcePanel({
           ...row,
           item_images_preview: imagesByItemId[row.id] || []
         }));
+        const reasonIds = uniqueValues(nextRows.map(row => row.review_reason_id));
+        if (reasonIds.length) {
+          const { data: reasons, error: reasonsError } = await supabase.from("item_review_reasons").select("id, code").in("id", reasonIds);
+          if (reasonsError) throw reasonsError;
+          const reasonCodes = Object.fromEntries((reasons || []).map(reason => [reason.id, reason.code]));
+          nextRows = nextRows.map(row => ({ ...row, review_reason_code: reasonCodes[row.review_reason_id] || "" }));
+        }
       }
       nextRows = await enrichAdminRows(resource, nextRows, supabase);
       setRows(nextRows);
     } catch (loadError) {
       setRows([]);
+      setTotalRows(0);
       setError(loadError.message || t("admin.messages.loadError", {
         resource: resourceLabel
       }));
     } finally {
       setLoading(false);
     }
-  }, [resource, resourceLabel, supabase, t]);
+  }, [queryState.direction, queryState.filter, queryState.page, queryState.query, queryState.searchField, queryState.size, queryState.sort, resource, resourceLabel, supabase, t]);
   useEffect(() => {
     queueMicrotask(() => {
       void loadRows();
@@ -1507,12 +1689,6 @@ function AdminResourcePanel({
       setError(t("admin.messages.auditDeleteDisabled"));
       return;
     }
-    if (!window.confirm(t("admin.messages.deleteConfirm", {
-      resource: resourceLabel,
-      id: record[resource.primaryKey]
-    }))) {
-      return;
-    }
     setBusy(true);
     try {
       if (resource.table === "items") {
@@ -1538,6 +1714,7 @@ function AdminResourcePanel({
         }
         ensureMutationTouchedRows(deletedRows, `Deleting ${resourceLabel}`);
       }
+      setPendingDelete(null);
       await loadRows();
     } catch (deleteError) {
       setError(deleteError.message || t("admin.messages.deleteError", {
@@ -1565,7 +1742,7 @@ function AdminResourcePanel({
       if (resetError) {
         throw resetError;
       }
-      window.alert(t("admin.messages.passwordResetSuccess"));
+      setSuccess(t("admin.messages.passwordResetSuccess"));
       setPasswordResetRecord(null);
     } finally {
       setBusy(false);
@@ -1587,7 +1764,7 @@ function AdminResourcePanel({
       if (data?.error) {
         throw new Error(data.error);
       }
-      window.alert(t("admin.messages.broadcastSuccess", {
+      setSuccess(t("admin.messages.broadcastSuccess", {
         users: data?.usersQueued ?? 0,
         sent: data?.pushSent ?? 0,
         tokens: data?.tokensTargeted ?? 0
@@ -1625,7 +1802,7 @@ function AdminResourcePanel({
       headerName: getFieldLabel(t, resource, column),
       minWidth: ["message", "description", "conversation_thread", "resolution_notes", "admin_moderation_notes", "admin_review_notes", "details"].includes(column) ? 240 : ["owner_profile_preview", "interested_profile_preview", "matched_item_preview"].includes(column) ? 280 : 160,
       flex: ["message", "description", "conversation_thread", "resolution_notes", "admin_moderation_notes", "admin_review_notes", "details"].includes(column) ? 1.5 : ["owner_profile_preview", "interested_profile_preview", "matched_item_preview"].includes(column) ? 1.35 : 1,
-      sortable: true,
+      sortable: Boolean(resource.fields[column] && !resource.fields[column].virtual),
       filterable: true,
       valueGetter: (_value, row) => formatValue(resource, column, row),
       sortComparator: (left, right) => compareValues(left, right),
@@ -1644,44 +1821,34 @@ function AdminResourcePanel({
     baseColumns.push({
       field: "__actions__",
       headerName: t("admin.panel.actionsHeader"),
-      minWidth: 170,
+      minWidth: 100,
       sortable: false,
       filterable: false,
       disableColumnMenu: true,
       renderCell: params => {
         const row = params.row;
         const isAuditTable = isAuditOnlyResource(resource);
-        return <Flex direction="row" gap="sm">
-            <Tooltip label={t("admin.actions.view")}>
-              <ActionIcon size="sm" onClick={() => setViewRecord(row)}>
-                <Eye size={16} />
-              </ActionIcon>
-            </Tooltip>
-            {!isAuditTable ? <Tooltip label={t("admin.actions.edit")}>
-                <ActionIcon size="sm" onClick={() => setEditingRecord(row)}>
-                  <Pencil size={16} />
-                </ActionIcon>
-              </Tooltip> : null}
-            {hasMessageThread(resource) ? <Tooltip label={t("admin.actions.messages")}>
-                <ActionIcon size="sm" onClick={() => void handleOpenConversation(row)}>
-                  <MessageCircleMore size={16} />
-                </ActionIcon>
-              </Tooltip> : null}
-            {resource.table === "profiles" ? <Tooltip label={t("admin.actions.resetPassword")}>
-                <ActionIcon size="sm" onClick={() => setPasswordResetRecord(row)}>
-                  <KeyRound size={16} />
-                </ActionIcon>
-              </Tooltip> : null}
-            {!isAuditTable ? <Tooltip label={t("admin.actions.delete")}>
-                <ActionIcon size="sm" color="red" disabled={busy} onClick={() => void handleDelete(row)}>
-                  <Trash2 size={16} />
-                </ActionIcon>
-              </Tooltip> : null}
-          </Flex>;
+        return <MantineMenu position="bottom-end" withinPortal>
+          <MantineMenu.Target>
+            <ActionIcon variant="subtle" aria-label={t("admin.actions.rowActions")} disabled={busy}>
+              <MoreHorizontal size={16} />
+            </ActionIcon>
+          </MantineMenu.Target>
+          <MantineMenu.Dropdown>
+            <MantineMenu.Item leftSection={<Eye size={16} />} onClick={() => setViewRecord(row)}>{t("admin.actions.view")}</MantineMenu.Item>
+            {resource.canEdit !== false ? <MantineMenu.Item leftSection={<Pencil size={16} />} onClick={() => setEditingRecord(row)}>{t("admin.actions.edit")}</MantineMenu.Item> : null}
+            {hasMessageThread(resource) ? <MantineMenu.Item leftSection={<MessageCircleMore size={16} />} onClick={() => void handleOpenConversation(row)}>{t("admin.actions.messages")}</MantineMenu.Item> : null}
+            {resource.table === "profiles" ? <MantineMenu.Item leftSection={<KeyRound size={16} />} onClick={() => setPasswordResetRecord(row)}>{t("admin.actions.resetPassword")}</MantineMenu.Item> : null}
+            {resource.canDelete !== false && !isAuditTable ? <>
+              <MantineMenu.Divider />
+              <MantineMenu.Item color="red" leftSection={<Trash2 size={16} />} onClick={() => setPendingDelete(row)}>{t("admin.actions.delete")}</MantineMenu.Item>
+            </> : null}
+          </MantineMenu.Dropdown>
+        </MantineMenu>;
       }
     });
     return baseColumns;
-  }, [busy, handleDelete, handleOpenConversation, handleOpenLinkedRecord, resource, t, visibleColumns]);
+  }, [busy, handleOpenConversation, handleOpenLinkedRecord, resource, t, visibleColumns]);
   return <Stack gap="sm">
       <Paper withBorder p="lg">
         <Flex direction={{
@@ -1696,12 +1863,13 @@ function AdminResourcePanel({
             <Text size="sm" c="dimmed">
               {t("admin.panel.meta")}
             </Text>
+            <Badge mt="xs" variant="light">{t("admin.panel.totalCount", { count: totalRows })}</Badge>
           </Box>
           <Flex direction={{
           base: "column",
           sm: "row"
         }} gap="sm">
-            <Button variant="outline" onClick={() => downloadCsv(`${resource.table}.csv`, rows)} leftSection={<DownloadIcon />}>
+            <Button variant="outline" onClick={() => downloadCsv(`${resource.table}.csv`, rows, columns.filter(column => column.field !== "__actions__"))} leftSection={<DownloadIcon />}>
               {t("admin.actions.exportCsv")}
             </Button>
             <Button variant="outline" onClick={() => void loadRows()} leftSection={<RefreshCw size={16} />}>
@@ -1710,31 +1878,25 @@ function AdminResourcePanel({
             {resource.table === "notifications" ? <Button variant="outline" color="teal" onClick={() => setBroadcastOpen(true)} leftSection={<Bell size={16} />}>
                 {t("admin.actions.sendBroadcast")}
               </Button> : null}
-            {!isAuditOnlyResource(resource) ? <Button variant="filled" onClick={() => setIsCreating(true)} leftSection={<Plus size={16} />}>
+            {resource.canCreate !== false && !isAuditOnlyResource(resource) ? <Button variant="filled" onClick={() => setIsCreating(true)} leftSection={<Plus size={16} />}>
                 {t("admin.actions.add")}
               </Button> : null}
           </Flex>
         </Flex>
       </Paper>
 
-      {error ? <Badge color="red">{error}</Badge> : null}
+      {error ? <Alert color="red" title={t("admin.messages.errorTitle")} role="alert">
+        <Stack gap="xs">
+          <Text size="sm">{error}</Text>
+          <Button size="xs" variant="default" onClick={() => void loadRows()} leftSection={<RefreshCw size={14} />}>{t("admin.actions.tryAgain")}</Button>
+        </Stack>
+      </Alert> : null}
+
+      {success ? <Alert color="teal" role="status" withCloseButton onClose={() => setSuccess("")}>{success}</Alert> : null}
 
       <Paper withBorder p="lg">
         <Box>
-          <ResourceTable rows={rows} columns={columns} loading={loading} getRowId={(row, index) => getRowId(resource, row, index)} initialState={{
-          pagination: {
-            paginationModel: {
-              pageSize: 25,
-              page: 0
-            }
-          },
-          sorting: {
-            sortModel: resource.defaultSort?.column ? [{
-              field: resource.defaultSort.column,
-              sort: resource.defaultSort.ascending ? "asc" : "desc"
-            }] : []
-          }
-        }} localeText={gridLocaleText} />
+          <ResourceTable resource={resource} rows={rows} columns={columns} loading={loading} total={totalRows} getRowId={(row, index) => getRowId(resource, row, index)} localeText={gridLocaleText} />
         </Box>
       </Paper>
 
@@ -1750,6 +1912,21 @@ function AdminResourcePanel({
 
       {passwordResetRecord ? <PasswordResetDrawer key={`password-reset-${passwordResetRecord.id}`} open={Boolean(passwordResetRecord)} record={passwordResetRecord} onClose={() => setPasswordResetRecord(null)} onSubmit={handlePasswordReset} busy={busy} /> : null}
 
+      <Modal opened={Boolean(pendingDelete)} onClose={() => setPendingDelete(null)} title={t("admin.messages.deleteTitle")} centered>
+        {pendingDelete ? <Stack>
+          <Text>{t("admin.messages.deleteConfirm", { resource: resourceLabel })}</Text>
+          <Paper withBorder p="sm">
+            <Text fw={600}>{pendingDelete.title || pendingDelete.full_name || pendingDelete.username || pendingDelete.name_en || resourceLabel}</Text>
+            <Text size="sm" c="dimmed">{pendingDelete[resource.primaryKey]}</Text>
+          </Paper>
+          <Text size="sm" c="dimmed">{t(resource.table === "items" ? "admin.messages.deleteItemEffect" : "admin.messages.deletePermanentEffect")}</Text>
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setPendingDelete(null)}>{t("admin.actions.cancel")}</Button>
+            <Button color="red" onClick={() => void handleDelete(pendingDelete)} disabled={busy}>{busy ? t("admin.actions.deleting") : t("admin.actions.delete")}</Button>
+          </Group>
+        </Stack> : null}
+      </Modal>
+
       {conversationOpen ? <ConversationDrawer open={conversationOpen} title={conversationState.title} subtitle={conversationState.subtitle} messages={conversationState.messages} loading={conversationLoading} error={conversationError} onClose={() => {
       setConversationOpen(false);
       setConversationError("");
@@ -1762,7 +1939,7 @@ function AdminResourcePanel({
     </Stack>;
 }
 function DownloadIcon() {
-  return <Columns3 size={16} />;
+  return <Download size={16} />;
 }
 function BroadcastNotificationDrawer({
   open,
@@ -1825,7 +2002,14 @@ export default function AdminDashboard() {
     signOut,
     supabase
   } = useAdminAuth();
-  const [activeView, setActiveView] = useState(OVERVIEW_VIEW);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeView = searchParams.get("tab") || OVERVIEW_VIEW;
+  const setActiveView = useCallback((nextView) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextView === OVERVIEW_VIEW) next.delete("tab");
+    else next.set("tab", nextView);
+    setSearchParams(next);
+  }, [searchParams, setSearchParams]);
   const [signOutError, setSignOutError] = useState("");
   const [navOpen, setNavOpen] = useState(false);
   const isMobile = useMediaQuery("(max-width: 74.99em)");
@@ -1872,32 +2056,19 @@ export default function AdminDashboard() {
               <X size={18} />
             </ActionIcon>
           </Flex> : null}
-        <Stack>
-          <Text size="sm" fw="700" c="dimmed">
-            {t("admin.nav.title")}
-          </Text>
-          <Paper onClick={() => {
-          setActiveView(OVERVIEW_VIEW);
-          setNavOpen(false);
-        }} component="button" p="sm" withBorder={activeView === OVERVIEW_VIEW}>
-            <Box>
-              <BarChart3 size={16} />
-            </Box>
-            <NavLink component="span" label={t("admin.nav.dashboard")} description={t("admin.nav.dashboardMeta")} />
-          </Paper>
-
-          {adminResources.map(resource => {
-          const Icon = getTableIcon(resource);
-          return <Paper key={resource.table} onClick={() => {
-            setActiveView(resource.table);
+        <Stack gap="xs">
+          <Text size="sm" fw="700" c="dimmed">{t("admin.nav.title")}</Text>
+          <Button variant={activeView === OVERVIEW_VIEW ? "light" : "subtle"} justify="flex-start" fullWidth leftSection={<BarChart3 size={16} />} onClick={() => {
+            setActiveView(OVERVIEW_VIEW);
             setNavOpen(false);
-          }} component="button" p="sm" withBorder={resource.table === activeView}>
-                <Box>
-                  <Icon size={16} />
-                </Box>
-                <NavLink component="span" label={getResourceLabel(t, resource)} />
-              </Paper>;
-        })}
+          }}>{t("admin.nav.dashboard")}</Button>
+          {adminResources.map(resource => {
+            const Icon = getTableIcon(resource);
+            return <Button key={resource.table} variant={resource.table === activeView ? "light" : "subtle"} justify="flex-start" fullWidth leftSection={<Icon size={16} />} onClick={() => {
+              setActiveView(resource.table);
+              setNavOpen(false);
+            }}>{getResourceLabel(t, resource)}</Button>;
+          })}
         </Stack>
       </Paper>
 
@@ -1916,18 +2087,13 @@ export default function AdminDashboard() {
     </Stack>;
   return <>
       
-      <Box>
-        <Box>
-          <Box style={{
-          display: "grid",
-          gap: 24,
-          gridTemplateColumns: isMobile ? "minmax(0,1fr)" : "280px minmax(0,1fr)"
-        }}>
-            {!isMobile ? <Box>
+      <Box p="md">
+        <Grid gutter="lg">
+            {!isMobile ? <Grid.Col span={{ base: 12, lg: 3 }}>
                 {navContent}
-              </Box> : null}
+              </Grid.Col> : null}
 
-            <Stack gap="sm">
+            <Grid.Col span={{ base: 12, lg: isMobile ? 12 : 9 }}><Stack gap="sm">
               <Paper withBorder p="lg">
                 <Flex direction={{
                 base: "column",
@@ -1957,9 +2123,8 @@ export default function AdminDashboard() {
               </Paper>
 
               {activeView === OVERVIEW_VIEW ? <OverviewPanel supabase={supabase} onOpenResource={setActiveView} /> : <AdminResourcePanel key={activeResource.table} resource={activeResource} supabase={supabase} moderatorId={profile?.id} />}
-            </Stack>
-          </Box>
-        </Box>
+            </Stack></Grid.Col>
+        </Grid>
 
         <Drawer onClose={() => setNavOpen(false)} opened={navOpen} position={isRtl ? "right" : "left"} size="lg">
           {navContent}

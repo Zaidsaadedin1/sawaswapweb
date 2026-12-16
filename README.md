@@ -2,11 +2,12 @@
 
 ## Local setup
 
-1. Create a `.env` file.
-2. Set `VITE_SUPABASE_URL`.
-3. Set `VITE_SUPABASE_ANON_KEY`.
-4. Run `npm install`.
-5. Run `npm run dev`.
+1. Copy `.env.example` to `.env`.
+2. In Supabase, open **Project Settings -> API Keys** and copy the Project URL and publishable key (or legacy `anon` key) into `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+3. Run `npm install`.
+4. Run `npm run dev`.
+
+Use only the publishable/`anon` key in the browser app. Never put a `service_role` or secret key in a `VITE_` variable. For a deployed site, add the same two variables to its hosting provider and redeploy.
 
 ## Supabase auth redirect setup
 

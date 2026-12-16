@@ -17,7 +17,7 @@ function baseFields(fields) {
   };
 }
 
-export const adminResources = [
+const adminResourceDefinitions = [
   {
     table: "blocked_users",
     label: "Blocked Users",
@@ -107,7 +107,7 @@ export const adminResources = [
     primaryKey: "id",
     defaultSort: { column: "created_at", ascending: false },
     fields: baseFields({
-      item_images_preview: { type: "image-list", readOnly: true, hideInForm: true, virtual: true },
+      item_images_preview: { type: "image-list", readOnly: true, hideInCreate: true, hideInEdit: true, virtual: true },
       id: { ...UUID_FIELD, readOnly: true },
       owner_id: { type: "text", required: true },
       category_id: { type: "text" },
@@ -163,7 +163,7 @@ export const adminResources = [
       review_reason_code: {
         type: "select",
         options: ITEM_REVIEW_REASON_CODES,
-        getInitialValue: () => "",
+        getInitialValue: (record) => record?.review_reason_code || "",
         virtual: true,
         showWhen: (formState) => formState.moderation_status === "rejected",
         requiredWhen: (formState) => formState.moderation_status === "rejected",
@@ -189,9 +189,9 @@ export const adminResources = [
     primaryKey: "id",
     defaultSort: { column: "updated_at", ascending: false },
     fields: baseFields({
-      owner_profile_preview: { type: "linked-preview", readOnly: true, hideInForm: true, virtual: true },
-      interested_profile_preview: { type: "linked-preview", readOnly: true, hideInForm: true, virtual: true },
-      matched_item_preview: { type: "linked-preview", readOnly: true, hideInForm: true, virtual: true },
+      owner_profile_preview: { type: "linked-preview", readOnly: true, hideInCreate: true, hideInEdit: true, virtual: true },
+      interested_profile_preview: { type: "linked-preview", readOnly: true, hideInCreate: true, hideInEdit: true, virtual: true },
+      matched_item_preview: { type: "linked-preview", readOnly: true, hideInCreate: true, hideInEdit: true, virtual: true },
       id: { ...UUID_FIELD, readOnly: true },
       item_id: { type: "text", required: true },
       owner_id: { type: "text", required: true },
@@ -332,6 +332,14 @@ export const adminResources = [
         options: ["pending", "accepted", "rejected", "cancelled", "completed"],
         required: true,
       },
+      admin_review_status: {
+        type: "select",
+        options: ["pending", "approved", "cancelled"],
+        required: true,
+        hideInCreate: true,
+      },
+      admin_reviewed_at: { ...TIMESTAMP_FIELD, readOnly: true },
+      admin_review_notes: { type: "textarea", hideInCreate: true },
       accepted_at: { type: "datetime-local", hideInCreate: true },
       completed_at: { type: "datetime-local", hideInCreate: true },
     }),
@@ -350,6 +358,131 @@ export const adminResources = [
   },
 ];
 
+const RESOURCE_UI = {
+  blocked_users: {
+    listFields: ["blocker_name", "blocked_user_name", "created_at"],
+    searchFields: ["blocker_id", "blocked_user_id", "reason"],
+    editFields: [],
+    canCreate: false,
+    canEdit: false,
+    viewFields: ["blocker_name", "blocked_user_name", "reason", "created_at"],
+  },
+  categories: {
+    listFields: ["name_en", "name_ar", "is_active", "created_at"],
+    searchFields: ["name_en", "name_ar"],
+    editFields: ["name_en", "name_ar", "icon", "is_active"],
+    viewFields: ["name_en", "name_ar", "icon", "is_active", "created_at", "updated_at"],
+  },
+  favorites: {
+    listFields: ["user_name", "item_title", "created_at"],
+    searchFields: ["user_id", "item_id"],
+    editFields: [],
+    canCreate: false,
+    canEdit: false,
+    viewFields: ["user_name", "item_title", "created_at"],
+  },
+  filter_seed: {
+    listFields: ["name_en", "name_ar", "level", "sort_order", "path"],
+    searchFields: ["name_en", "name_ar", "slug", "path"],
+    editFields: ["parent_path", "slug", "name_en", "name_ar", "level", "sort_order"],
+    viewFields: ["parent_path", "slug", "name_en", "name_ar", "level", "sort_order", "path"],
+  },
+  item_filters: {
+    listFields: ["name_en", "name_ar", "level", "sort_order", "is_active"],
+    searchFields: ["name_en", "name_ar", "slug", "path"],
+    editFields: ["parent_id", "path", "slug", "name_en", "name_ar", "level", "sort_order", "is_active"],
+    viewFields: ["path", "slug", "name_en", "name_ar", "level", "sort_order", "is_active", "created_at", "updated_at"],
+  },
+  item_images: {
+    listFields: ["item_title", "image_url", "is_main", "sort_order"],
+    searchFields: ["item_id", "image_url", "storage_path"],
+    editFields: ["item_id", "image_url", "sort_order", "is_main"],
+    viewFields: ["item_title", "image_url", "is_main", "sort_order", "created_at", "updated_at"],
+  },
+  items: {
+    listFields: ["item_images_preview", "title", "owner_name", "moderation_status", "status", "offer_type", "city", "created_at"],
+    searchFields: ["title", "description", "city", "area"],
+    editFields: ["category_id", "title", "description", "condition", "status", "city", "area", "wants_description", "accepts_cash_difference", "estimated_value", "currency", "offer_type", "moderation_status", "review_reason_code", "admin_moderation_notes"],
+    viewFields: ["item_images_preview", "title", "owner_name", "category_id", "description", "condition", "status", "city", "area", "wants_description", "accepts_cash_difference", "estimated_value", "currency", "views_count", "offers_count", "offer_type", "moderation_status", "review_reason_code", "admin_moderation_notes", "admin_moderated_at", "created_at", "updated_at"],
+    quickFilters: [{ field: "moderation_status", options: ["pending", "accepted", "rejected"] }],
+  },
+  match_messages: {
+    listFields: ["sender_name", "message", "is_read", "created_at"],
+    searchFields: ["message"],
+    editFields: [],
+    canCreate: false,
+    canEdit: false,
+    viewFields: ["conversation_participants", "sender_name", "message", "is_read", "created_at"],
+  },
+  matches: {
+    listFields: ["matched_item_preview", "owner_profile_preview", "interested_profile_preview", "status", "updated_at"],
+    searchFields: ["status"],
+    editFields: ["status"],
+    viewFields: ["matched_item_preview", "owner_profile_preview", "interested_profile_preview", "status", "conversation_thread", "created_at", "updated_at"],
+  },
+  notifications: {
+    listFields: ["title", "user_name", "type", "is_read", "created_at"],
+    searchFields: ["title", "body", "type"],
+    editFields: ["title", "body", "type", "is_read"],
+    viewFields: ["title", "body", "user_name", "type", "is_read", "created_at", "updated_at"],
+  },
+  offer_messages: {
+    listFields: ["sender_name", "message", "is_read", "created_at"],
+    searchFields: ["message"],
+    editFields: [],
+    canCreate: false,
+    canEdit: false,
+    viewFields: ["conversation_participants", "sender_name", "message", "is_read", "created_at"],
+  },
+  profiles: {
+    listFields: ["full_name", "username", "city", "is_verified", "is_admin", "moderation_status", "created_at"],
+    searchFields: ["full_name", "username", "phone", "city"],
+    editFields: ["full_name", "username", "avatar_url", "phone", "city", "is_verified", "is_admin", "moderation_status", "moderation_note"],
+    viewFields: ["full_name", "username", "avatar_url", "phone", "city", "rating", "total_trades", "is_verified", "is_admin", "moderation_status", "moderation_note", "moderated_at", "created_at", "updated_at"],
+    quickFilters: [{ field: "moderation_status", options: ["active", "warned", "suspended", "banned"] }],
+  },
+  reports: {
+    listFields: ["reason", "item_title", "reported_user_name", "reporter_name", "status", "created_at"],
+    searchFields: ["details", "reason"],
+    editFields: ["status", "resolution_notes"],
+    viewFields: ["reporter_name", "reported_user_name", "item_title", "reason", "details", "status", "resolution_notes", "reviewed_at", "created_at"],
+    quickFilters: [{ field: "status", options: ["open", "reviewing", "resolved", "dismissed"] }],
+  },
+  swipes: {
+    listFields: ["user_name", "item_title", "action", "created_at"],
+    searchFields: ["action"],
+    editFields: [],
+    canCreate: false,
+    canEdit: false,
+    viewFields: ["user_name", "item_title", "item_owner_name", "action", "created_at"],
+  },
+  terms_acceptance: {
+    listFields: ["user_name", "terms_version", "source", "accepted_at"],
+    searchFields: ["terms_version", "source"],
+    editFields: [],
+    canCreate: false,
+    canEdit: false,
+    viewFields: ["user_name", "terms_version", "source", "accepted_at"],
+  },
+  trade_offers: {
+    listFields: ["requester_name", "owner_name", "requested_item_title", "status", "admin_review_status", "updated_at"],
+    searchFields: ["message", "status", "admin_review_status"],
+    editFields: ["cash_difference_amount", "currency", "message", "status", "admin_review_status", "admin_review_notes"],
+    viewFields: ["requester_name", "owner_name", "requested_item_title", "offered_item_title", "cash_difference_amount", "currency", "message", "status", "admin_review_status", "admin_review_notes", "admin_reviewed_at", "accepted_at", "completed_at", "created_at", "updated_at"],
+    quickFilters: [{ field: "admin_review_status", options: ["pending", "approved", "cancelled"] }],
+  },
+  user_push_tokens: {
+    listFields: ["user_name", "platform", "updated_at"],
+    searchFields: ["platform"],
+    editFields: [],
+    canCreate: false,
+    canEdit: false,
+    viewFields: ["user_name", "platform", "created_at", "updated_at"],
+  },
+};
+
 export const adminResourceMap = Object.fromEntries(
-  adminResources.map((resource) => [resource.table, resource])
+  adminResourceDefinitions.map((resource) => [resource.table, { ...resource, ...RESOURCE_UI[resource.table] }])
 );
+
+export const adminResources = adminResourceDefinitions.map((resource) => adminResourceMap[resource.table]);
