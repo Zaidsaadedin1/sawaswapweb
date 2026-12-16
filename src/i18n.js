@@ -759,6 +759,11 @@ const resources = {
           text: "A responsive overview of moderation load, trading activity, and items waiting for action.",
           messages: {
             loadError: "Failed to load dashboard snapshot.",
+            partialTitle: "Some metrics unavailable",
+            offerReviewUnavailable:
+              "Offer review metrics are unavailable because this project is missing the admin_review_status column. Other dashboard data is still available; the offer review workflow needs the admin controls migration.",
+            offerReviewUnavailableShort:
+              "Unavailable until the admin controls migration is applied.",
           },
           cards: {
             newItems: { title: "New items", hint: "Listed in the last 7 days" },
@@ -1874,6 +1879,11 @@ const resources = {
           text: "نظرة سريعة متجاوبة على عبء المراجعة ونشاط المبادلات والعناصر التي تنتظر إجراءً.",
           messages: {
             loadError: "تعذر تحميل ملخص لوحة التحكم.",
+            partialTitle: "بعض المؤشرات غير متاحة",
+            offerReviewUnavailable:
+              "مؤشرات مراجعة العروض غير متاحة لأن عمود admin_review_status غير موجود في هذا المشروع. بقية بيانات لوحة التحكم متاحة؛ ويتطلب مسار مراجعة العروض تطبيق ترحيل عناصر تحكم الإدارة.",
+            offerReviewUnavailableShort:
+              "غير متاح حتى تطبيق ترحيل عناصر تحكم الإدارة.",
           },
           cards: {
             newItems: { title: "عناصر جديدة", hint: "أُدرجت خلال آخر 7 أيام" },

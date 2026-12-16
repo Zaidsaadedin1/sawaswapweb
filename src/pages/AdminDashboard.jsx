@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useForm } from "@mantine/form";
-import { ActionIcon, Alert, Avatar, Badge, Box, Button, Card, Divider, Drawer, Flex, Grid, Group, Image as PreviewImage, Indicator, Menu as MantineMenu, Modal, NativeSelect, Paper, Progress, SimpleGrid, Stack, Text, Textarea, TextInput, Title, Tooltip } from "@mantine/core";
+import { ActionIcon, Alert, Avatar, Badge, Box, Button, Card, Drawer, Flex, Grid, Group, Image as PreviewImage, Indicator, Menu as MantineMenu, Modal, NativeSelect, Paper, Progress, SimpleGrid, Stack, Text, Textarea, TextInput, Title, Tooltip } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import ResourceTable from "../admin/ResourceTable";
 import { AlertTriangle, Ban, BarChart3, Bell, Bookmark, ClipboardList, Download, Eye, Filter, GalleryHorizontal, Heart, Image, KeyRound, LayoutGrid, LogOut, Menu, MessageCircleMore, MessageSquare, MoreHorizontal, Pencil, Plus, RefreshCw, ScanSearch, ScrollText, Send, ShieldAlert, ShieldCheck, SlidersHorizontal, Tag, Trash2, X, User, UserRound, Users } from "lucide-react";
@@ -149,6 +149,10 @@ function compareValues(left, right) {
     numeric: true,
     sensitivity: "base"
   });
+}
+function isMissingColumnError(error, column) {
+  const message = `${error?.message || ""} ${error?.details || ""}`;
+  return error?.code === "42703" && message.includes(column);
 }
 function getColumnList(resource) {
   return resource.listFields || Object.keys(resource.fields).filter(field => !resource.fields[field].virtual);
@@ -672,12 +676,12 @@ function StatusChip({
   } = useTranslation();
   const tone = getValueTone(value);
   const colorMap = {
-    success: "success",
-    warning: "warning",
-    error: "error",
-    default: "default"
+    success: "teal",
+    warning: "yellow",
+    error: "red",
+    default: "gray"
   };
-  return <Badge size="sm" color={colorMap[tone]}>{getOptionLabel(t, value)}</Badge>;
+  return <Badge size="sm" color={colorMap[tone]} variant="light" fw={700}>{getOptionLabel(t, value)}</Badge>;
 }
 function CellPreview({
   resource,
@@ -701,7 +705,7 @@ function CellPreview({
   if (typeof value === "string" && isProbablyImageUrl(value)) {
     return <PreviewImage src={value} alt={column} w="4rem" h="4rem" fit="cover" />;
   }
-  if (typeof value === "string" && ["status", "moderation_status", "reason"].includes(column)) {
+  if (typeof value === "string" && ["status", "moderation_status", "admin_review_status", "reason"].includes(column)) {
     return <StatusChip value={value} />;
   }
   return <Text size="sm">
@@ -788,22 +792,22 @@ function PanelDrawer({
     t
   } = useTranslation();
   const isArabic = isArabicLanguage(i18n.resolvedLanguage || i18n.language);
-  return <Drawer onClose={onClose} opened={open} position="right" size="lg" dir={isArabic ? "rtl" : "ltr"}>
-      <Box>
-        <Flex direction="row" gap="sm" align={"center"} justify={"space-between"}>
-          <Box>
-            <Text size="sm" fw="700">
-              {subtitle}
-            </Text>
-            <Title order={4}>{title}</Title>
-          </Box>
-          <ActionIcon onClick={onClose} aria-label={t("admin.actions.close")}>
-            <X size={18} />
-          </ActionIcon>
-        </Flex>
-        <Divider />
-        <Box>{children}</Box>
-      </Box>
+  return <Drawer
+    onClose={onClose}
+    opened={open}
+    position="bottom"
+    size="100dvh"
+    offset={0}
+    radius={0}
+    padding="lg"
+    dir={isArabic ? "rtl" : "ltr"}
+    title={<Stack gap={0}>
+      {subtitle ? <Text size="xs" c="dimmed" fw={700}>{subtitle}</Text> : null}
+      <Title order={4}>{title}</Title>
+    </Stack>}
+    closeButtonProps={{ "aria-label": t("admin.actions.close") }}
+  >
+      {children}
     </Drawer>;
 }
 function ResourceFormDrawer({
@@ -881,7 +885,7 @@ function ResourceFormDrawer({
   }) : t("admin.drawer.viewTitle", {
     resource: resourceLabel
   })} subtitle={resourceLabel} onClose={requestClose}>
-      <Stack component="form" onSubmit={handleSubmit} gap="sm" p="md">
+      <Stack component="form" onSubmit={handleSubmit} gap="md">
         {error ? <Text role="alert" c="red">{error}</Text> : null}
 
         {isViewMode ? <Paper withBorder p="md"><Text size="sm" c="dimmed">{resourceLabel}</Text><Title order={3}>{record?.title || record?.name_en || record?.username || record?.full_name || record?.terms_version || resourceLabel}</Title><Text size="sm" c="dimmed">{record?.status || record?.moderation_status || record?.admin_review_status || record?.created_at || ""}</Text></Paper> : null}
@@ -1155,6 +1159,7 @@ function OverviewPanel({
   } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [schemaWarning, setSchemaWarning] = useState("");
   const [snapshot, setSnapshot] = useState({
     items: [],
     reports: [],
@@ -1166,10 +1171,22 @@ function OverviewPanel({
   const loadSnapshot = useCallback(async () => {
     setLoading(true);
     setError("");
+    setSchemaWarning("");
     try {
       const countQuery = async (table, apply = query => query) => {
         const result = await apply(supabase.from(table).select("id", { count: "exact", head: true }));
         if (result.error) throw result.error;
+        return result.count || 0;
+      };
+      const countPendingOfferReviews = async () => {
+        const result = await supabase.from("trade_offers")
+          .select("admin_review_status", { count: "exact" })
+          .eq("admin_review_status", "pending")
+          .limit(0);
+        if (result.error) {
+          if (isMissingColumnError(result.error, "admin_review_status")) return null;
+          throw result.error;
+        }
         return result.count || 0;
       };
       const dayAgoIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
@@ -1193,7 +1210,7 @@ function OverviewPanel({
         countQuery("reports", query => query.in("status", ["open", "reviewing"])),
         countQuery("reports"),
         countQuery("reports", query => query.in("status", ["resolved", "dismissed", "closed"])),
-        countQuery("trade_offers", query => query.eq("admin_review_status", "pending")),
+        countPendingOfferReviews(),
         countQuery("trade_offers"),
         countQuery("profiles", query => query.gte("created_at", weekAgoIso)),
         countQuery("matches", query => query.eq("status", "active")),
@@ -1206,6 +1223,9 @@ function OverviewPanel({
       ]);
       for (const result of [recentItemsResult, recentReportsResult, recentProfilesResult]) {
         if (result.error) throw result.error;
+      }
+      if (pendingOffersCount === null) {
+        setSchemaWarning(t("admin.overview.messages.offerReviewUnavailable"));
       }
       setSnapshot({
         items: recentItemsResult.data || [],
@@ -1239,7 +1259,7 @@ function OverviewPanel({
   const rejectedItems = snapshot.counts.rejectedItems || 0;
   const openReports = snapshot.counts.openReports || 0;
   const overdueReports = snapshot.counts.overdueReports || 0;
-  const pendingOffers = snapshot.counts.pendingOffers || 0;
+  const pendingOffers = snapshot.counts.pendingOffers;
   const newUsers = snapshot.counts.newUsers || 0;
   const activeMatches = snapshot.counts.activeMatches || 0;
   const moderatedItems = snapshot.counts.moderatedItems || 0;
@@ -1275,6 +1295,9 @@ function OverviewPanel({
           <Button size="xs" variant="default" onClick={() => void loadSnapshot()} leftSection={<RefreshCw size={14} />}>{t("admin.actions.tryAgain")}</Button>
         </Stack>
       </Alert> : null}
+      {schemaWarning ? <Alert color="yellow" title={t("admin.overview.messages.partialTitle")} role="status">
+        {schemaWarning}
+      </Alert> : null}
 
       <SimpleGrid cols={{
       base: 1,
@@ -1285,7 +1308,7 @@ function OverviewPanel({
         <SummaryCard title={t("admin.overview.cards.openReports.title")} value={openReports} hint={t("admin.overview.cards.openReports.hint", {
         count: overdueReports
       })} icon={AlertTriangle} tone="error" />
-        <SummaryCard title={t("admin.overview.cards.pendingOffers.title")} value={pendingOffers} hint={t("admin.overview.cards.pendingOffers.hint")} icon={ClipboardList} tone="secondary" />
+        <SummaryCard title={t("admin.overview.cards.pendingOffers.title")} value={pendingOffers ?? "—"} hint={pendingOffers === null ? t("admin.overview.messages.offerReviewUnavailableShort") : t("admin.overview.cards.pendingOffers.hint")} icon={ClipboardList} tone="secondary" />
         <SummaryCard title={t("admin.overview.cards.rejectedItems.title")} value={rejectedItems} hint={t("admin.overview.cards.rejectedItems.hint")} icon={Ban} tone="error" />
         <SummaryCard title={t("admin.overview.cards.newUsers.title")} value={newUsers} hint={t("admin.overview.cards.newUsers.hint")} icon={User} tone="success" />
         <SummaryCard title={t("admin.overview.cards.activeMatches.title")} value={activeMatches} hint={t("admin.overview.cards.activeMatches.hint")} icon={MessageSquare} tone="primary" />
@@ -1320,7 +1343,7 @@ function OverviewPanel({
             <OverviewMetricRow label={t("admin.overview.priority.openReports")} value={openReports} helper={t("admin.overview.priority.openReportsHint", {
             count: overdueReports
           })} progress={snapshot.reports.length ? openReports / snapshot.reports.length * 100 : 0} tone="error" />
-            <OverviewMetricRow label={t("admin.overview.priority.pendingOffers")} value={pendingOffers} helper={t("admin.overview.priority.pendingOffersHint")} progress={snapshot.counts.totalOffers ? pendingOffers / snapshot.counts.totalOffers * 100 : 0} tone="secondary" />
+            <OverviewMetricRow label={t("admin.overview.priority.pendingOffers")} value={pendingOffers ?? "—"} helper={pendingOffers === null ? t("admin.overview.messages.offerReviewUnavailableShort") : t("admin.overview.priority.pendingOffersHint")} progress={pendingOffers != null && snapshot.counts.totalOffers ? pendingOffers / snapshot.counts.totalOffers * 100 : 0} tone="secondary" />
             <OverviewMetricRow label={t("admin.overview.priority.flaggedProfiles")} value={flaggedProfiles} helper={t("admin.overview.priority.flaggedProfilesHint")} progress={snapshot.counts.totalProfiles ? flaggedProfiles / snapshot.counts.totalProfiles * 100 : 0} tone="primary" />
           </SimpleGrid>
         </Paper>
@@ -2126,7 +2149,16 @@ export default function AdminDashboard() {
             </Stack></Grid.Col>
         </Grid>
 
-        <Drawer onClose={() => setNavOpen(false)} opened={navOpen} position={isRtl ? "right" : "left"} size="lg">
+        <Drawer
+          onClose={() => setNavOpen(false)}
+          opened={navOpen}
+          position="bottom"
+          size="100dvh"
+          offset={0}
+          radius={0}
+          padding={0}
+          withCloseButton={false}
+        >
           {navContent}
         </Drawer>
       </Box>
